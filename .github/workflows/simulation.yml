@@ -1,6 +1,7 @@
-# Builds the BioDynaMo fork (tag below) and the vessel model, runs it and
-# checks the geometry measured back from the cells. Long: runs only when the
-# model changes, or by hand. The compiled BioDynaMo is cached per tag.
+# Builds the BioDynaMo skunkworks fork (tag below) and the vessel model, runs
+# it in the thin-slab harness and in a 3D label volume, and checks both. Long
+# only the first time: the compiled BioDynaMo is cached per tag. Runs when the
+# model changes, or by hand.
 name: simulation
 
 on:
@@ -8,6 +9,7 @@ on:
   push:
     paths:
       - "model/**"
+      - "analysis/virtual_section.py"
       - ".github/workflows/simulation.yml"
 
 concurrency:
@@ -27,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: BioDynaMo fork source
+      - name: BioDynaMo skunkworks source
         uses: actions/checkout@v4
         with:
           repository: markomanka/biodynamo
@@ -68,7 +70,7 @@ jobs:
           cmake -S model/sim -B model/sim/build -DBioDynaMo_DIR="$BDMSYS/share/cmake"
           cmake --build model/sim/build --parallel "$(nproc)"
 
-      - name: Run and check the measured geometry
+      - name: Slab harness, measured geometry
         working-directory: model/sim
         run: |
           export BDMSYS="$GITHUB_WORKSPACE/bdm-build"
@@ -86,11 +88,46 @@ jobs:
               assert abs(float(r["rpa"]) - 0.85) < 0.01, r
           print("measured geometry matches stage S4")
           PY
+          mv output output-slab
+
+      - name: Python packages for volumes and sections
+        run: python -m pip install --quiet numpy scipy pandas
+
+      - name: 3D run in the collared carotid volume
+        working-directory: model/sim
+        run: |
+          export BDMSYS="$GITHUB_WORKSPACE/bdm-build"
+          source "$BDMSYS/bin/thisbdm.sh"
+          python ../volume/generate_volume.py --preset collar_5w --out volume/collar_5w
+          ATHEORY_CONFIG=wall3d.cfg ./build/vessel_wall 2>&1 | tail -n 3
+          LAST=$(ls output/vessel_wall/cells_step_*.csv | tail -n1)
+          python - "$LAST" <<'PY'
+          import sys
+          import numpy as np, pandas as pd
+          sys.path.insert(0, "../volume")
+          import generate_volume as gv
+          labels, dist, depth, meta = gv.read("volume/collar_5w")
+          c = pd.read_csv(sys.argv[1])
+          expected = np.array(gv.REGIONS)[gv.lookup(labels, meta, c.x_um, c.y_um, c.z_um)]
+          mismatch = float((expected != c.region).mean())
+          assert mismatch < 0.01, f"regions disagree with the volume for {mismatch:.2%} of cells"
+          cap = c[c.region == "cap"]
+          assert len(cap) > 0 and (cap.distance_to_cap_um == 0).all(), "cap cells at distance 0"
+          for r in ["plaque_fibrous", "shoulder_upstream", "shoulder_downstream", "media", "adventitia"]:
+              assert (c.region == r).any(), f"cells in {r}"
+          print(f"{len(c)} cells; regions match the volume ({mismatch:.2%} differ)")
+          PY
+          python ../../analysis/virtual_section.py --volume volume/collar_5w --cells "$LAST" \
+            --from 500 --to 1600 --every 100 --out output/vessel_wall/sections.csv
+          python ../../analysis/distance_profiles.py --cells output/vessel_wall/sections.csv \
+            --out output/vessel_wall/profile.csv | head -n 3
 
       - name: Keep the output tables
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: vessel-wall-output
-          path: model/sim/output/
+          path: |
+            model/sim/output/
+            model/sim/output-slab/
           retention-days: 14

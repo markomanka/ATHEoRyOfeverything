@@ -16,3 +16,7 @@ __pycache__/
 # Build folders and simulation output
 model/**/build/
 output/
+
+# Generated label volumes
+model/sim/volume/
+/volume/

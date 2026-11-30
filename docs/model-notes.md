@@ -42,8 +42,7 @@ Run from `model/sim`, where `wall.cfg` is. The cling message about
 
 ## Next
 
-1. Simulation scaffold reads the 3D label volume instead of the slab.
-2. Behaviour catalogue.
+1. Behaviour catalogue.
 
 ## BioDynaMo version
 
@@ -73,3 +72,13 @@ cap 15 µm, base 10 µm, shoulder widths; collar 3 mm; core share fitted to 27%
     python analysis/distance_profiles.py --cells sections.csv --out profile.csv
 
 The simulation reads volumes with `model/volume/label_volume.h`.
+
+## Simulation in the 3D volume (30 November 2026)
+
+With `volume = <folder>` in its configuration (`model/sim/wall3d.cfg`), the
+simulation places cells throughout the label volume, labels them from it
+(region and 3D distance to the cap) and keeps them within its ends; without
+it, the thin-slab harness runs as before. Each export also writes
+`region_counts.csv` (cells per region and type over time). The CI runs both
+and checks that cell regions match the volume, cap cells sit at distance 0,
+and plaque regions are populated, then cuts virtual sections from the output.

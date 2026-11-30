@@ -1,7 +1,7 @@
 # ATHEoRy of everything
 
 Agent-based models of the atherosclerotic vessel wall, built on the
-[BioDynaMo fork](https://github.com/markomanka/biodynamo), to test whether
+[BioDynaMo skunkworks](https://github.com/markomanka/biodynamo) fork, to test whether
 mechanisms proposed in the literature are sufficient to reproduce
 tissue-level findings in carotid plaques.
 

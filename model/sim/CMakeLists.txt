@@ -4,9 +4,9 @@ project(vessel_wall)
 
 find_package(BioDynaMo REQUIRED)
 include(${BDM_USE_FILE})
-include_directories("src" "../geometry")
+include_directories("src" "../geometry" "../volume")
 
-file(GLOB_RECURSE HEADERS src/*.h ../geometry/*.h)
+file(GLOB_RECURSE HEADERS src/*.h ../geometry/*.h ../volume/*.h)
 file(GLOB_RECURSE SOURCES src/*.cc)
 
 bdm_add_executable(vessel_wall

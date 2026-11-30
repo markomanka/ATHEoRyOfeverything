@@ -1,9 +1,9 @@
 # Model
 
 See `docs/model-notes.md` for the design and `docs/data-format.md` for the
-per-cell output format.
+per-cell output format and the label-volume files.
 
-Geometry tests and the synthetic sampler need only a C++17 compiler:
+Geometry tests and the synthetic cross-section sampler need only a C++17 compiler:
 
 ```bash
 cd model/geometry && mkdir -p build
@@ -13,11 +13,28 @@ build/section_sample --stage S4 --cells build/cells.csv --bands build/bands.csv
 python ../../analysis/distance_profiles.py --cells build/cells.csv --bands build/bands.csv --out build/profile.csv
 ```
 
-The simulation needs the BioDynaMo fork (`-Dnuma=OFF` when BioDynaMo was built
-without libnuma); it reads `wall.cfg` from the
-directory it runs in and writes per-cell tables to its output folder:
+3D label volumes need numpy and scipy:
 
 ```bash
-cd model/sim && mkdir -p build && cd build && cmake .. -Dnuma=OFF && make -j4
-cd .. && ./build/vessel_wall    # run from model/sim, where wall.cfg is
+python model/volume/test_volume.py model/volume/build
+python model/volume/generate_volume.py --preset collar_5w --out model/sim/volume/collar_5w
+```
+
+The simulation needs the BioDynaMo skunkworks fork (v1.07 or later). It reads
+`wall.cfg` from the directory it runs in, or the file named by
+`ATHEORY_CONFIG`, and writes per-cell tables to its output folder:
+
+```bash
+cd model/sim && mkdir -p build && cd build && cmake .. && make -j4
+cd .. && ./build/vessel_wall                              # thin-slab harness
+ATHEORY_CONFIG=wall3d.cfg ./build/vessel_wall             # 3D label volume
+```
+
+Virtual sections of a 3D run, measured like slides:
+
+```bash
+python analysis/virtual_section.py --volume model/sim/volume/collar_5w \
+  --cells model/sim/output/vessel_wall/cells_step_000010.csv \
+  --from 500 --to 1600 --every 100 --out sections.csv
+python analysis/distance_profiles.py --cells sections.csv --out profile.csv
 ```
