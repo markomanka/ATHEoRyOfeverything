@@ -5,7 +5,7 @@ Agent-based models of the atherosclerotic vessel wall, built on the
 mechanisms proposed in the literature are sufficient to reproduce
 tissue-level findings in carotid plaques.
 
-**Status:** 3D, mouse-first specification v1.0 (collared mouse carotid first); reference register under verification; simulation scaffold running in BioDynaMo (thin-slab test harness, to be moved to the 3D volume); no cell behaviour yet.
+**Status:** 3D, mouse-first specification v1.0 (collared mouse carotid first); reference register under verification; simulation scaffold running in BioDynaMo (thin-slab test harness, to be moved to the 3D volume); 3D label volumes and virtual sections for the collared mouse carotid; no cell behaviour yet.
 
 ## Contents
 
@@ -16,7 +16,7 @@ tissue-level findings in carotid plaques.
 | `data/atlas/` | Annotation table from the integrated human plaque atlas, and scripts to re-create it |
 | `analysis/` | Scripts that compute values from the data (e.g. cell-type composition) |
 | `scripts/geometry/` | Stage geometries and figures for the wall cross-section |
-| `model/` | Geometry library, unit tests, synthetic sections, BioDynaMo simulation scaffold |
+| `model/` | Geometry library, unit tests, synthetic sections, BioDynaMo simulation scaffold; 3D label volumes (`model/volume/`) |
 
 ## Reproducing the computed values
 

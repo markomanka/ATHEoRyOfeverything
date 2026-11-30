@@ -23,7 +23,7 @@ jobs:
           python-version: "3.12"
 
       - name: Python packages
-        run: pip install --quiet numpy pandas
+        run: pip install --quiet numpy pandas scipy
 
       - name: Geometry library tests
         working-directory: model/geometry
@@ -62,6 +62,15 @@ jobs:
           assert abs(s["S4"]["lumen_radius_mm"] - 1.95) < 0.01, s["S4"]
           print("stages match the specification")
           PY
+
+      - name: 3D label volume, cell sampler and virtual sections
+        run: python model/volume/test_volume.py model/volume/build
+
+      - name: C++ reader of the label volume
+        working-directory: model/volume
+        run: |
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -o build/test_label_volume test_label_volume.cc
+          build/test_label_volume build/healthy build/collar_5w
 
       - name: Atlas composition reproduces the register values
         run: |

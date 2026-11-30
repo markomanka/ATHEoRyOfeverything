@@ -17,7 +17,8 @@ import sys
 import pandas as pd
 
 PLAQUE_REGIONS = {"cap", "necrotic_core", "shoulder_left", "shoulder_right",
-                  "plaque_base", "plaque_free_wall"}
+                  "shoulder_upstream", "shoulder_downstream", "plaque_base",
+                  "plaque_fibrous", "plaque_free_wall"}
 
 
 def load_cells(path, slice_um):

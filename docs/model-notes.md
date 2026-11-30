@@ -42,11 +42,8 @@ Run from `model/sim`, where `wall.cfg` is. The cling message about
 
 ## Next
 
-1. 3D label volume generator for the collared mouse carotid (centreline,
-   wall layers from Baetta 2007 and von der Thüsen 2001, plaque after
-   Hossain 2024), with tests.
-2. Virtual sectioning of simulation output.
-3. Behaviour catalogue.
+1. Simulation scaffold reads the 3D label volume instead of the slab.
+2. Behaviour catalogue.
 
 ## BioDynaMo version
 
@@ -56,3 +53,23 @@ Since 28 November 2026 the simulation is built against the fork's tag `v1.07`
 measured geometry. `-Dnuma=OFF` is no longer needed: v1.07 hands projects the
 NUMA setting the library was actually built with. The cling message about
 `wall_cell.h` persists on v1.07 (harmless).
+
+## 3D label volume (30 November 2026)
+
+`model/volume/generate_volume.py` builds the collared mouse carotid as a label
+volume (5 mm at 5 µm voxels): region, 3D distance to the cap and depth below
+the lumen per voxel. Presets: `healthy`, `collar_5w`, `collar_9w`. The section
+of maximal stenosis upstream of the collar reproduces Donners 2005 (5 weeks:
+lumen 24,675 vs 24,600 µm², plaque 58,225 vs 58,500; 9 weeks: lumen 7,475 vs
+7,500, plaque 76,975 vs 76,700); the collar narrows the healthy lumen area by
+31%. Assumptions, flagged in the code: plaque length 1 mm with its peak near
+the collar; eccentricity 0.5 (0.3 at 9 weeks, needed to reach the lumen area);
+cap 15 µm, base 10 µm, shoulder widths; collar 3 mm; core share fitted to 27%
+(Lee and Vázquez 2015, aortic root at 14 weeks: a different site and time).
+
+    python model/volume/generate_volume.py --preset collar_5w --out volume/collar_5w
+    python model/volume/sample_cells.py --volume volume/collar_5w --out cells3d.csv
+    python analysis/virtual_section.py --volume volume/collar_5w --cells cells3d.csv --from 500 --to 1600 --every 100 --out sections.csv
+    python analysis/distance_profiles.py --cells sections.csv --out profile.csv
+
+The simulation reads volumes with `model/volume/label_volume.h`.
