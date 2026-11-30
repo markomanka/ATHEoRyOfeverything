@@ -1,0 +1,96 @@
+# Builds the BioDynaMo fork (tag below) and the vessel model, runs it and
+# checks the geometry measured back from the cells. Long: runs only when the
+# model changes, or by hand. The compiled BioDynaMo is cached per tag.
+name: simulation
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "model/**"
+      - ".github/workflows/simulation.yml"
+
+concurrency:
+  group: simulation-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BDM_TAG: v1.07
+
+jobs:
+  simulation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: BioDynaMo fork source
+        uses: actions/checkout@v4
+        with:
+          repository: markomanka/biodynamo
+          ref: ${{ env.BDM_TAG }}
+          path: bdm-src
+
+      - name: Conda environment from the fork
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-file: bdm-src/environment.yml
+          environment-name: bdm
+          cache-environment: true
+
+      - name: Restore compiled BioDynaMo
+        id: bdm-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: bdm-build
+          key: bdm-${{ env.BDM_TAG }}-${{ runner.os }}-paraview-off-${{ hashFiles('bdm-src/environment.yml') }}
+
+      - name: Build BioDynaMo (only when not cached)
+        if: steps.bdm-cache.outputs.cache-hit != 'true'
+        run: |
+          cmake -G Ninja -S bdm-src -B bdm-build -DCMAKE_BUILD_TYPE=Release -Dparaview=OFF
+          cmake --build bdm-build --parallel "$(nproc)"
+
+      - name: Save compiled BioDynaMo
+        if: steps.bdm-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: bdm-build
+          key: ${{ steps.bdm-cache.outputs.cache-primary-key }}
+
+      - name: Build the vessel model
+        run: |
+          export BDMSYS="$GITHUB_WORKSPACE/bdm-build"
+          source "$BDMSYS/bin/thisbdm.sh"
+          cmake -S model/sim -B model/sim/build -DBioDynaMo_DIR="$BDMSYS/share/cmake"
+          cmake --build model/sim/build --parallel "$(nproc)"
+
+      - name: Run and check the measured geometry
+        working-directory: model/sim
+        run: |
+          export BDMSYS="$GITHUB_WORKSPACE/bdm-build"
+          source "$BDMSYS/bin/thisbdm.sh"
+          ./build/vessel_wall 2>&1 | tail -n 4
+          OUT=$(find . -name measured_geometry.csv -printf '%h\n' | head -n1)
+          cat "$OUT/measured_geometry.csv"
+          python3 - "$OUT/measured_geometry.csv" <<'PY'
+          import csv, sys
+          rows = list(csv.DictReader(open(sys.argv[1])))
+          assert [r["step"] for r in rows] == ["0", "5", "10"], rows
+          for r in rows:
+              assert r["ok"] == "1", r
+              assert abs(float(r["lumen_radius_um"]) - 1950) < 10, r
+              assert abs(float(r["rpa"]) - 0.85) < 0.01, r
+          print("measured geometry matches stage S4")
+          PY
+
+      - name: Keep the output tables
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vessel-wall-output
+          path: model/sim/output/
+          retention-days: 14

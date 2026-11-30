@@ -1,0 +1,47 @@
+{
+  "S0": {
+    "RPA": 0.045,
+    "rho": 1.0,
+    "lumen_radius_mm": 3.9,
+    "core_angle_deg": 0,
+    "core_fraction": 0.0,
+    "cap_area_um2": 0,
+    "shoulder_angle_deg": 0
+  },
+  "S1": {
+    "RPA": 0.15,
+    "rho": 1.06,
+    "lumen_radius_mm": 3.9,
+    "core_angle_deg": 0,
+    "core_fraction": 0.0,
+    "cap_area_um2": 0,
+    "shoulder_angle_deg": 87
+  },
+  "S2": {
+    "RPA": 0.4,
+    "rho": 1.262,
+    "lumen_radius_mm": 3.9,
+    "core_angle_deg": 90,
+    "core_fraction": 0.33,
+    "cap_area_um2": 3259402,
+    "shoulder_angle_deg": 79
+  },
+  "S3": {
+    "RPA": 0.6,
+    "rho": 1.262,
+    "lumen_radius_mm": 3.18,
+    "core_angle_deg": 90,
+    "core_fraction": 0.41,
+    "cap_area_um2": 1571269,
+    "shoulder_angle_deg": 75
+  },
+  "S4": {
+    "RPA": 0.85,
+    "rho": 1.262,
+    "lumen_radius_mm": 1.95,
+    "core_angle_deg": 80,
+    "core_fraction": 0.42,
+    "cap_area_um2": 279253,
+    "shoulder_angle_deg": 70
+  }
+}

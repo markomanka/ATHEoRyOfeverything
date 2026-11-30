@@ -1,0 +1,10 @@
+# Python environment for the analysis scripts (not for the simulation).
+# Create it with:  micromamba create -y -f environment.yml
+# To re-create the atlas files from the full download, also install anndata
+# (see data/atlas/README.md).
+name: atheory
+channels:
+  - conda-forge
+dependencies:
+  - python
+  - pandas

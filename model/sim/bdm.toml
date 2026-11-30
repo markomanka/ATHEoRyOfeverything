@@ -1,0 +1,9 @@
+# ParaView export is off: the model writes its own per-cell tables
+# (docs/data-format.md). Switch it on for visual checks only.
+[visualization]
+export = false
+interval = 10
+
+    [[visualize_agent]]
+    name = "WallCell"
+    additional_data_members = [ "diameter_", "cell_type_", "region_" ]

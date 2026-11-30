@@ -1,0 +1,346 @@
+cells x genes: (259116, 25379)
+title: plaque atlas
+obs columns: ['donor_id', 'dataset', 'cell_type_level1', 'cell_type_level2', 'origin', 'sorting', 'disease_ontology_term_id', 'tissue_type', 'tissue_ontology_term_id', 'suspension_type', 'assay_ontology_term_id', 'development_stage_ontology_term_id', 'sex_ontology_term_id', 'self_reported_ethnicity_ontology_term_id', 'cell_type_ontology_term_id', 'is_primary_data', 'size_factors', 'cell_type', 'assay', 'disease', 'sex', 'tissue', 'self_reported_ethnicity', 'development_stage', 'observation_joinid']
+embeddings: ['X_scpoli', 'X_umap']
+
+== donor_id (73 values) ==
+donor_id
+2_Alsaigh              14148
+4_Slysz                11418
+3_Alsaigh              10404
+1_Alsaigh              10096
+8_Slysz_femoral         9695
+3_Slysz                 8900
+6_Slysz_femoral         8804
+1_2_Slysz               6937
+7_Slysz_femoral         6802
+6_Bashore               6158
+17_Bashore              5960
+8_Bashore               5622
+16_Bashore              5443
+2_Chowdhury             5233
+5_Dib                   5126
+9_Bashore               5075
+6_Dib                   5071
+15_Bashore              4945
+9_Slysz_femoral         4880
+19_Bashore              4619
+6_Fernandez             4590
+18_Bashore              4368
+3_Wirka                 4232
+11_Bashore              4215
+2_Dib                   4211
+7_Bashore               4201
+10_Bashore              4030
+12_Bashore              4016
+1_Chowdhury             3911
+1_Jaiswal               3909
+4_Dib                   3896
+4_Wirka                 3840
+1_Dib                   3766
+14_Bashore              3735
+5_Chowdhury             3629
+2_Pan                   3477
+13_Bashore              3359
+6_Chowdhury             3337
+21_Bashore              3214
+3_Dib                   3123
+2_Wirka                 2887
+3_Pan                   2763
+4_Slysz_femoral         2633
+1_Pan                   2614
+4_Bashore               2561
+20_Bashore              2151
+1_2_3_Slysz_femoral     2035
+5_Bashore               1951
+12_Chowdhury            1928
+2_Fernandez             1673
+2_Jaiswal               1647
+4_Chowdhury             1564
+5_Fernandez             1532
+3_Chowdhury             1121
+1_Emoto_ACS              957
+4_Fernandez              957
+1_Wirka                  792
+3_Fernandez              771
+2_Emoto_SAP              664
+10_Chowdhury             641
+11_Chowdhury             514
+5_Slysz_femoral          500
+9_Pauli                  325
+5_Pauli                  307
+3A_Fernandez             238
+1_Fernandez              213
+7_Pauli                  168
+6_Pauli                  165
+7_Chowdhury              145
+3_Pauli                  106
+4_Pauli                   86
+2_Pauli                   78
+8_Pauli                   34
+
+== dataset (12 values) ==
+dataset
+Bashore          75623
+Slysz_femoral    35349
+Alsaigh          34648
+Slysz            27255
+Dib              25193
+Chowdhury        22023
+Wirka            11751
+Fernandez         9974
+Pan               8854
+Jaiswal           5556
+Emoto             1621
+Pauli             1269
+
+== cell_type_level1 (13 values) ==
+cell_type_level1
+T cell                122190
+Macrophage             37851
+Smooth Muscle Cell     16124
+Monocyte               13370
+NK cell                12483
+EC                     11950
+B cell                 10241
+Fibroblast             10077
+Fibromyocyte            8255
+Dendritic cell          7259
+Neutrophil              3867
+Mast cell               2965
+Plasma cell             2484
+
+== cell_type_level2 (23 values) ==
+cell_type_level2
+CD4 T cell                       68849
+CD8 T cell                       53301
+Other Macrophage                 20036
+Smooth Muscle Cell               16124
+Monocyte                         13370
+NK cell                          12483
+B cell                           10241
+Fibroblast                       10077
+Fibromyocyte                      8255
+TREM2+/Foamy Macrophage           7871
+EC                                5974
+Conventional dendritic cell 2     4691
+HMOX1+ Macrophage                 4457
+EndoMT EC                         4324
+Neutrophil                        3867
+Inflammatory Macrophage           3732
+Mast cell                         2965
+Plasma cell                       2484
+PLIN2+/TREM1+ Macrophage          1755
+Plasmacytoid dendritic cell       1604
+Pro-Angiogenic EC                 1585
+Conventional dendritic cell 1      807
+Undefined                          264
+
+== origin (3 values) ==
+origin
+carotid     188372
+coronary     35395
+femoral      35349
+
+== sorting (3 values) ==
+sorting
+unsorted        132145
+CD45+           104948
+Only T-cells     22023
+
+== disease_ontology_term_id (1 values) ==
+disease_ontology_term_id
+MONDO:0005311    259116
+
+== tissue_type (1 values) ==
+tissue_type
+tissue    259116
+
+== tissue_ontology_term_id (3 values) ==
+tissue_ontology_term_id
+UBERON:0005396    188372
+UBERON:0001621     35395
+UBERON:0002060     35349
+
+== suspension_type (1 values) ==
+suspension_type
+cell    259116
+
+== assay_ontology_term_id (2 values) ==
+assay_ontology_term_id
+EFO:0009922    194813
+EFO:0009899     64303
+
+== development_stage_ontology_term_id (23 values) ==
+development_stage_ontology_term_id
+unknown           122684
+HsapDv:0000159     15428
+HsapDv:0000213     14148
+HsapDv:0000158     11035
+HsapDv:0000169     10241
+HsapDv:0000208     10096
+HsapDv:0000161      9635
+HsapDv:0000160      7727
+HsapDv:0000170      7708
+HsapDv:0000152      5991
+HsapDv:0000156      5443
+HsapDv:0000206      4215
+HsapDv:0000165      4201
+HsapDv:0000172      4030
+HsapDv:0000207      4016
+HsapDv:0000168      3909
+HsapDv:0000140      3735
+HsapDv:0000153      3214
+HsapDv:0000148      2887
+HsapDv:0000209      2614
+HsapDv:0000215      2561
+HsapDv:0000173      1951
+HsapDv:0000171      1647
+
+== sex_ontology_term_id (3 values) ==
+sex_ontology_term_id
+PATO:0000384    127747
+unknown          94728
+PATO:0000383     36641
+
+== self_reported_ethnicity_ontology_term_id (2 values) ==
+self_reported_ethnicity_ontology_term_id
+unknown           253494
+HANCESTRO:0568      5622
+
+== cell_type_ontology_term_id (12 values) ==
+cell_type_ontology_term_id
+CL:0000084    122190
+CL:0000235     37851
+CL:0000192     24379
+CL:0000576     13370
+CL:0000623     12483
+CL:0000115     11950
+CL:0000236     10241
+CL:0000057     10077
+CL:0000451      7259
+CL:0000775      3867
+CL:0000097      2965
+CL:0000786      2484
+
+== is_primary_data (1 values) ==
+is_primary_data
+True    259116
+
+== size_factors: 259116 distinct values, type float64 ==
+
+== cell_type (12 values) ==
+cell_type
+T cell                 122190
+macrophage              37851
+smooth muscle cell      24379
+monocyte                13370
+natural killer cell     12483
+endothelial cell        11950
+B cell                  10241
+fibroblast              10077
+dendritic cell           7259
+neutrophil               3867
+mast cell                2965
+plasma cell              2484
+
+== assay (2 values) ==
+assay
+10x 3' v3    194813
+10x 3' v2     64303
+
+== disease (1 values) ==
+disease
+atherosclerosis    259116
+
+== sex (3 values) ==
+sex
+male       127747
+unknown     94728
+female      36641
+
+== tissue (3 values) ==
+tissue
+carotid artery segment    188372
+coronary artery            35395
+femoral artery             35349
+
+== self_reported_ethnicity (2 values) ==
+self_reported_ethnicity
+unknown             253494
+African American      5622
+
+== development_stage (23 values) ==
+development_stage
+unknown              122684
+65-year-old stage     15428
+87-year-old stage     14148
+64-year-old stage     11035
+75-year-old stage     10241
+82-year-old stage     10096
+67-year-old stage      9635
+66-year-old stage      7727
+76-year-old stage      7708
+58-year-old stage      5991
+62-year-old stage      5443
+80-year-old stage      4215
+71-year-old stage      4201
+78-year-old stage      4030
+81-year-old stage      4016
+74-year-old stage      3909
+46-year-old stage      3735
+59-year-old stage      3214
+54-year-old stage      2887
+83-year-old stage      2614
+89-year-old stage      2561
+79-year-old stage      1951
+77-year-old stage      1647
+
+== observation_joinid: 259116 distinct values, type str ==
+
+== cell_type by tissue ==
+tissue               coronary artery  femoral artery  carotid artery segment
+cell_type                                                                   
+fibroblast                      2500              60                    7517
+T cell                         22773           23276                   76141
+mast cell                         48             408                    2509
+endothelial cell                1839              93                   10018
+smooth muscle cell              3169             301                   20909
+macrophage                      1885            1169                   34797
+B cell                           724            4948                    4569
+dendritic cell                   223             416                    6620
+monocyte                         547             410                   12413
+natural killer cell             1144            2346                    8993
+neutrophil                        15            1763                    2089
+plasma cell                      528             159                    1797
+
+== cell_type by disease ==
+disease              atherosclerosis
+cell_type                           
+fibroblast                     10077
+T cell                        122190
+mast cell                       2965
+endothelial cell               11950
+smooth muscle cell             24379
+macrophage                     37851
+B cell                         10241
+dendritic cell                  7259
+monocyte                       13370
+natural killer cell            12483
+neutrophil                      3867
+plasma cell                     2484
+
+== tissue by disease ==
+disease                 atherosclerosis
+tissue                                 
+coronary artery                   35395
+femoral artery                    35349
+carotid artery segment           188372
+
+donors: 73
+
+== donors per tissue ==
+tissue
+coronary artery           16
+femoral artery             7
+carotid artery segment    50

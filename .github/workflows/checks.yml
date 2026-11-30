@@ -1,0 +1,76 @@
+# Quick checks: geometry library, distance-to-cap profiles, stage script and
+# atlas composition. Needs only a C++17 compiler, numpy and pandas.
+name: checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Python packages
+        run: pip install --quiet numpy pandas
+
+      - name: Geometry library tests
+        working-directory: model/geometry
+        run: |
+          mkdir -p build
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -o build/test_wall_geometry test_wall_geometry.cc
+          build/test_wall_geometry
+
+      - name: Synthetic section through the distance-to-cap profile
+        working-directory: model/geometry
+        run: |
+          g++ -std=c++17 -O2 -Wall -Wextra -Werror -o build/section_sample section_sample.cc
+          build/section_sample --stage S4 --cells build/cells.csv --bands build/bands.csv
+          python ../../analysis/distance_profiles.py --cells build/cells.csv \
+            --bands build/bands.csv --out build/profile.csv
+          python - <<'PY'
+          import pandas as pd
+          p = pd.read_csv("build/profile.csv")
+          shares = p[p.cell_type != "endothelial"].groupby("cell_type")["share_in_band"].median()
+          expected = {"smooth_muscle": 0.50, "macrophage": 0.205, "t_cell": 0.295}
+          for k, v in expected.items():
+              # shares are renormalised without endothelium only roughly; allow a wide band
+              assert abs(shares[k] - v) < 0.08, (k, shares[k], v)
+          print("profile shares match the placed composition:", shares.round(3).to_dict())
+          PY
+
+      - name: Stage script reproduces the specified stages
+        run: |
+          python scripts/geometry/stages.py > /dev/null
+          python - <<'PY'
+          import json
+          s = json.load(open("docs/figures/stages.json"))
+          assert abs(s["S2"]["RPA"] - 0.40) < 1e-3, s["S2"]
+          assert abs(s["S2"]["rho"] - 1.262) < 2e-3, s["S2"]
+          assert abs(s["S4"]["core_fraction"] - 0.42) < 0.01, s["S4"]
+          assert abs(s["S4"]["lumen_radius_mm"] - 1.95) < 0.01, s["S4"]
+          print("stages match the specification")
+          PY
+
+      - name: Atlas composition reproduces the register values
+        run: |
+          python analysis/atlas_composition.py | tee atlas.log
+          grep -q "Unsorted carotid: 120394 cells, 32 donors, 4 datasets" atlas.log
+          python - <<'PY'
+          import pandas as pd
+          c = pd.read_csv("analysis/output/composition_unsorted_carotid.csv", index_col=0)
+          assert abs(c.loc["T cell", "median"] - 28.95) < 0.05, c.loc["T cell"]
+          assert abs(c.loc["Macrophage", "median"] - 19.91) < 0.05, c.loc["Macrophage"]
+          print("atlas composition matches the register")
+          PY

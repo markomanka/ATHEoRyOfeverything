@@ -1,0 +1,18 @@
+# Large downloads: fetch them again with the scripts instead
+*.h5ad
+
+# Unpublished or confidential data never go in this repository
+private/
+data/private/
+
+# Generated tables (re-created by the analysis scripts)
+analysis/output/
+
+# Editor and system files
+.DS_Store
+*~
+__pycache__/
+
+# Build folders and simulation output
+model/**/build/
+output/
