@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 240
     defaults:
       run:
-        shell: bash -el {0}
+        shell: bash -el -o pipefail {0}
     steps:
       - uses: actions/checkout@v4
 
@@ -107,6 +107,7 @@ jobs:
           sys.path.insert(0, "../volume")
           import generate_volume as gv
           labels, dist, depth, meta = gv.read("volume/collar_5w")
+          assert sys.argv[1].endswith("cells_step_000010.csv"), f"last export is {sys.argv[1]}"
           c = pd.read_csv(sys.argv[1])
           expected = np.array(gv.REGIONS)[gv.lookup(labels, meta, c.x_um, c.y_um, c.z_um)]
           mismatch = float((expected != c.region).mean())
