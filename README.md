@@ -11,8 +11,8 @@ tissue-level findings in carotid plaques.
 
 | Folder | What it holds |
 |---|---|
-| `docs/` | Plan, 3D specification (`vessel-segment-spec.md`), data format, model notes, literature |
-| `references/` | Reference register of parameter and benchmark values, with sources and verification status; extraction prompts and raw exports |
+| `docs/` | Plan, 3D specification (`vessel-segment-spec.md`), data format, model notes, literature; behaviour catalogue |
+| `references/` | Reference register of parameter and benchmark values, with sources and verification status; extraction prompts and raw exports; curated ligand-receptor interactions |
 | `data/atlas/` | Annotation table from the integrated human plaque atlas, and scripts to re-create it |
 | `analysis/` | Scripts that compute values from the data (e.g. cell-type composition) |
 | `scripts/geometry/` | Stage geometries and figures for the wall cross-section |

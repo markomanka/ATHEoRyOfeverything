@@ -72,3 +72,10 @@ register records what was read where.
 | Deng et al. 2021, https://doi.org/10.21037/qims-20-1291 | Tortuosity and basilar plaque (abstract) |
 | Kigka et al. 2018 (preprint), https://arxiv.org/abs/1903.05525; Borisenko et al. 2022, https://doi.org/10.1007/s10958-022-05842-8 | 3D reconstruction from CT (abstracts) |
 | Wei et al. 2020, https://doi.org/10.21037/qims.2019.09.11; Balu et al. 2026, https://doi.org/10.1016/j.jocmr.2026.102733 | Carotid 3D vessel-wall MRI: wall measures; plaque components (abstracts) |
+
+## Cell behaviour and signalling
+
+| Paper or resource | Use |
+|---|---|
+| Bound et al. 2026 (preprint, not peer reviewed), https://doi.org/10.64898/2026.11.23.768742 | Myeloid states as a fixed modular set; lipid- vs scar-associated TREM2+ macrophages; TGF-beta and R848 polarizations; scLAVI mapping |
+| LIANA ligand-receptor resource (OmniPath consensus, CellPhoneDB, CellChatDB and others), https://github.com/saezlab/liana-py | Source of the curated interactions in `references/interactions/` |

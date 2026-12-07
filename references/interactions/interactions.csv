@@ -1,0 +1,20 @@
+id,behaviour,ligand,receptor,mouse_ligand,as_listed_human,in_consensus,in_cellphonedb,in_cellchatdb,n_source_databases,in_mouse_consensus,sender,receiver,note
+I01,B2 monocyte entry,CCL2,CCR2,Ccl2,CCL2 -> CCR2,True,True,True,14,True,"endothelium, SMC, macrophage",monocyte,
+I02,B2 monocyte entry,CCL5,CCR5,Ccl5,CCL5 -> CCR5,True,True,True,12,True,"platelet, T cell, endothelium","monocyte, T cell",CCL5 also binds CCR1 and CCR3
+I03,B2 monocyte entry,CX3CL1,CX3CR1,Cx3cl1,CX3CL1 -> CX3CR1,True,True,True,15,True,"endothelium, SMC",monocyte,
+I04,B2 monocyte entry,VCAM1,ITGA4+ITGB1,Vcam1,VCAM1 -> ITGA4_ITGB1,True,False,True,3,True,endothelium,"monocyte, T cell","adhesion, not soluble"
+I05,B2 monocyte entry,ICAM1,ITGAL+ITGB2,Icam1,ICAM1 -> ITGAL_ITGB2,True,True,True,5,True,endothelium,"monocyte, neutrophil, T cell","adhesion, not soluble"
+I06,B2 monocyte entry,SELE,SELPLG,Sele,,False,True,True,8,False,endothelium,"monocyte, neutrophil",rolling; listed with SELPLG or CD44 depending on source
+I07,B3 differentiation,CSF1,CSF1R,Csf1,CSF1_IL34 -> CSF1R,True,True,True,14,True,"endothelium, SMC","monocyte, macrophage",filed as CSF1_IL34 in the consensus
+I08,B8 CXCR4 axis,CXCL12,CXCR4,Cxcl12,CXCL12 -> CXCR4,True,True,True,15,True,"SMC, endothelium, stromal","neutrophil, T cell, monocyte",Bot 2014
+I09,B7 neutrophil entry,CXCL1,CXCR2,Cxcl1,CXCL1 -> CXCR2,True,True,True,12,True,"macrophage, endothelium",neutrophil,mouse KC; Bound 2026 (R848 state)
+I10,B7 neutrophil entry,CXCL2,CXCR2,Cxcl2,CXCL2 -> CXCR2,True,True,True,14,True,macrophage,neutrophil,Bound 2026 (R848 state)
+I11,B7 neutrophil entry,CXCL8,CXCR1,,CXCL8 -> CXCR1,True,True,True,11,False,"macrophage, endothelium",neutrophil,no mouse orthologue: human version only
+I12,B5 macrophage states,TGFB1,TGFBR1+TGFBR2,Tgfb1,TGFB1 -> ACVR1_TGFBR1_TGFBR2; TGFB1 -> TGFBR1_TGFBR2,True,True,True,4,True,"macrophage, SMC, endothelium (high shear)","macrophage, SMC",Bound 2026: towards scar-associated state; Slager 2005b
+I13,B5 macrophage states,SPP1,CD44,Spp1,SPP1 -> CD44,True,True,True,11,True,scar-associated macrophage,"SMC, fibroblast",Bound 2026
+I14,B5 macrophage states,SPP1,ITGAV+ITGB3,Spp1,SPP1 -> ITGAV_ITGB3,True,True,True,5,True,scar-associated macrophage,"SMC, endothelium",Bound 2026
+I15,B5 macrophage states,IL1B,IL1R1+IL1RAP,Il1b,IL1B -> IL1R1_IL1RAP,True,True,True,4,True,macrophage (inflammatory state),"endothelium, SMC, macrophage",Bound 2026 (R848 state)
+I16,B5 macrophage states,IFNG,IFNGR1+IFNGR2,Ifng,IFNG -> IFNGR1_IFNGR2,True,False,True,4,True,T cell,macrophage,lymphoid module input
+I17,B5 macrophage states,IL10,IL10RA+IL10RB,Il10,IL10 -> IL10RA_IL10RB,True,True,True,5,True,"macrophage, T cell",macrophage,
+I18,B6 efferocytosis,GAS6,MERTK,Gas6,GAS6 -> MERTK,True,True,True,13,True,"SMC, macrophage",macrophage,bridges apoptotic cells to MERTK
+I19,B9 smooth muscle,PDGFB,PDGFRB,Pdgfb,PDGFB -> PDGFRA_PDGFRB,True,True,True,13,True,"endothelium, macrophage",SMC,migration and proliferation

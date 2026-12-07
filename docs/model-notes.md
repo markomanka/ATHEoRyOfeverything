@@ -42,7 +42,7 @@ Run from `model/sim`, where `wall.cfg` is. The cling message about
 
 ## Next
 
-1. Behaviour catalogue.
+1. Implement behaviours B1-B3 from `docs/behaviour-catalogue.md`.
 
 ## BioDynaMo version
 

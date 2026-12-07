@@ -44,8 +44,9 @@ Human carotid at cell resolution: 10^7 to 10^8 cells, large server.
 
 ## Next
 
-1. Behaviour catalogue (shear-dependent endothelium, monocyte entry from
-   lumen and microvessels).
+1. Behaviour catalogue: draft 0.1 in `docs/behaviour-catalogue.md`, with 19
+   curated interactions; next, implement B1-B3 (endothelium, monocyte entry,
+   differentiation).
 
 ## Out of scope
 
