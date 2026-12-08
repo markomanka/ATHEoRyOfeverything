@@ -79,3 +79,27 @@ register records what was read where.
 |---|---|
 | Bound et al. 2026 (preprint, not peer reviewed), https://doi.org/10.64898/2026.11.23.768742 | Myeloid states as a fixed modular set; lipid- vs scar-associated TREM2+ macrophages; TGF-beta and R848 polarizations; scLAVI mapping |
 | LIANA ligand-receptor resource (OmniPath consensus, CellPhoneDB, CellChatDB and others), https://github.com/saezlab/liana-py | Source of the curated interactions in `references/interactions/` |
+
+## Added 8 December 2026
+
+Shear, flow and the collar model:
+
+- Xing R, et al. Temporal and spatial changes in wall shear stress during atherosclerotic plaque progression in mice. R Soc Open Sci 2018;5:171447. https://doi.org/10.1098/rsos.171447
+- Xing R. Wall shear stress and atherosclerotic plaque progression (thesis, Erasmus University Rotterdam, 2017). https://repub.eur.nl/pub/117214
+- Ding SF, et al. A causal relationship between shear stress and atherosclerotic lesions in apolipoprotein E knockout mice assessed by ultrasound biomicroscopy. Am J Physiol Heart Circ Physiol 2010;298:H2121-9. https://doi.org/10.1152/ajpheart.00308.2009 (printed shear values ten times too low; see the register)
+- Cheng C, et al. Atherosclerotic lesion size and vulnerability are determined by patterns of fluid shear stress. Circulation 2006;113:2744-53. https://doi.org/10.1161/CIRCULATIONAHA.105.590018 (abstract only)
+- van Bochove GS, et al. MRI-determined carotid artery flow velocities and wall shear stress in a mouse model of vulnerable and stable atherosclerotic plaque. MAGMA 2010;23:77-84. https://doi.org/10.1007/s10334-010-0200-4 (abstract only)
+- Zhang X, Zhu X, Chen B. Inhibition of collar-induced carotid atherosclerosis by recombinant apoA-I cysteine mutants in apoE-deficient mice. J Lipid Res 2010;51:3434-42. https://doi.org/10.1194/jlr.M008573
+
+Lipid physical state and crystals:
+
+- Engelman DM, Hillman GM. Molecular organization of the cholesteryl ester droplets in the fatty streaks of human aorta. J Clin Invest 1976;58:997-1007.
+- Ginsburg GS, Atkinson D, Small DM. Physical properties of cholesteryl esters. Prog Lipid Res 1984;23:135-67. https://doi.org/10.1016/0163-7827(84)90002-X
+- Mitov M. Cholesteric liquid crystals in living matter. Soft Matter 2017;13:4176-209. https://doi.org/10.1039/c7sm00384f
+- Yutani C, et al. Hypothesis on the role of cholesterol crystals in spontaneously ruptured aortic plaques. Am Heart J Plus 2025;51:100507. https://doi.org/10.1016/j.ahjo.2025.100507
+- Nishimura S, et al. Cholesterol crystal as a new feature of coronary vulnerable plaques: an optical coherence tomography study. J Cardiol 2017;69:253-9. https://doi.org/10.1016/j.jjcc.2016.04.003
+- Pelcovits RA, Meyer RB. Piezoelectricity of cholesteric elastomers. Preprint, 1994. https://arxiv.org/abs/cond-mat/9412091
+
+Mechanosensing:
+
+- Shinge SAU, et al. Mechanosensitive Piezo1 channel evoked-mechanical signals in atherosclerosis. J Inflamm Res 2021;14:3621-36. https://doi.org/10.2147/JIR.S319789 (narrative review; primary sources still to be read)
