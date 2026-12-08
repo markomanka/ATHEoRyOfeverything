@@ -119,7 +119,7 @@ jobs:
           print(f"{len(c)} cells; regions match the volume ({mismatch:.2%} differ)")
           PY
           python ../../analysis/virtual_section.py --volume volume/collar_5w --cells "$LAST" \
-            --from 500 --to 1600 --every 100 --out output/vessel_wall/sections.csv
+            --from 1000 --to 3000 --every 100 --protocol immersion_paraffin --out output/vessel_wall/sections.csv
           python ../../analysis/distance_profiles.py --cells output/vessel_wall/sections.csv \
             --out output/vessel_wall/profile.csv | head -n 3
 

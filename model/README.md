@@ -30,11 +30,14 @@ cd .. && ./build/vessel_wall                              # thin-slab harness
 ATHEORY_CONFIG=wall3d.cfg ./build/vessel_wall             # 3D label volume
 ```
 
-Virtual sections of a 3D run, measured like slides:
+The volume is at in vivo size. Virtual sections of a 3D run are deformed to
+what a slide shows under a histology protocol (`model/volume/deformation.py`)
+and measured like slides; `--from` and `--to` are positions along the living
+vessel, `--every` is the spacing on the processed block:
 
 ```bash
 python analysis/virtual_section.py --volume model/sim/volume/collar_5w \
   --cells model/sim/output/vessel_wall/cells_step_000010.csv \
-  --from 500 --to 1600 --every 100 --out sections.csv
+  --from 1000 --to 3000 --every 100 --protocol immersion_paraffin --out sections.csv
 python analysis/distance_profiles.py --cells sections.csv --out profile.csv
 ```

@@ -13,7 +13,16 @@ One format for model output and for histology, so that the same code
 | `distance_to_cap_um` | yes | Shortest distance from the cell centre to the fibrous cap; 0 inside the cap |
 | `region` | no | `cap`, `necrotic_core`, `shoulder_left`, `shoulder_right`, `shoulder_upstream`, `shoulder_downstream`, `plaque_base`, `plaque_fibrous`, `plaque_free_wall`, `media`, `adventitia`, `lumen` |
 | `z_um` | no | Model output only; used to keep cells near the mid-plane, like a section |
-| `section_id`, `plaque_id` | no | For histology with several sections or plaques per file; virtual sections also carry `section_z_um` and the cell's own `z_cell_um` |
+| `section_id`, `plaque_id` | no | For histology with several sections or plaques per file |
+
+Virtual sections (`analysis/virtual_section.py`) add:
+
+| Column | Meaning |
+|---|---|
+| `protocol` | Histology protocol applied (`in_vivo`, `immersion_paraffin`, `pressure_fixed_cryo`; `model/volume/deformation.py`). `x_um`, `y_um` and `distance_to_cap_um` are slide micrometres under that protocol |
+| `section_z_um`, `section_block_um` | Position of the section along the living vessel, and along the processed block |
+| `x_invivo_um`, `y_invivo_um`, `z_cell_um` | The cell's position in the living vessel |
+| `intima_depth_fraction` | Share of the intima area between the lumen and the cell along its ray (0 at the lumen, 1 at the IEL); the same in vivo and on the slide, so the preferred depth measure for comparisons. Empty outside the intima |
 
 Extra columns (marker intensities, niche labels) are kept and ignored.
 
@@ -33,6 +42,8 @@ without it, counts and shares per band.
   surface or its luminal border; how the cap itself was segmented).
 - Whether per-cell tables can be shared, or only summaries by band.
 - Section thickness and whether counts are nuclei or whole-cell profiles.
+- Fixation and embedding (pressure or immersion; paraffin or cryosections),
+  which set the factors between the living vessel and the slide.
 
 ## Label volumes (model geometry)
 
@@ -49,3 +60,6 @@ converter from imaged geometries, read by `model/volume/label_volume.h`:
 
 The vessel axis is z, with flow towards +z (smaller z is upstream); the
 plaque points towards +y; "right" is towards +x.
+
+All lengths are in vivo sizes. `model/volume/shear.py` gives wall shear stress
+along the vessel from the lumen area of each slice (steady Poiseuille flow).

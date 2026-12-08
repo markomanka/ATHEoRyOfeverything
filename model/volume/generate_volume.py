@@ -7,6 +7,11 @@ docs/vessel-segment-spec.md.
 
     python model/volume/generate_volume.py --preset collar_5w --out volume/collar_5w
 
+All lengths are in vivo sizes (the pressurised, stretched vessel). What a
+histological section shows after excision and processing is computed at
+virtual sectioning, by model/volume/deformation.py; targets taken from
+histology are converted to in vivo size with the same factors.
+
 Coordinates in micrometres. The vessel axis is z (flow towards +z, so smaller
 z is upstream); the plaque points towards +y; theta = 0 at +y, theta > 0
 towards +x ("right"). Needs numpy and scipy.
@@ -19,6 +24,8 @@ from pathlib import Path
 import numpy as np
 from scipy import ndimage
 
+from deformation import PROTOCOLS
+
 REGIONS = ["lumen", "cap", "necrotic_core", "shoulder_left", "shoulder_right",
            "shoulder_upstream", "shoulder_downstream", "plaque_base",
            "plaque_fibrous", "plaque_free_wall", "media", "adventitia", "outside"]
@@ -28,35 +35,40 @@ R = {name: i for i, name in enumerate(REGIONS)}
 @dataclass
 class Params:
     """Values marked ASSUMPTION await measurements (reference register)."""
-    # Healthy mouse common carotid, derived from Baetta 2007 Table 2 and the
-    # 0.36 mm outer diameter of von der Thuesen 2001.
-    lumen_radius: float = 125.0
-    t_intima: float = 2.0            # ASSUMPTION: endothelium and thin intima
-    t_media: float = 25.0
-    t_adventitia: float = 28.0       # outer radius 180 um
-    # Collar: inner diameter 0.3 mm (von der Thuesen 2001); length 3 mm
-    # (Baetta 2007; Maastricht protocol still to confirm).
-    collar_start: float = 1600.0
+    # Healthy mouse common carotid in vivo. Lumen diameter 0.50 mm by
+    # ultrasound (Ding 2010). Wall layers: the histological 2, 25 and 28 um
+    # (Baetta 2007 Table 2; von der Thuesen 2001) converted to in vivo size
+    # with the immersion_paraffin factors, tissue area conserved (derived).
+    lumen_radius: float = 250.0
+    t_intima: float = 1.0            # ASSUMPTION: endothelium and thin intima
+    t_media: float = 13.0
+    t_adventitia: float = 16.0       # outer radius 280 um
+    # Collar: inner diameter 0.3 mm (von der Thuesen 2001; Ding 2010); length
+    # 3 mm (Baetta 2007; 2.5 mm in Ding 2010; Maastricht protocol to confirm).
+    collar_start: float = 3000.0
     collar_length: float = 3000.0
     collar_inner_radius: float = 150.0
     collar_taper: float = 50.0       # ASSUMPTION: transition length at each edge
-    # Plaque upstream of the collar (von der Thuesen 2001; Donners 2005).
+    # Plaque upstream of the collar (von der Thuesen 2001; Donners 2005);
+    # lesions lie 0.5 to 2.5 mm upstream of the collar (Ding 2010).
     plaque: bool = False
-    plaque_length: float = 1000.0    # ASSUMPTION
+    plaque_length: float = 2500.0
     plaque_peak: float = 0.8         # ASSUMPTION: 0 upstream end, 1 at the collar
     eccentricity: float = 0.5        # ASSUMPTION: 0 concentric, 1 fully eccentric
     target_lumen_area: float = 0.0   # at the peak; 0 means use plaque_thickness
     plaque_thickness: float = 0.0    # H, used when no target lumen area
-    remodelling: float = 1.0         # IEL radius factor at the peak (outward)
+    remodelling: float = 1.0         # IEL radius factor at the peak
     t_media_peak: float = 0.0        # media thickness at the peak; 0 keeps t_media
-    t_cap: float = 15.0              # ASSUMPTION
+    # Cap and base in vivo. On an immersion-fixed section the tissue next to
+    # the lumen appears about twice as thick (deformation.py).
+    t_cap: float = 10.0              # ASSUMPTION
     t_base: float = 10.0             # ASSUMPTION
     min_core: float = 20.0           # core only where plaque is this much thicker than cap + base
     target_core_share: float = 0.0   # share of plaque volume; > 0 fits min_core to it
     shoulder_angle_width: float = 20.0   # degrees, ASSUMPTION
-    shoulder_axial_width: float = 50.0   # um, ASSUMPTION
+    shoulder_axial_width: float = 100.0  # um, ASSUMPTION
     # Domain and resolution
-    length: float = 5000.0
+    length: float = 6500.0
     voxel: float = 5.0
     margin: float = 10.0
     preset: str = "custom"
@@ -65,37 +77,52 @@ class Params:
 
 PRESETS = {
     "healthy": dict(),
-    # Donners 2005, controls, section of maximal stenosis upstream of the collar:
+    # Donners 2005, controls, section of maximal stenosis upstream of the collar,
+    # as measured on the slide:
     # 5 weeks: plaque 58,500, lumen 24,600, media 33,800 um^2;
     # 9 weeks: plaque 76,700, lumen 7,500, media 50,200 um^2.
-    # Core share: no collar-model value yet; 27% is Lee and Vazquez 2015,
-    # aortic root after 14 weeks (different site and time; ASSUMPTION).
-    "collar_5w": dict(plaque=True, target_lumen_area=24600.0, plaque_area_target=58500.0,
-                      media_area_target=33800.0, target_core_share=0.27),
+    # ASSUMPTION: those sections follow the immersion_paraffin protocol.
+    # Core share 21%: necrotic core 21.1 +/- 7.7 % of plaque area next to a
+    # tapered cast at 9 weeks (Xing 2018). ASSUMPTION for the collar and for
+    # 5 weeks; replaces 27% from the aortic root (Lee and Vazquez 2015).
+    "collar_5w": dict(plaque=True, histology=dict(lumen=24600.0, plaque=58500.0, media=33800.0),
+                      protocol="immersion_paraffin", target_core_share=0.21),
     # By 9 weeks the plaque must wrap further around the vessel: with the
     # 5-week eccentricity no thickness reaches the lumen area (ASSUMPTION 0.3).
-    "collar_9w": dict(plaque=True, target_lumen_area=7500.0, plaque_area_target=76700.0,
-                      media_area_target=50200.0, eccentricity=0.3, target_core_share=0.27),
+    "collar_9w": dict(plaque=True, histology=dict(lumen=7500.0, plaque=76700.0, media=50200.0),
+                      protocol="immersion_paraffin", eccentricity=0.3, target_core_share=0.21),
 }
+
+
+def in_vivo_areas(histology, protocol):
+    """Areas measured on a slide -> in vivo areas (deformation.py)."""
+    pr = PROTOCOLS[protocol]
+    return {"lumen": histology["lumen"] / pr.lumen_area_factor,
+            "plaque": histology["plaque"] / pr.tissue_area_factor,
+            "media": histology["media"] / pr.tissue_area_factor}
 
 
 def preset_params(name):
     p = Params(preset=name)
     spec = dict(PRESETS[name])
-    plaque_area = spec.pop("plaque_area_target", None)
-    media_area = spec.pop("media_area_target", None)
+    histology = spec.pop("histology", None)
+    protocol = spec.pop("protocol", "in_vivo")
     for k, v in spec.items():
         setattr(p, k, v)
-    if plaque_area is not None:
+    if histology is not None:
+        area = in_vivo_areas(histology, protocol)
+        p.target_lumen_area = area["lumen"]
         # IEL area = lumen + plaque at the peak; media area sets EEL.
-        iel_area = p.target_lumen_area + plaque_area
+        iel_area = area["lumen"] + area["plaque"]
         iel_radius = np.sqrt(iel_area / np.pi)
         p.remodelling = iel_radius / (p.lumen_radius + p.t_intima)
-        eel_radius = np.sqrt((iel_area + media_area) / np.pi)
+        eel_radius = np.sqrt((iel_area + area["media"]) / np.pi)
         p.t_media_peak = eel_radius - iel_radius
-        p.sources = {"peak section": "Donners 2005, Table 2 (controls)",
-                     "healthy wall": "Baetta 2007 Table 2; von der Thuesen 2001",
-                     "collar": "von der Thuesen 2001 (inner diameter); Baetta 2007 (length)"}
+        p.sources = {"peak section": "Donners 2005, Table 2 (controls), converted to in vivo size",
+                     "histology_um2": histology, "protocol": protocol,
+                     "in_vivo_um2": {k: round(float(v), 1) for k, v in area.items()},
+                     "healthy wall": "Ding 2010 (lumen); Baetta 2007 Table 2 and von der Thuesen 2001 (layers, converted)",
+                     "collar": "von der Thuesen 2001, Ding 2010 (inner diameter); Baetta 2007 (length)"}
     return p
 
 
@@ -258,6 +285,7 @@ def build_once(p):
 
     meta = {
         "format": "atheory-label-volume/1",
+        "size": "in vivo",
         "shape_zxy": list(labels.shape),
         "voxel_um": v,
         "origin_um": [float(zs[0] - v / 2), float(xs[0] - v / 2), float(xs[0] - v / 2)],  # z, x, y

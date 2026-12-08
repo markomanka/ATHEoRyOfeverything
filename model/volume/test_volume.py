@@ -11,6 +11,8 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "analysis"))
 import generate_volume as gv  # noqa: E402
 import sample_cells  # noqa: E402
+import deformation as df  # noqa: E402
+import shear  # noqa: E402
 import virtual_section  # noqa: E402
 
 work = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "build"
@@ -36,20 +38,50 @@ p = gv.preset_params("healthy")
 L, D, Dp, m = gv.build(p)
 gv.write(work / "healthy", L, D, Dp, m)
 lum_far = (L[100] == gv.R["lumen"]).sum() * p.voxel ** 2
-lum_collar = (L[600] == gv.R["lumen"]).sum() * p.voxel ** 2
-check(abs(lum_far - np.pi * 125 ** 2) / (np.pi * 125 ** 2) < 0.03, f"healthy lumen area {lum_far}")
-check(abs(1 - lum_collar / lum_far - 0.31) < 0.03, f"collar narrows lumen area by ~31% ({1 - lum_collar / lum_far:.3f})")
+lum_collar = (L[900] == gv.R["lumen"]).sum() * p.voxel ** 2
+check(abs(lum_far - np.pi * 250 ** 2) / (np.pi * 250 ** 2) < 0.02, f"healthy lumen area in vivo {lum_far}")
+# Collar of 0.3 mm inner diameter around a vessel of 0.56 mm: lumen diameter
+# about 0.27 mm (Ding 2010 assumed 0.30; continuity of their velocities gives 0.24).
+d_collar = 2 * np.sqrt(lum_collar / np.pi)
+check(240 < d_collar < 300, f"lumen diameter inside the collar {d_collar:.0f} um")
 check(not (L == gv.R["cap"]).any(), "healthy segment has no cap")
 
-# Plaques: peak section reproduces Donners 2005, upstream of the collar.
+# Shear (Poiseuille): baseline against Xing 2018 (14.4 +/- 9.4 Pa); inside the
+# collar relative to baseline against Ding 2010 (2.7 to 3.6 times).
+z, tau0 = shear.profile(L, m, shear.FLOW_BASELINE_MM3_S)
+check(8 < tau0[100] < 20, f"baseline shear {tau0[100]:.1f} Pa")
+_, tau1 = shear.profile(L, m, shear.FLOW_BASELINE_MM3_S * shear.FLOW_FACTOR_COLLAR)
+check(abs(tau1[100] / tau0[100] - 0.38) < 0.01, "upstream shear falls to 0.38 of baseline")
+check(2.0 < tau1[900] / tau0[100] < 4.0, f"shear inside the collar {tau1[900] / tau0[100]:.2f} times baseline")
+
+# Deformation: a healthy in vivo section, processed, shows the histological
+# wall the in vivo layers were derived from (radii 125, 127, 152, 180 um).
+pr = df.PROTOCOLS["immersion_paraffin"]
+check(abs(pr.axial_factor - 0.49) < 0.005, f"axial factor {pr.axial_factor:.3f} (Xing 2018: 0.49)")
+a = np.full(360, 250.0)
+for r_v, r_h in [(250.0, 125.0), (251.0, 127.0), (264.0, 152.0), (280.0, 180.0)]:
+    x, y = df.to_section(np.array([0.0]), np.array([r_v]), a, (0.0, 0.0), pr)
+    check(abs(y[0] - r_h) < 1.5, f"in vivo radius {r_v} -> slide {y[0]:.1f} (expected {r_h})")
+rng = np.random.default_rng(0)
+rr = np.sqrt(rng.uniform(250 ** 2, 280 ** 2, 20000)); th = rng.uniform(-np.pi, np.pi, 20000)
+x, y = df.to_section(rr * np.sin(th), rr * np.cos(th), a, (0.0, 0.0), pr)
+inner = (np.hypot(x, y) ** 2 < (125 ** 2 + 180 ** 2) / 2).mean()
+check(abs(inner - 0.5) < 0.02, f"deformation conserves relative tissue area ({inner:.3f})")
+same = df.PROTOCOLS["in_vivo"]
+x2, y2 = df.to_section(rr * np.sin(th), rr * np.cos(th), a, (0.0, 0.0), same)
+check(np.allclose(x2, rr * np.sin(th)) and np.allclose(y2, rr * np.cos(th)), "in_vivo protocol changes nothing")
+
+# Plaques: the peak section, upstream of the collar, reproduces Donners 2005
+# once converted to the slide (lumen by c^2, tissue by f).
 for preset, lumen_t, plaque_t in [("collar_5w", 24600, 58500), ("collar_9w", 7500, 76700)]:
     p = gv.preset_params(preset)
     L, D, Dp, m = gv.build(p)
     iz, zpk, lum, plq = peak_section(L, p)
+    lum, plq = lum * pr.lumen_area_factor, plq * pr.tissue_area_factor
     check(abs(lum - lumen_t) / lumen_t < 0.05, f"{preset} peak lumen {lum} vs {lumen_t}")
     check(abs(plq - plaque_t) / plaque_t < 0.03, f"{preset} peak plaque {plq} vs {plaque_t}")
     check(zpk < p.collar_start, f"{preset} peak upstream of the collar ({zpk})")
-    check(abs(m["core_share_of_plaque"] - 0.27) < 0.02, f"{preset} core share {m['core_share_of_plaque']:.3f}")
+    check(abs(m["core_share_of_plaque"] - 0.21) < 0.02, f"{preset} core share {m['core_share_of_plaque']:.3f}")
     for r in ["cap", "necrotic_core", "shoulder_left", "shoulder_right", "shoulder_upstream",
               "shoulder_downstream", "plaque_base", "plaque_fibrous"]:
         check((L == gv.R[r]).any(), f"{preset} has region {r}")
@@ -71,11 +103,28 @@ check(np.array_equal(L2, L5) and np.array_equal(D2, D5), "volume files read back
 cells = sample_cells.sample(work / "collar_5w", density_per_mm3=90000, seed=1)
 check(10_000 < len(cells) < 100_000, f"cell count {len(cells)} in the expected order of magnitude")
 labels, _, _, meta = gv.read(work / "collar_5w")
-sec = virtual_section.cut(cells, labels, meta, np.arange(700, 1501, 100), thickness=10)
-check(sec.section_id.nunique() == 9, "nine sections every 100 um")
+zs = virtual_section.section_positions(1000, 2900, 100, "immersion_paraffin")
+check(abs((zs[1] - zs[0]) - 100 / 0.49) < 1.0, f"100 um on the block is {zs[1] - zs[0]:.0f} um in vivo")
+sec = virtual_section.cut(cells, labels, meta, zs, thickness=10, protocol="immersion_paraffin")
+raw = virtual_section.cut(cells, labels, meta, zs, thickness=10, protocol="in_vivo")
+check(sec.section_id.nunique() == len(zs), f"{len(zs)} sections")
 with_cap = sec.groupby("section_z_um").distance_to_cap_um.max()
 check((with_cap > 0).sum() >= 3, "several sections cross the capped plaque")
 check(((sec.z_cell_um - sec.section_z_um).abs() <= 5.0001).all(), "sections keep cells within half a cell diameter")
+# What the deformation must not change: which cells, their regions, their
+# area depth fraction. What it must change: sizes.
+check(len(sec) == len(raw) and (sec.region.values == raw.region.values).all(), "same cells and regions on the slide")
+check(np.allclose(sec.intima_depth_fraction.fillna(-1), raw.intima_depth_fraction.fillna(-1)), "depth fraction unchanged")
+check(np.allclose(raw.x_um, raw.x_invivo_um) and np.allclose(raw.distance_to_cap_um[raw.region == "cap"], 0), "in vivo sections undeformed")
+pk = sec[sec.section_z_um == sec.section_z_um.unique()[np.argmin(np.abs(sec.section_z_um.unique() - 2490))]]
+r_slide = np.hypot(pk.x_um - pk.x_um.mean(), pk.y_um - pk.y_um.mean()).max()
+r_vivo = np.hypot(pk.x_invivo_um - pk.x_invivo_um.mean(), pk.y_invivo_um - pk.y_invivo_um.mean()).max()
+check(r_slide < 0.9 * r_vivo, f"slide smaller than the living vessel ({r_slide:.0f} vs {r_vivo:.0f} um)")
+inside = sec[sec.region.isin(["cap", "necrotic_core", "plaque_base", "plaque_fibrous"])]
+frac = inside.intima_depth_fraction
+check(frac.notna().mean() > 0.95 and frac.dropna().between(0, 1).all(), "depth fraction within 0..1 in the plaque")
+check(sec[sec.region == "cap"].intima_depth_fraction.mean() < sec[sec.region == "plaque_base"].intima_depth_fraction.mean(),
+      "cap cells lie nearer the lumen than base cells, by depth fraction")
 
 print(f"{len(fails)} FAILED" if fails else "all volume tests passed")
 sys.exit(1 if fails else 0)

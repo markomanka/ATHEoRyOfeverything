@@ -30,6 +30,8 @@ The collar changes local flow, and lesions in this model form predominantly upst
 
 Every geometry, generated or imaged, ends up as one 3D volume in which each voxel holds a region label, the distance to the cap, and local coordinates along and around the vessel; the simulation only looks these up, so it needs no mesh code.
 
+The volume is built at in vivo size, the pressurised and stretched vessel: for the mouse carotid a lumen 0.50 mm across (Ding 2010), about half of that on an immersion-fixed slide. Shear, diffusion and migration all depend on true lengths, so the shrinkage of histology is applied where it happens, at virtual sectioning, and targets taken from slides are converted to in vivo size with the same factors.
+
 The parametric generator builds the volume from a few descriptions:
 
 - **Centreline.** A curve with arc length s: for the collared carotid, a near-straight tube narrowed by the collar over a short length; for the arch later, a bend plus a branch leaving at angle α from position s_b, with its own centreline.
@@ -74,9 +76,22 @@ Sections a short distance apart can show no plaque, a large eccentric one, or on
 - **Sampling error becomes visible.** Cutting many sections across one simulated plaque shows how much a single slide can differ from the plaque it came from.
 - **3D data are compared in 3D:** plaque volume along the segment, and immune content against plaque volume (Jurtz 2020).
 
+### From the living vessel to the slide
+
+A slide shows the vessel after two changes, modelled separately (model/volume/deformation.py):
+
+- **Unloading.** On excision the vessel loses pressure and axial tension: it shortens, the lumen narrows and the wall thickens. Tissue volume is taken as conserved, so wall that shortens gains cross-sectional area by the same factor.
+- **Processing.** Dehydration and embedding shrink the tissue by one factor, taken as equal in all directions.
+
+Each histology dataset carries a protocol with three numbers: axial stretch, processing shrinkage and lumen radius factor. For immersion-fixed paraffin sections these are 1.63, 0.80 (assumed) and 0.50, giving an axial length factor of 0.49 (Xing 2018) and a tissue area factor of 1.04; for pressure-fixed cryosections (Ding 2010) all are close to 1.
+
+Within a section each point moves along its ray from the lumen centre so that every piece of tissue changes area by the same factor, whatever the plaque shape. Three kinds of quantity are unaffected and are compared first: cell-type proportions, counts per region and area ratios, and the area depth fraction of a cell (the share of intima area between the lumen and the cell). Absolute distances and densities depend on the factors and are compared second, with the factors' uncertainty carried along.
+
+Not modelled: different shrinkage of lipid core and media, and folding of the elastic laminae.
+
 ## Fields and flow
 
-For the mouse, the fork's own diffusion grid fits: a segment of a few millimetres sits in a cube small enough for cell-scale voxels, about 3.4 million per substance for a 3 mm cube at 20 µm. The lumen condition is imposed by resetting lumen voxels after each diffusion step, which the fork allows. For the human carotid later, a centimetre-scale cube would need billions of voxels, so a grid confined to the wall will be needed.
+For the mouse, the fork's own diffusion grid fits: a segment of a few millimetres sits in a cube small enough for cell-scale voxels, about 34 million per substance for the 6.5 mm cube at 20 µm, most of them outside the vessel until the fork allows a grid that is not cubic. The lumen condition is imposed by resetting lumen voxels after each diffusion step, which the fork allows. For the human carotid later, a centimetre-scale cube would need billions of voxels, so a grid confined to the wall will be needed.
 
 | Field | Lumen surface | Outer adventitia | Produced or consumed by cells |
 | --- | --- | --- | --- |
@@ -84,7 +99,7 @@ For the mouse, the fork's own diffusion grid fits: a segment of a few millimetre
 | LDL and lipid | Plasma level, entry limited by endothelium | Zero flux | Taken up by macrophages and smooth muscle cells |
 | Chemokines (e.g. CCL5) | Systemic level | Zero flux | Secreted, decaying |
 
-Wall shear stress is an input to endothelial behaviour, not a field cells diffuse: in 3D it varies along the plaque, highest on its upstream side. It is computed outside the simulation by a steady-flow solver on the same geometry, as in Groen 2007, mapped onto the lumen surface, and recomputed when the lumen changes enough between stages. In a parametric flow study, plaques skewed upstream and eccentric carried the highest shear together with a steep positive shear gradient (Hossain 2024), consistent with upstream cap failure. Mouse shear values are still a gap.
+Wall shear stress is an input to endothelial behaviour, not a field cells diffuse: in 3D it varies along the plaque, highest on its upstream side. It is computed outside the simulation by a steady-flow solver on the same geometry, as in Groen 2007, mapped onto the lumen surface, and recomputed when the lumen changes enough between stages. In a parametric flow study, plaques skewed upstream and eccentric carried the highest shear together with a steep positive shear gradient (Hossain 2024), consistent with upstream cap failure. For the collared carotid, a first estimate comes from steady Poiseuille flow in the local lumen (model/volume/shear.py): with the measured flow of 38.4 mm³/s it gives 10.9 Pa at baseline against 14.4 ± 9.4 Pa measured (Xing 2018), and 2.5 times baseline inside the collar against 2.7 to 3.6 measured (Ding 2010). Upstream of the collar shear falls to about 0.38 of baseline within two days and stays there. Because absolute values in the mouse exceed human ones, cells respond to shear relative to the animal's baseline. Shear in the arch is still a gap.
 
 ## Mouse development and tests
 
@@ -102,7 +117,7 @@ Lesion areas are aortic root values, measured on sections, so they are compared 
 
 Tests, all on outputs:
 
-1. **Growth over weeks.** Lesion area in virtual sections follows the table, within the spread between studies; in the collar model, plaque area at maximal stenosis grows from about 58,500 to 76,700 µm² between weeks 5 and 9 while the lumen falls from 24,600 to 7,500 µm² (Donners 2005), and inside the collar the vessel remodels outward by 18–33% (Baetta 2007).
+1. **Growth over weeks.** Lesion area in virtual sections follows the table, within the spread between studies; in the collar model, plaque area at maximal stenosis grows from about 58,500 to 76,700 µm² between weeks 5 and 9 while the lumen falls from 24,600 to 7,500 µm², both as measured on slides (Donners 2005), and inside the collar the vessel remodels outward by 18–33% (Baetta 2007).
 2. **Where plaque forms in 3D.** Plaque concentrates in the arch and at the brachiocephalic branch rather than evenly along the aorta (Jurtz 2020).
 3. **Immune content saturates.** Immune cells stop increasing while plaque volume keeps growing (Jurtz 2020, CD45).
 4. **Order of arrival.** Neutrophils arrive early and T-cell density falls as lesions grow (Drechsler 2010, Roselaar 1996).
@@ -111,6 +126,10 @@ Tests, all on outputs:
 7. **Where the collar lesion forms.** Lesions form mainly upstream of the collar, as a result of the flow it creates, with adhesion molecules raised on both sides and eNOS lowered upstream; in LDLr−/− mice stenosis reaches about 61% at 6 weeks (von der Thüsen 2001).
 8. **Section-to-section variability.** Repeated virtual sections of one plaque vary as much as serial sections of real ones.
 9. **Shape follows size.** Plaques grown in the simulation keep scaling between length, surface area and volume close to the coronary values (area with volume to the 0.74, length to the 0.41; Liu 2021), and shift from partial to near-complete rings as they grow.
+10. **Shear falls as the plaque grows.** Upstream of the device, absolute shear decreases between weeks 5 and 9 because flow falls faster than the lumen narrows (Xing 2018).
+11. **Persistent low shear is required.** A collar removed after one day leaves no lesion eight weeks later (Ding 2010).
+12. **Early sequence upstream of the collar.** MCP-1 rises within two days, before any structural change; macrophages then make up about 6%, 16% and 34% of the intima at 2, 4 and 8 weeks, while inside the collar the intima fills with smooth muscle cells and almost no macrophages (Ding 2010).
+13. **Composition along the plaque.** The younger, upstream part is richer in macrophages (28% against 13% of plaque area) and the older part next to the device has the larger core (21% against 15%; Xing 2018).
 
 ## Parameters, mouse
 
@@ -122,10 +141,12 @@ Composition and growth are reasonably covered; the 3D anatomy of the mouse vesse
 | Macrophage, smooth muscle and core share of lesion | In register: 14–25%, 7–16.5%, 27% | Verify full texts |
 | T cells per mm² of lesion | In register: 38–69 (51–201 over time) | Verify full texts |
 | Where plaque forms along the aorta | In register, qualitative (Jurtz 2020) | Their images and code, for quantities |
-| Carotid lumen diameter and wall thickness; collar inner diameter and length (arch and branch anatomy later) | Outer diameter 0.36 mm, media of 3 cell layers; collar inner diameter 0.3 mm (about 30% stenosis). Healthy lumen radius about 115–135 µm, media about 25 µm, adventitia about 20–35 µm (derived). Collar length still missing | von der Thüsen 2001; Baetta 2007 (3 mm collar); the Maastricht protocol |
+| Carotid lumen diameter and wall thickness; collar inner diameter and length (arch and branch anatomy later) | Outer diameter 0.36 mm, media of 3 cell layers; collar inner diameter 0.3 mm (about 30% stenosis). In vivo lumen diameter 0.50 mm (Ding 2010). On immersion-fixed slides: lumen radius about 125 µm, media about 25 µm, adventitia about 28 µm, converted to 13 and 16 µm in vivo (derived). Collar length 2.5 mm (Ding 2010) or 3 mm (Baetta 2007); Maastricht value missing | von der Thüsen 2001; Baetta 2007 (3 mm collar); the Maastricht protocol |
 | Wall layer thicknesses and cell densities | Missing | Mouse histology, Maastricht |
 | 3D plaque shape: length against thickness | Missing | Serial sections (Engster 2025 tool); light-sheet data |
 | Wall shear stress in the mouse arch | Missing | Mouse flow modelling literature |
+| Wall shear stress and flow, carotid with device | In register: baseline 14.4 Pa, flow 38.4 mm³/s, upstream 0.38 of baseline with the collar | Xing 2018 (tapered cast); Ding 2010 (collar; printed shear values suspect, ratios sound) |
+| Factors from in vivo size to the slide | Axial 0.49 measured; lumen 0.50 derived; processing 0.80 assumed | The same vessels measured in vivo and on the slide; the fixation protocol of each dataset |
 
 ## Scale and where it runs
 
@@ -138,7 +159,7 @@ The collared mouse carotid is small enough to run at cell resolution on the lapt
 | Human carotid plaque region, about 1 cm | 10⁷ to 10⁸ | Large server |
 | Human carotid segment, about 2 cm | above 10⁸ | Large server or cluster, or coarser agents |
 
-The mouse figures use the measured outer diameter of 0.36 mm (von der Thüsen 2001), a wall of a few tens of micrometres over about 3 mm, and an assumed 90,000 to 300,000 cells per mm³; the human figures use the advanced human stage (S4, scripts/geometry/stages.py) over the stated length.
+The mouse figures use an in vivo outer diameter of 0.56 mm, a wall of about 30 µm over 6.5 mm, and an assumed 90,000 to 300,000 cells per mm³; the human figures use the advanced human stage (S4, scripts/geometry/stages.py) over the stated length.
 
 ## Existing code, and the human version
 
@@ -166,3 +187,5 @@ The first two decide the mouse geometry; the rest can follow.
 - [ ] Which flow solver to use outside the simulation, on the same geometry, and how often to recompute as the lumen changes.
 - [ ] For the human version only: 3D carotid vessel-wall MRI with segmentations, from public datasets or from the groups behind 3D multi-contrast carotid MRI (Wei 2020; Balu 2026). Not needed before the mouse model holds.
 - [ ] Whether Hossain's four plaque parameters can be fitted to Maastricht serial sections, to give measured values for extent, skewness and eccentricity.
+- [ ] How each histology dataset was fixed and embedded (pressure or immersion, paraffin or cryosections), and whether any vessel was measured both in vivo and on the slide.
+- [ ] With the assumed factors, the Donners 2005 sections convert to a vessel that is narrower at the plaque than the healthy vessel (IEL radius 0.88 and 0.72 of healthy at 5 and 9 weeks), while pressure-fixed sections keep their vessel area for four weeks (Ding 2010). Either processing shrinks tissue more than assumed, or the datasets differ.
