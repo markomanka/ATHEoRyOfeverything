@@ -103,3 +103,31 @@ Lipid physical state and crystals:
 Mechanosensing:
 
 - Shinge SAU, et al. Mechanosensitive Piezo1 channel evoked-mechanical signals in atherosclerosis. J Inflamm Res 2021;14:3621-36. https://doi.org/10.2147/JIR.S319789 (narrative review; primary sources still to be read)
+
+## Added 9 December 2026
+
+Piezo1, crystals at initiation, leukocytes:
+
+- Lan Y, et al. Piezo1-mediated mechanotransduction contributes to disturbed flow-induced atherosclerotic endothelial inflammation. J Am Heart Assoc 2024;13:e035558. https://doi.org/10.1161/JAHA.123.035558
+- Pourteymour S, et al. PIEZO1 targeting in macrophages boosts phagocytic activity and foam cell apoptosis in atherosclerosis. Cell Mol Life Sci 2024;81:331. https://doi.org/10.1007/s00018-024-05372-3
+- Zhao F, et al. Piezo-type mechanosensitive ion channel component 1 (PIEZO1) is upregulated in peripheral arterial disease (PAD) and a novel murine PAD model. JVS Vasc Sci 2025. https://doi.org/10.1016/j.jvssci.2025.100394
+- Konishi T, et al. Vascular 2023. https://doi.org/10.1177/17085381231192380 (abstract only)
+- Mu YY, et al. The mechanosensation-metabolism-inflammation axis: the central role of Piezo1 and TRPV4 in hypertension-related atherosclerosis. Int J Gen Med 2026. https://doi.org/10.2147/IJGM.S610549 (review)
+- Kowara M, Cudnoch-Jedrzejewska A. Pathophysiology of atherosclerotic plaque development: contemporary experience and new directions in research. Int J Mol Sci 2021;22:3513. https://doi.org/10.3390/ijms22073513 (review)
+- Baumer Y, et al. Hyperlipidemia-induced cholesterol crystal production by endothelial cells promotes atherogenesis. Nat Commun 2017;8:1129. https://doi.org/10.1038/s41467-017-01186-z
+- Thazhathveettil J, et al. Atherosclerotic plaque crystals induce endothelial dysfunction. Int J Mol Sci 2025;26:9758. https://doi.org/10.3390/ijms26199758
+- O'Rourke SA, et al. Cholesterol crystals drive metabolic reprogramming and M1 macrophage polarisation in primary human macrophages. Atherosclerosis 2022;352:35-45. https://doi.org/10.1016/j.atherosclerosis.2022.05.015
+- Li X, Sallam T. A (cholesterol) crystal clear path to inflammasome activation in atherosclerosis. J Lipid Res 2024;65:100554. https://doi.org/10.1016/j.jlr.2024.100554 (commentary)
+- Mauersberger C, et al. Where the action is: leukocyte recruitment in atherosclerosis. Front Cardiovasc Med 2022;8:813984. https://doi.org/10.3389/fcvm.2021.813984 (review)
+- Mendieta G, et al. Eur Heart J 2026. https://doi.org/10.1093/eurheartj/ehag846 (PESA cohort)
+
+Cell death and the inflammasome (reviews; not specific to plaque; read in part):
+
+- Frank D, Vince JE. Pyroptosis versus necroptosis: similarities, differences, and crosstalk. Cell Death Differ 2019;26:99-114. https://doi.org/10.1038/s41418-018-0212-6
+- Eskander G, et al. Insights on the crosstalk among different cell death mechanisms. Cell Death Discov 2025;11:56. https://doi.org/10.1038/s41420-025-02328-9
+- Xiao N, et al. The NLRP3 inflammasome at the crossroads of innate immune signaling and cell death. Cell Mol Immunol 2026;23:1194-1218. https://doi.org/10.1038/s41423-026-01463-2
+- Pan YH, et al. Necroptosis: a new link between cell death and inflammation. Neuroimmunol Neuroinflammation 2016;3:156-60. https://doi.org/10.20517/2347-8659.2015.59
+- Mardi A, et al. Inflammasome-mediated cell death pathways in female reproductive disorders. J Ovarian Res 2026;19:325. https://doi.org/10.1186/s13048-026-02221-8
+
+Cited in those reviews, to read before the fate rules get rates: Duewell 2010
+(Nature); Lin 2013 (Cell Rep); van der Heijden 2017 (MCC950 in ApoE-/- mice).

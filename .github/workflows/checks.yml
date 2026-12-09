@@ -66,6 +66,9 @@ jobs:
       - name: 3D label volume, cell sampler and virtual sections
         run: python model/volume/test_volume.py model/volume/build
 
+      - name: Endothelial surface and switch S0
+        run: python model/endothelium/test_endothelium.py
+
       - name: C++ reader of the label volume
         working-directory: model/volume
         run: |
