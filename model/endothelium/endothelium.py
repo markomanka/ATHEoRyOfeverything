@@ -14,16 +14,18 @@ Shear: steady Poiseuille estimate from the lumen radius of each ring
 axisymmetric and cannot represent the jet and recirculation downstream of the
 collar (documented limit).
 
-S0: each cell has an activation a in [0, 1].
-    target      A(s) = max(0, (h(s) - h(1)) / (1 - h(1))),  h(s) = 1 / (1 + (s / s_half)^n)
+S0: each cell has a shear activation a and a second activation b, both in [0, 1].
+    target of a A(s) = max(0, (h(s) - h(1)) / (1 - h(1))),  h(s) = 1 / (1 + (s / s_half)^n)
                 so A(1) = 0, A(0) = 1 and A = 0 for shear above baseline
-    other drive e in [0, 1] (crystals, IL-1, danger signals; switch S2):
-                target = 1 - (1 - A)(1 - e)
+    target of b e in [0, 1]: other drive (IL-1, crystals, danger signals; S2, F2)
     lag         a cell responds only after lag_h hours of continuous drive
-    kinetics    a moves to the target with tau_on_h, back with tau_off_h
-Outputs: adhesion molecules and CCL2 proportional to a, eNOS to 1 - a.
+    kinetics    a and b move to their targets with tau_on_h, back with tau_off_h
+Outputs: CCL2 proportional to a; adhesion molecules to 1 - (1 - a)(1 - b);
+eNOS to 1 - a. The other drive raises adhesion but not CCL2: blocking the
+inflammasome lowered VCAM-1 and ICAM-1 and left MCP-1 unchanged (van der
+Heijden 2017, collared carotid).
 Permeability is NOT an output of S0: in Ding 2010 it rose both upstream of
-the collar (low shear) and inside it (high shear).
+the collar (low shear) and inside it (high shear). See ldl.py (switch S1).
 
 Time in hours, lengths in micrometres.
 """
@@ -59,13 +61,16 @@ class Surface:
     ring_length_um: float
     a: np.ndarray = field(default=None)          # activation, shape (n_z, n_theta)
     clock_h: np.ndarray = field(default=None)    # hours of continuous drive
+    b: np.ndarray = field(default=None)          # activation by the other drive
+    clock_b_h: np.ndarray = field(default=None)
 
     def __post_init__(self):
         shape = (self.z_um.size, self.theta.size)
         if self.a is None:
             self.a = np.zeros(shape)
-        if self.clock_h is None:
-            self.clock_h = np.zeros(shape)
+        for name in ("clock_h", "b", "clock_b_h"):
+            if getattr(self, name) is None:
+                setattr(self, name, np.zeros(shape))
 
     @property
     def n_cells(self):
@@ -110,21 +115,31 @@ def target(s, p):
     return np.clip((h(s) - h(1.0)) / (1.0 - h(1.0)), 0.0, 1.0)
 
 
+def follow(state, clock, drive, p):
+    """Lagged first-order approach of a state to its drive. Returns state, clock."""
+    driven = drive > p.drive_threshold
+    clock = np.where(driven, clock + p.dt_h, np.maximum(0.0, clock - p.dt_h))
+    goal = np.where(clock > p.lag_h, drive, 0.0)
+    tau = np.where(goal > state, p.tau_on_h, p.tau_off_h)
+    return state + (goal - state) * (1.0 - np.exp(-p.dt_h / tau)), clock
+
+
 def step(surf, s_ring, p, other_drive=0.0):
     """Advance S0 by one time step. s_ring: relative shear of each ring.
     other_drive: scalar or array (n_z, n_theta) in [0, 1]."""
     A = np.repeat(target(s_ring, p)[:, None], surf.theta.size, axis=1)
-    drive = 1.0 - (1.0 - A) * (1.0 - np.clip(other_drive, 0.0, 1.0))
-    driven = drive > p.drive_threshold
-    surf.clock_h = np.where(driven, surf.clock_h + p.dt_h, np.maximum(0.0, surf.clock_h - p.dt_h))
-    goal = np.where(surf.clock_h > p.lag_h, drive, 0.0)
-    tau = np.where(goal > surf.a, p.tau_on_h, p.tau_off_h)
-    surf.a = surf.a + (goal - surf.a) * (1.0 - np.exp(-p.dt_h / tau))
+    surf.a, surf.clock_h = follow(surf.a, surf.clock_h, A, p)
+    e = np.broadcast_to(np.clip(other_drive, 0.0, 1.0), surf.a.shape)
+    surf.b, surf.clock_b_h = follow(surf.b, surf.clock_b_h, e, p)
     return surf
 
 
+def adhesion(surf):
+    return 1.0 - (1.0 - surf.a) * (1.0 - surf.b)
+
+
 def outputs(surf, p):
-    return {"adhesion": surf.a, "ccl2": surf.a, "enos": 1.0 - surf.a,
+    return {"adhesion": adhesion(surf), "ccl2": surf.a, "enos": 1.0 - surf.a,
             "mcp1_positive_share": p.ccl2_scale * surf.a}
 
 

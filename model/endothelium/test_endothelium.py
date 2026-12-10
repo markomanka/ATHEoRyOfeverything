@@ -89,9 +89,16 @@ sf, hist = en.run(en.Experiment("collar_7d", True, shear.FLOW_FACTOR_COLLAR, 7 *
 check(at(hist, 7)[up].mean() > 0.8 and at(hist, 28)[up].mean() < 0.01,
       f"activation returns to rest after removal ({at(hist, 7)[up].mean():.2f} at day 7, {at(hist, 28)[up].mean():.4f} at day 28)")
 
-# Another drive (hook for S2: crystals, IL-1) activates without low shear, after the same lag
+# Another drive (IL-1, crystals) raises adhesion molecules but not CCL2
+# (van der Heijden 2017: NLRP3 inhibition lowered VCAM-1 and ICAM-1, not MCP-1)
 sf, hist = run("sham", 7, other_drive=0.5)
-check(abs(at(hist, 7).mean() - 0.5) < 0.01 and at(hist, 1).max() == 0.0, "other drive of 0.5 gives activation 0.5 at normal shear")
+check(abs(en.adhesion(sf).mean() - 0.5) < 0.01 and sf.a.max() == 0.0,
+      "other drive of 0.5 at normal shear: adhesion 0.5, CCL2 unchanged")
+sf_on, _ = run("constrictive_collar", 28, other_drive=0.5)
+sf_off, _ = run("constrictive_collar", 28)
+u_on, u_off = en.adhesion(sf_on)[up].mean(), en.adhesion(sf_off)[up].mean()
+check(u_off < u_on and np.allclose(sf_on.a, sf_off.a),
+      f"removing the other drive lowers adhesion upstream ({u_on:.2f} to {u_off:.2f}) and leaves CCL2 unchanged")
 
 # Alternative without lag: first-order kinetics cannot give 0, 46 and 72% together
 Q = en.S0Params(lag_h=0.0, tau_on_h=50.0)

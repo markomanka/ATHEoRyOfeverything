@@ -1,19 +1,27 @@
 # Endothelium
 
-Endothelial cells as surface agents and switch S0 (shear sensing): behaviour
-B1 of `docs/behaviour-catalogue.md`. Reference implementation in Python; the
-BioDynaMo behaviour will be checked against it.
+Endothelial cells as surface agents, with two switches of
+`docs/behaviour-catalogue.md`: S0, shear sensing (B1), and S1, LDL entry and
+retention in the intima under each cell (B1b). Reference implementation in
+Python; the BioDynaMo behaviours will be checked against it.
 
     python model/endothelium/test_endothelium.py
+    python model/endothelium/test_ldl.py
     python model/endothelium/endothelium.py --experiment constrictive_collar --days 42 --out s0.csv
+    python model/endothelium/ldl.py --group apoe_western --experiment constrictive_collar --days 42
+    python model/endothelium/ldl.py --group apoe_western --experiment sham --s2c
 
 Experiments: `constrictive_collar`, `non_constrictive_collar`, `sham`,
-`collar_one_day`. The output has one row per ring of cells and per day:
-position along the vessel, activation (0 to 1) and the MCP-1 positive share of
-the intima derived from it.
+`collar_one_day`. Groups (plasma cholesterol from von der Thüsen 2001):
+`apoe_western`, `apoe_chow`, `ldlr_western`, `ldlr_chow`,
+`apoe3_leiden_western`, `wild_type_western`. `--s2c` turns on endothelial
+crystals. `ldl.py` prints, for the segments upstream of, inside and downstream
+of the collar: lipid content, whether it is accumulating, adhesion, CCL2, and
+whether a lesion is predicted. Each run records its switches.
 
-Runs in a few seconds; needs numpy only.
+Both tests together take under half a minute; numpy only.
 
 Limits: shear is a steady Poiseuille estimate, the same all around the lumen
-and blind to the jet and recirculation downstream of the collar. S0 says
-where and when the endothelium is activated; it does not make a lesion.
+and blind to the jet and recirculation downstream of the collar, so downstream
+equals upstream. A "predicted lesion" means lipid accumulating under an
+activated endothelium; the cells that build the lesion are not written yet.

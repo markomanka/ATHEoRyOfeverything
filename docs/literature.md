@@ -131,3 +131,11 @@ Cell death and the inflammasome (reviews; not specific to plaque; read in part):
 
 Cited in those reviews, to read before the fate rules get rates: Duewell 2010
 (Nature); Lin 2013 (Cell Rep); van der Heijden 2017 (MCC950 in ApoE-/- mice).
+
+## Added 10 December 2026
+
+Inflammasome and necroptosis in mouse atherosclerosis (primary papers):
+
+- Duewell P, et al. NLRP3 inflammasomes are required for atherogenesis and activated by cholesterol crystals. Nature 2010;464:1357-61. https://doi.org/10.1038/nature08938
+- Lin J, et al. A role of RIP3-mediated macrophage necrosis in atherosclerosis development. Cell Rep 2013;3:200-10. https://doi.org/10.1016/j.celrep.2012.12.012
+- van der Heijden T, et al. NLRP3 inflammasome inhibition by MCC950 reduces atherosclerotic lesion development in apolipoprotein E-deficient mice: brief report. Arterioscler Thromb Vasc Biol 2017;37:1457-61. https://doi.org/10.1161/ATVBAHA.117.309575 (carotid collar model)
