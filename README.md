@@ -1,5 +1,7 @@
 # ATHEoRyOfeverything
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25205181.svg)](https://doi.org/10.5281/zenodo.25205181)
+
 The capitals read ATHERO, the common short name for atherosclerosis; the
 whole name states the aim, an in silico simulation of the whole plaque.
 
@@ -82,8 +84,9 @@ of the release used). To start, open an issue on GitHub.
 
 ## Citation
 
-See `CITATION.cff`. A Zenodo DOI is added with each release, starting
-with v0.1.0 (work in progress).
+Cite all versions with the concept DOI https://doi.org/10.5281/zenodo.25205181, which always
+resolves to the latest release; cite a specific version with its own DOI
+(v0.1.0: https://doi.org/10.5281/zenodo.25205182). Details in `CITATION.cff`.
 
 Code and documentation were written with the assistance of Claude (Anthropic);
 the author is responsible for the content.

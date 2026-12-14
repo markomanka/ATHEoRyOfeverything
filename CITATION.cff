@@ -16,6 +16,7 @@ authors:
   - family-names: Manca
     given-names: Marco
     orcid: "https://orcid.org/0000-0002-7869-2620"
+doi: 10.5281/zenodo.25205181
 repository-code: "https://github.com/markomanka/ATHEoRyOfeverything"
 license: Apache-2.0
 version: 0.1.0
