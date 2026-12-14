@@ -57,3 +57,10 @@ at.
   rests by week 8; with M2c on, lipid entry and adhesion persist.
 
 Outcomes: none yet.
+
+## B2 to B4, monocyte entry and foam cells
+
+Status: 14 December 2026, Marco Manca. Calibration and test data were split
+before building, in `docs/test-plan-b2-b4.md`; that file is the record.
+
+Outcomes: none yet.
