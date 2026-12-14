@@ -1,0 +1,15 @@
+ATHEoRy of everything
+Copyright 2026 Marco Manca
+
+Agent-based models of the atherosclerotic vessel wall.
+https://github.com/markomanka/ATHEoRyOfeverything
+
+Code: Apache License 2.0 (LICENSE). Reference register and documentation:
+CC BY 4.0 (LICENSE-DATA). Third-party data keep their own licences; see the
+README in each data folder.
+
+If you use or reuse any part of this work, please cite it as given in
+CITATION.cff, with the Zenodo DOI of the release you used.
+
+Built on BioDynaMo (https://biodynamo.org), Apache License 2.0, through the
+fork at https://github.com/markomanka/biodynamo.

@@ -1,23 +1,30 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite it as below."
+message: "If you use or reuse this work, please cite it as below (the DOI of the release you used, or the concept DOI for all versions)."
 type: software
 title: "ATHEoRy of everything: agent-based models of the atherosclerotic vessel wall"
 abstract: >-
-  Agent-based models of the atherosclerotic vessel wall, built on a fork of
-  BioDynaMo, to test whether mechanisms proposed in the literature are
-  sufficient to reproduce tissue-level findings in plaques. Mouse first
-  (collared carotid), in 3D, compared with histology through virtual sections.
-  Work in progress.
+  An agent-based simulation of the developmental trajectory of
+  atherosclerosis, from the healthy vessel wall to the advanced plaque, built
+  to test whether the mechanisms proposed in the literature are sufficient,
+  together, to reproduce tissue-level findings. Each proposed mechanism is a
+  switch that can be turned off; stages must emerge from cell behaviour
+  rather than be imposed. The model runs on a maintained fork of BioDynaMo,
+  starts with the collared mouse carotid in 3D, and is compared with
+  histology through virtual sections. It continues work on the vessel wall
+  begun at Maastricht University (2009-2013). Work in progress.
 authors:
   - family-names: Manca
     given-names: Marco
     orcid: "https://orcid.org/0000-0002-7869-2620"
 repository-code: "https://github.com/markomanka/ATHEoRyOfeverything"
-license: Apache-2.0
+license:
+  - Apache-2.0
+  - CC-BY-4.0
 version: 0.1.0
 keywords:
   - atherosclerosis
   - agent-based model
   - BioDynaMo
   - vessel wall
+  - plaque development
   - falsification

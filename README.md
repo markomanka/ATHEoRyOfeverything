@@ -9,6 +9,24 @@ tissue-level findings in carotid plaques.
 
 Names: M0 to M5 are mechanism switches, S0 to S4 plaque stages, F1 to F5 cell fates (`docs/naming.md`). Commits up to 6de0c61 called the switches S0 to S5.
 
+## Aim
+
+The question is whether the mechanisms proposed in the literature for
+atherosclerosis are sufficient, taken together, to reproduce how a plaque
+develops in the vessel wall. The aim is an agent-based simulation of that
+developmental trajectory, from the healthy wall to the advanced plaque, in
+which stages emerge from cell behaviour rather than being imposed, and in
+which each proposed mechanism is a switch that can be turned off and tested.
+Benchmark findings are outputs, never inputs; calibration and tests are kept
+apart; predictions are dated before the data are seen and archived with each
+release; failures are recorded with the passes.
+
+The model runs on BioDynaMo through a fork maintained for this work
+(https://github.com/markomanka/biodynamo). It starts with the collared mouse
+carotid in 3D, compared with histology through virtual sections; a human
+version follows once the mouse model holds. The project continues work on the
+vessel wall begun at Maastricht University (2009-2013).
+
 ## Contents
 
 | Folder | What it holds |
@@ -43,9 +61,17 @@ micromamba run -n atheory python scripts/geometry/stages.py
   this repository holds only pointers and agreed summaries.
 - Large files (the 3 GB atlas) are downloaded by script, not committed.
 
+## Collaboration and reuse
+
+Collaboration is welcome: modellers, experimentalists with data from the
+collar model or from plaques, and anyone who wants to test a mechanism of
+their own as a switch. Reuse of any part is welcome too, within the licences
+below, provided the work is cited as given in `CITATION.cff` (the Zenodo DOI
+of the release used). To start, open an issue on GitHub.
+
 ## Licences
 
-- Code: Apache License 2.0 (`LICENSE`).
+- Code: Apache License 2.0 (`LICENSE`); redistributions keep `NOTICE`.
 - Reference register and documentation: CC BY 4.0 (`LICENSE-DATA`).
 - Third-party data keep their own licences; see the README in each data folder.
   The atlas-derived table is CC BY 4.0, as distributed by CZ CELLxGENE
