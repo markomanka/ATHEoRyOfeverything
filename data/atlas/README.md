@@ -27,9 +27,16 @@ micromamba run -n atheory python export_cell_table.py
 rm atlas.h5ad
 ```
 
-**Licence: to check before this repository is made public.** The derived
-cell table can be redistributed only under the dataset's own licence, which
-has not yet been verified for this collection.
+**Licence.** The data are distributed by CZ CELLxGENE under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/), as stated for all datasets on
+the platform; `atlas_cells.csv.gz` and `atlas_summary.txt` are redistributed
+under the same licence. Attribution: the authors of the integrated
+single-cell atlas of human atherosclerotic plaques, Nature Communications
+2025, https://doi.org/10.1038/s41467-025-63202-x, via the CELLxGENE
+collection above. Changes: only per-cell annotations are kept (donor,
+dataset, cell type, artery, sorting, assay, sex, age); no expression data.
+The authors' analysis code (https://github.com/heiniglab/reproducibility-plaque-atlas,
+GNU GPL) is not used here; the scripts in this folder are our own.
 
 **Limits as a benchmark.** Sorted samples (CD45+, T cells only) inflate immune
 proportions, so whole-tissue composition uses unsorted samples only.

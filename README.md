@@ -48,8 +48,13 @@ micromamba run -n atheory python scripts/geometry/stages.py
 - Code: Apache License 2.0 (`LICENSE`).
 - Reference register and documentation: CC BY 4.0 (`LICENSE-DATA`).
 - Third-party data keep their own licences; see the README in each data folder.
-  The atlas-derived table must be checked before the repository is made public.
+  The atlas-derived table is CC BY 4.0, as distributed by CZ CELLxGENE
+  (`data/atlas/README.md`).
 
 ## Citation
 
-A Zenodo DOI will be added at the first milestone release.
+See `CITATION.cff`. A Zenodo DOI is added with each release, starting
+with v0.1.0 (work in progress).
+
+Code and documentation were written with the assistance of Claude (Anthropic);
+the author is responsible for the content.

@@ -6,11 +6,12 @@ including when the prediction fails.
 
 ## M4, lymphatic drainage
 
-Status: draft, 14 December 2026, to be agreed within the team before it
-counts. Written from published sources only (main source: Wagner et al. 2026,
+Status: 14 December 2026, Marco Manca. Amendments suggested by others are
+added below with their date and author, never written over. Written from
+published sources only (main source: Wagner et al. 2026,
 cardiac lymphatics in aging mice, https://doi.org/10.1038/s44161-026-00870-y;
-myocardium, not artery wall), before any unpublished data on vessel-wall
-lymphatics were seen.
+myocardium, not artery wall), before any data on vessel-wall lymphatics
+were seen.
 
 Planned form of M4: lymphatic export becomes a fraction *f* of the clearance
 term of M1, with two separate knobs, vessel density and uptake per vessel

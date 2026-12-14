@@ -19,7 +19,8 @@ crystals (`--s2c` still works). `ldl.py` prints, for the segments upstream of, i
 of the collar: lipid content, whether it is accumulating, adhesion, CCL2, and
 whether a lesion is predicted. Each run records its switches.
 
-Both tests together take under half a minute; numpy only.
+Both tests together take under half a minute. They need numpy and scipy
+(scipy through `model/volume/generate_volume.py`); CI installs both.
 
     python model/endothelium/identifiability.py
 
