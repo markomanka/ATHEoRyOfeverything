@@ -16,9 +16,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
@@ -66,11 +66,14 @@ jobs:
       - name: 3D label volume, cell sampler and virtual sections
         run: python model/volume/test_volume.py model/volume/build
 
-      - name: Endothelial surface and switch S0
+      - name: Endothelial surface and switch M0
         run: python model/endothelium/test_endothelium.py
 
-      - name: LDL entry and retention (switch S1) with S0
+      - name: LDL entry and retention (switch M1) with M0
         run: python model/endothelium/test_ldl.py
+
+      - name: Identifiability of M0 and M1 (what the calibration data pin down)
+        run: python model/endothelium/identifiability.py --check
 
       - name: C++ reader of the label volume
         working-directory: model/volume

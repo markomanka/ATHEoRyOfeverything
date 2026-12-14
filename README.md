@@ -5,7 +5,9 @@ Agent-based models of the atherosclerotic vessel wall, built on the
 mechanisms proposed in the literature are sufficient to reproduce
 tissue-level findings in carotid plaques.
 
-**Status:** 3D, mouse-first specification v1.0 (collared mouse carotid first); reference register under verification; simulation scaffold running in BioDynaMo (thin-slab test harness, to be moved to the 3D volume); 3D label volumes and virtual sections for the collared mouse carotid; no cell behaviour yet.
+**Status:** 3D, mouse-first specification v1.0 (collared mouse carotid first); reference register under verification; simulation scaffold running in BioDynaMo (thin-slab test harness, to be moved to the 3D volume); 3D label volumes and virtual sections for the collared mouse carotid; endothelial switches M0 (shear sensing) and M1 (LDL residence) written as Python reference implementations, not yet in BioDynaMo.
+
+Names: M0 to M5 are mechanism switches, S0 to S4 plaque stages, F1 to F5 cell fates (`docs/naming.md`). Commits up to 6de0c61 called the switches S0 to S5.
 
 ## Contents
 

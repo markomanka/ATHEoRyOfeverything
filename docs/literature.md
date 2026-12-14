@@ -139,3 +139,13 @@ Inflammasome and necroptosis in mouse atherosclerosis (primary papers):
 - Duewell P, et al. NLRP3 inflammasomes are required for atherogenesis and activated by cholesterol crystals. Nature 2010;464:1357-61. https://doi.org/10.1038/nature08938
 - Lin J, et al. A role of RIP3-mediated macrophage necrosis in atherosclerosis development. Cell Rep 2013;3:200-10. https://doi.org/10.1016/j.celrep.2012.12.012
 - van der Heijden T, et al. NLRP3 inflammasome inhibition by MCC950 reduces atherosclerotic lesion development in apolipoprotein E-deficient mice: brief report. Arterioscler Thromb Vasc Biol 2017;37:1457-61. https://doi.org/10.1161/ATVBAHA.117.309575 (carotid collar model)
+
+## Aging, lymphatics and model identifiability (read 14 December 2026, text only, figures not seen)
+
+| Paper | Use |
+|---|---|
+| Wagner et al. 2026, Nat Cardiovasc Res 5:961-976, https://doi.org/10.1038/s44161-026-00870-y | Cardiac lymphatics decline from 16 months; reducing them in young mice (Vegfr3 deletion, AAV9-sFlt4) raises macrophages and fibrinogen; IFN-gamma raises nuclear IL-33 in lymphatic endothelium. Published input for M4 (myocardium, not artery) |
+| Aljakna Khan et al. 2026, Aging Cell 25:e70768, https://doi.org/10.1111/acel.70768 | Wild-type heart at 6 and 24 months, spatial data include the aortic root; n = 3 per sex and age; per-animal pseudotime shift not significant. Public data (SenNet), licence to check before use |
+| Zeng et al. 2025, Aging Dis 16:1889-1917, https://doi.org/10.14336/AD.2024.0922 | Narrative review of vascular inflammaging; catalogue ideas only (eNOS uncoupling, paracrine senescence) |
+| Branson 2026, "How would you actually build a systems immunology model?", https://www.branson.kim/p/how-would-you-actually-build | Essay, not reviewed, synthetic examples: parameter sloppiness, regularisation lowers spread not bias, shares against absolute counts. Method only |
+| Gutenkunst et al. 2007, PLoS Comput Biol 3:e189, https://doi.org/10.1371/journal.pcbi.0030189 | Sloppy parameter sensitivities; basis of `docs/identifiability.md` (cited via Branson, not read) |

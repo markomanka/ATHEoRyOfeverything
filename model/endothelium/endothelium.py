@@ -1,9 +1,9 @@
-"""Endothelial cells as surface agents, and switch S0 (shear sensing).
+"""Endothelial cells as surface agents, and switch M0 (shear sensing).
 
 Reference implementation of behaviour B1 (docs/behaviour-catalogue.md). The
 rule is written here first, with its tests, so that the BioDynaMo behaviour
 can be checked against it. One agent per endothelial cell; each will also
-carry the LDL of the intima column beneath it (switch S1, not yet written).
+carry the LDL of the intima column beneath it (switch M1, not yet written).
 
 Surface: a structured sheet of n_z rings by n_theta cells around the lumen.
 The number of cells per ring is constant, so cells narrow where the lumen
@@ -14,18 +14,18 @@ Shear: steady Poiseuille estimate from the lumen radius of each ring
 axisymmetric and cannot represent the jet and recirculation downstream of the
 collar (documented limit).
 
-S0: each cell has a shear activation a and a second activation b, both in [0, 1].
+M0: each cell has a shear activation a and a second activation b, both in [0, 1].
     target of a A(s) = max(0, (h(s) - h(1)) / (1 - h(1))),  h(s) = 1 / (1 + (s / s_half)^n)
                 so A(1) = 0, A(0) = 1 and A = 0 for shear above baseline
-    target of b e in [0, 1]: other drive (IL-1, crystals, danger signals; S2, F2)
+    target of b e in [0, 1]: other drive (IL-1, crystals, danger signals; M2, F2)
     lag         a cell responds only after lag_h hours of continuous drive
     kinetics    a and b move to their targets with tau_on_h, back with tau_off_h
 Outputs: CCL2 proportional to a; adhesion molecules to 1 - (1 - a)(1 - b);
 eNOS to 1 - a. The other drive raises adhesion but not CCL2: blocking the
 inflammasome lowered VCAM-1 and ICAM-1 and left MCP-1 unchanged (van der
 Heijden 2017, collared carotid).
-Permeability is NOT an output of S0: in Ding 2010 it rose both upstream of
-the collar (low shear) and inside it (high shear). See ldl.py (switch S1).
+Permeability is NOT an output of M0: in Ding 2010 it rose both upstream of
+the collar (low shear) and inside it (high shear). See ldl.py (switch M1).
 
 Time in hours, lengths in micrometres.
 """
@@ -40,7 +40,7 @@ import shear  # noqa: E402
 
 
 @dataclass
-class S0Params:
+class M0Params:
     s_half: float = 0.7        # ASSUMPTION: half-activation between 0.38 and 1
     steepness: float = 4.0     # ASSUMPTION
     lag_h: float = 24.0        # CALIBRATED: no MCP-1 at day 1 (Ding 2010)
@@ -125,7 +125,7 @@ def follow(state, clock, drive, p):
 
 
 def step(surf, s_ring, p, other_drive=0.0):
-    """Advance S0 by one time step. s_ring: relative shear of each ring.
+    """Advance M0 by one time step. s_ring: relative shear of each ring.
     other_drive: scalar or array (n_z, n_theta) in [0, 1]."""
     A = np.repeat(target(s_ring, p)[:, None], surf.theta.size, axis=1)
     surf.a, surf.clock_h = follow(surf.a, surf.clock_h, A, p)
@@ -168,8 +168,8 @@ EXPERIMENTS = {
 
 def run(exp, radius_collared_um, baseline_radius_um, z_um, hours, p=None,
         record_every_h=24.0, other_drive=0.0, **surface_kw):
-    """Run S0 alone. Returns the surface and a list of (hour, mean activation per ring)."""
-    p = p or S0Params()
+    """Run M0 alone. Returns the surface and a list of (hour, mean activation per ring)."""
+    p = p or M0Params()
     free = np.full_like(np.asarray(radius_collared_um, float), baseline_radius_um)
     surf = build_surface(z_um, free, **surface_kw)
     collared = np.interp(surf.z_um, z_um, radius_collared_um)
@@ -191,7 +191,7 @@ if __name__ == "__main__":
     import json
     import generate_volume as gv
 
-    ap = argparse.ArgumentParser(description="S0 alone on the collared carotid")
+    ap = argparse.ArgumentParser(description="M0 alone on the collared carotid")
     ap.add_argument("--experiment", choices=sorted(EXPERIMENTS), default="constrictive_collar")
     ap.add_argument("--days", type=float, default=42)
     ap.add_argument("--out", required=True, help="CSV: one row per ring and day")
@@ -204,5 +204,5 @@ if __name__ == "__main__":
         f.write("experiment,day,z_um,activation,mcp1_positive_share\n")
         for h, ring in hist:
             for zc, v in zip(surf.z_um, ring):
-                f.write(f"{a.experiment},{h / 24:g},{zc:.1f},{v:.4f},{S0Params().ccl2_scale * v:.4f}\n")
+                f.write(f"{a.experiment},{h / 24:g},{zc:.1f},{v:.4f},{M0Params().ccl2_scale * v:.4f}\n")
     print(json.dumps({"cells": surf.n_cells, "rings": int(surf.z_um.size), "rows": len(hist) * surf.z_um.size}))

@@ -1,0 +1,57 @@
+# Names used in this repository
+
+Three series of names, each for one kind of thing. Decided 14 December 2026.
+
+| Series | What it names | Where it is defined |
+| --- | --- | --- |
+| **M0 to M5** | Mechanism switches: rules that run together for a whole simulation and can each be turned off (off = knock-out of that mechanism) | `docs/behaviour-catalogue.md`, section "Mechanism switches" |
+| **S0 to S4** | Stages of the plaque: geometries of the wall, from healthy (S0) to advanced (S4) | `docs/vessel-segment-spec.md`; `scripts/geometry/stages.py`; `model/geometry/wall_geometry.h` |
+| **F1 to F5** | Cell fates under stress, tracked by what they release and leave behind | `docs/behaviour-catalogue.md`, section "Cell fates under stress" |
+
+Sub-switches carry a letter (M2a, M2b, M2c) or a suffix (F3r, a switchable
+condition inside F3). B1 to B9 remain the behaviours of the catalogue and
+I01 to I19 the curated interactions. H1 is a hypothesis on record without a
+rule.
+
+## Mechanism switches
+
+| Switch | Content | State |
+| --- | --- | --- |
+| M0 | Shear sensing by the endothelium | Python reference written and tested |
+| M1 | LDL residence: entry, retention and saturable clearance | Python reference written and tested with M0 |
+| M2a | Crystals, immune: inflammasome in macrophages | Catalogue only |
+| M2b | Crystals, mechanical: tissue damage | Catalogue only |
+| M2c | Crystals, endothelial: permeability and adhesion without low shear | Option in `model/endothelium/ldl.py`, off by default |
+| M3 | Stretch sensing | Catalogue only |
+| M4 | Lymphatic drainage | Not started; draft predictions in `docs/predictions.md` |
+| M5 | Lipid phase state of the ester pool | Catalogue only |
+
+## Why the switches were renamed
+
+The specification uses S0 to S4 for the stages of the plaque. The mechanism
+switches were first also called S0 to S5, so "S1" could mean either the
+thickened wall or LDL residence. The switches became M0 to M5; the stages
+kept S, since the specification and the geometry code use it.
+
+Stages are comparison targets, not inputs: in a run the stage must emerge from
+states reached inside the run (thresholds), not from a clock.
+
+## Old names in the history
+
+Commits up to `6de0c61` (10 December 2026, delivery `athero-s1`) call the
+switches S0 to S5. In those commits and in the delivery names:
+
+| Old | New |
+| --- | --- |
+| S0 | M0 |
+| S1 | M1 |
+| S2, S2a, S2b, S2c | M2, M2a, M2b, M2c |
+| S3, S4, S5 | M3, M4, M5 |
+
+The stage names S0 to S4 in the specification and the geometry code were
+never switches and are unchanged. In code, `S0Params` and `S1Params` became
+`M0Params` and `M1Params`; the command-line option `--s2c` of
+`model/endothelium/ldl.py` became `--m2c` (the old spelling still works), and
+its JSON output lists the switches as `M0`, `M1`, `M2c`. In the reference
+register, the module names and parameter names follow the new series; one
+note about the stage transition S1 to S2 keeps its stage names.

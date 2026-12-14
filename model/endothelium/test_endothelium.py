@@ -1,10 +1,10 @@
-"""Tests of the endothelial surface and of switch S0 run alone.
+"""Tests of the endothelial surface and of switch M0 run alone.
     python model/endothelium/test_endothelium.py
 
 "Calibration" marks checks that only confirm the fit to the data used to set
 the parameters; "Test" marks outcomes the parameters were not fitted to.
-S0 alone says where and when the endothelium is activated. Whether a lesion
-follows is decided by S1 and B2, so the lesion outcomes are not tested here.
+M0 alone says where and when the endothelium is activated. Whether a lesion
+follows is decided by M1 and B2, so the lesion outcomes are not tested here.
 """
 import sys
 from pathlib import Path
@@ -32,7 +32,7 @@ L, _, _, meta = gv.build(prm)
 z = meta["origin_um"][0] + (np.arange(L.shape[0]) + 0.5) * meta["voxel_um"]
 r_collar = shear.lumen_radius(L, meta)
 R0 = prm.lumen_radius
-P = en.S0Params()
+P = en.M0Params()
 
 
 def run(name, days, **kw):
@@ -71,10 +71,10 @@ d1, d2, d7 = (at(hist, d)[up].mean() * m for d in (1, 2, 7))
 check(d1 < 0.01, f"Calibration: MCP-1 share upstream at day 1 = {d1:.2f} (Ding: none)")
 check(abs(d2 - 0.46) < 0.03, f"Calibration: MCP-1 share upstream at day 2 = {d2:.2f} (Ding: 0.46)")
 check(abs(d7 - 0.72) < 0.03, f"Calibration: MCP-1 share upstream at day 7 = {d7:.2f} (Ding: 0.72)")
-check(at(hist, 42)[inside].max() == 0.0, "Test: no S0 activation inside the collar (Ding: MCP-1 rare there, 7%)")
+check(at(hist, 42)[inside].max() == 0.0, "Test: no M0 activation inside the collar (Ding: MCP-1 rare there, 7%)")
 ratio = at(hist, 42)[down].mean() / at(hist, 42)[up].mean()
 check(abs(ratio - 1) < 0.05,
-      f"Known limit: downstream activation equals upstream ({ratio:.2f}); S0 alone does not explain an upstream lesion")
+      f"Known limit: downstream activation equals upstream ({ratio:.2f}); M0 alone does not explain an upstream lesion")
 check(np.allclose(sf.a, sf.a[:, :1]), "activation is uniform around the lumen (axisymmetric shear)")
 exposure_collar = sum(ring[up].mean() for _, ring in hist)
 
@@ -101,7 +101,7 @@ check(u_off < u_on and np.allclose(sf_on.a, sf_off.a),
       f"removing the other drive lowers adhesion upstream ({u_on:.2f} to {u_off:.2f}) and leaves CCL2 unchanged")
 
 # Alternative without lag: first-order kinetics cannot give 0, 46 and 72% together
-Q = en.S0Params(lag_h=0.0, tau_on_h=50.0)
+Q = en.M0Params(lag_h=0.0, tau_on_h=50.0)
 _, hist = en.run(en.EXPERIMENTS["constrictive_collar"], r_collar, R0, z, 7 * 24, Q)
 d1n = at(hist, 1)[up].mean() * Q.ccl2_scale
 check(d1n > 0.2, f"Recorded negative result: without a lag, MCP-1 share at day 1 would be {d1n:.2f}, against none observed")

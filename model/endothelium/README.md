@@ -1,7 +1,7 @@
 # Endothelium
 
 Endothelial cells as surface agents, with two switches of
-`docs/behaviour-catalogue.md`: S0, shear sensing (B1), and S1, LDL entry and
+`docs/behaviour-catalogue.md`: M0, shear sensing (B1), and M1, LDL entry and
 retention in the intima under each cell (B1b). Reference implementation in
 Python; the BioDynaMo behaviours will be checked against it.
 
@@ -9,17 +9,22 @@ Python; the BioDynaMo behaviours will be checked against it.
     python model/endothelium/test_ldl.py
     python model/endothelium/endothelium.py --experiment constrictive_collar --days 42 --out s0.csv
     python model/endothelium/ldl.py --group apoe_western --experiment constrictive_collar --days 42
-    python model/endothelium/ldl.py --group apoe_western --experiment sham --s2c
+    python model/endothelium/ldl.py --group apoe_western --experiment sham --m2c
 
 Experiments: `constrictive_collar`, `non_constrictive_collar`, `sham`,
 `collar_one_day`. Groups (plasma cholesterol from von der Thüsen 2001):
 `apoe_western`, `apoe_chow`, `ldlr_western`, `ldlr_chow`,
-`apoe3_leiden_western`, `wild_type_western`. `--s2c` turns on endothelial
-crystals. `ldl.py` prints, for the segments upstream of, inside and downstream
+`apoe3_leiden_western`, `wild_type_western`. `--m2c` turns on endothelial
+crystals (`--s2c` still works). `ldl.py` prints, for the segments upstream of, inside and downstream
 of the collar: lipid content, whether it is accumulating, adhesion, CCL2, and
 whether a lesion is predicted. Each run records its switches.
 
 Both tests together take under half a minute; numpy only.
+
+    python model/endothelium/identifiability.py
+
+audits what the calibration data pin down in M0 and M1
+(`docs/identifiability.md`); about a minute.
 
 Limits: shear is a steady Poiseuille estimate, the same all around the lumen
 and blind to the jet and recirculation downstream of the collar, so downstream

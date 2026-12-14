@@ -103,6 +103,8 @@ Wall shear stress is an input to endothelial behaviour, not a field cells diffus
 
 ## Mouse development and tests
 
+Stages S0 to S4 here are geometries of the plaque. Mechanism switches are named M0 to M5 and cell fates F1 to F5 (`docs/naming.md`).
+
 In the mouse, development is measured in weeks of diet, which makes the whole sequence from healthy wall to established lesion simulable, unlike the decades of human disease.
 
 | Weeks of diet | Lesion area | Other measures | Sources |

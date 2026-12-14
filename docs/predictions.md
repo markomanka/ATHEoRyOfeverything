@@ -1,0 +1,58 @@
+# Predictions written before the data
+
+Each entry is dated and written before the data that test it were looked at.
+An entry is never edited after the comparison; the outcome is added below it,
+including when the prediction fails.
+
+## M4, lymphatic drainage
+
+Status: draft, 14 December 2026, to be agreed within the team before it
+counts. Written from published sources only (main source: Wagner et al. 2026,
+cardiac lymphatics in aging mice, https://doi.org/10.1038/s44161-026-00870-y;
+myocardium, not artery wall), before any unpublished data on vessel-wall
+lymphatics were seen.
+
+Planned form of M4: lymphatic export becomes a fraction *f* of the clearance
+term of M1, with two separate knobs, vessel density and uptake per vessel
+(open "button" against closed "zipper" junctions); immune cells leave by the
+same route once B2 to B4 exist.
+
+- **P-M4-1 (sufficiency).** Lowering lymphatic drainage alone, without a
+  collar and at wild-type cholesterol, gives retention of plasma proteins and
+  more macrophages, but no lesion. M4 alone is not sufficient.
+- **P-M4-2 (threshold).** With M1 calibrated, M4 at fraction *f* lowers the
+  plasma cholesterol at which a lesion starts upstream of a constrictive
+  collar; the size of the shift follows from *f* and is to be computed when
+  M4 is written.
+- **P-M4-3 (composition).** Once macrophages exist in the model, losing
+  drainage raises the macrophage share of the lesion without raising LDL
+  entry.
+- **P-M4-4 (separating M1 from M4).** A plasma protein that does not bind
+  the matrix (albumin, fibrinogen) separates retention from failed export:
+  if M1 retention dominates, the ratio of LDL to that protein in the intima
+  rises; if lost drainage dominates, both rise together and the ratio stays
+  flat.
+
+Outcomes: none yet.
+
+## M1 and M0, from the identifiability audit
+
+Status: 14 December 2026, model predictions over the admissible parameter
+sets (`docs/identifiability.md`), made before any of these data were looked
+at.
+
+- **P-M1-1.** Lipid accumulating inside a constrictive collar in LDLr−/−
+  mice on Western diet: the admissible sets split evenly (49% yes). Either
+  outcome removes about half of them and separates the permeability factor
+  from the residence exponent.
+- **P-M1-2.** At a plasma cholesterol of 400 to 500 mg/dl under a
+  constrictive collar, the admissible sets split about evenly on a lesion
+  upstream; the outcome narrows the lesion threshold, now 262 to 731 mg/dl.
+- **P-M0-1.** MCP-1 upstream of a constrictive collar at 36 hours lies
+  between 0 and 29%, depending on the lag; a value above 20% requires a lag
+  of at most about 30 hours and a time constant of at least about 18 hours.
+- **P-M2c-1** (from `docs/behaviour-catalogue.md`, B1b, 10 December 2026).
+  Collar removed at 3 weeks: with M2c off, lipid clears and the endothelium
+  rests by week 8; with M2c on, lipid entry and adhesion persist.
+
+Outcomes: none yet.

@@ -1,4 +1,4 @@
-# Behaviour catalogue (draft 0.4)
+# Behaviour catalogue (draft 0.5)
 
 What each cell type does in the model, which signals it uses, which values it
 needs and which benchmark tests it. Behaviours are mechanisms proposed in the
@@ -6,9 +6,11 @@ literature; whether they are sufficient to reproduce the benchmarks is the
 question the model asks. Values come from `references/reference_register.csv`;
 interactions from `references/interactions/interactions.csv` (ids I01–I19).
 
-Status: draft, 10 December 2026 (0.4: S1 written and tested with S0; S0
+Status: draft, 14 December 2026 (0.5: mechanism switches renamed M0 to M5,
+see `docs/naming.md`; what the calibration data pin down in M0 and M1 is in
+`docs/identifiability.md`. 0.4: M1 written and tested with M0; M0
 outputs split; fate rules revised after Duewell 2010, Lin 2013 and van der
-Heijden 2017. 0.3: S0 written and tested; cell fates under
+Heijden 2017. 0.3: M0 written and tested; cell fates under
 stress; crystals at initiation; Piezo1 by cell type. 0.2: mechanism switches,
 control groups as tests, lipid pools). First target: the collared mouse carotid
 (`docs/vessel-segment-spec.md`). Almost all rate parameters are still gaps.
@@ -53,38 +55,38 @@ The experiments separate two processes, and the model keeps them apart.
 | Needs time | Yes: none if the collar is removed after 1 day (Ding 2010) | Not tested |
 | First cells | Monocyte-derived foam cells; smooth muscle later, in the cap | Smooth muscle cells; few macrophages |
 | Endothelium | Intact (vWF), activated: ICAM-1, VCAM-1, MCP-1 up, eNOS down | Shear raised; adhesion molecules lower |
-| Rule in the model | Switches S0 to S5 below | A separate, lipid-independent response of the wall to the device (to be written with B9); off in the human version |
+| Rule in the model | Switches M0 to M5 below | A separate, lipid-independent response of the wall to the device (to be written with B9); off in the human version |
 
 ## Mechanism switches
 
-S0 is always on. The others are alternatives or additions to be tested; "Acts
+M0 is always on. The others are alternatives or additions to be tested; "Acts
 on" says which question the switch addresses.
 
 | Switch | Rule | Acts on | Main sources |
 | --- | --- | --- | --- |
-| S0 Shear sensing | Shear below baseline activates the endothelium (adhesion molecules and CCL2 up, eNOS down) after a lag; normal or high shear keeps it quiescent. Sensor: endothelial Piezo1. Written and tested (B1) | Where monocytes can enter | von der Thüsen 2001; Ding 2010; Lan 2024; Shinge 2021 (review) |
-| S1 LDL residence | LDL entry scales with plasma level, permeability and residence time at the wall, which rises as shear falls; clearance from the intima saturates, which gives a cholesterol threshold. Written and tested (B1b) | Whether and where a lesion starts | von der Thüsen 2001 (diet dependence; coarctation models cited there) |
-| S2a Crystals, immune | Free cholesterol above a threshold crystallises; primed macrophages touching crystals, or overloaded with cholesterol without crystals, activate the inflammasome, secrete IL-1β (I15) and shift to the inflammatory state; they recruit neutrophils (B7) | Initiation, growth, inflammation | Yutani 2025; Nishimura 2017; O'Rourke 2022; Li and Sallam 2024 (commentary) |
-| S2c Crystals, endothelial | Endothelial cells overloaded with LDL form crystals beneath themselves; crystals raise permeability (feeding S1) and activate the endothelium without low shear (the "other drive" of S0) | Initiation, spread along the vessel | Baumer 2017; Thazhathveettil 2025 (culture) |
-| S2b Crystals, mechanical | Crystals damage neighbouring cells and the cap; endothelial damage raises permeability and feeds S1 | Instability | Nishimura 2017 (sizes from Abela) |
-| S3 Stretch sensing | Cyclic stretch activates endothelium, smooth muscle and macrophages (Piezo1); the collar splints the wall, so stretch falls inside it and concentrates at its edges | Location along the low-shear segment | von der Thüsen 2001 (discussion); Shinge 2021 (review) |
-| S4 Lymphatic drainage | Lipid and immune cells leave through the adventitia at a set rate, which can be lowered | Growth, instability | Published sources still to be registered |
-| S5 Lipid phase state | An ester pool is liquid or smectic at 37 °C according to its fatty acids; smectic droplets are hydrolysed and cleared more slowly | Persistence, regression | Engelman 1976; Ginsburg 1984 |
+| M0 Shear sensing | Shear below baseline activates the endothelium (adhesion molecules and CCL2 up, eNOS down) after a lag; normal or high shear keeps it quiescent. Sensor: endothelial Piezo1. Written and tested (B1) | Where monocytes can enter | von der Thüsen 2001; Ding 2010; Lan 2024; Shinge 2021 (review) |
+| M1 LDL residence | LDL entry scales with plasma level, permeability and residence time at the wall, which rises as shear falls; clearance from the intima saturates, which gives a cholesterol threshold. Written and tested (B1b) | Whether and where a lesion starts | von der Thüsen 2001 (diet dependence; coarctation models cited there) |
+| M2a Crystals, immune | Free cholesterol above a threshold crystallises; primed macrophages touching crystals, or overloaded with cholesterol without crystals, activate the inflammasome, secrete IL-1β (I15) and shift to the inflammatory state; they recruit neutrophils (B7) | Initiation, growth, inflammation | Yutani 2025; Nishimura 2017; O'Rourke 2022; Li and Sallam 2024 (commentary) |
+| M2c Crystals, endothelial | Endothelial cells overloaded with LDL form crystals beneath themselves; crystals raise permeability (feeding M1) and activate the endothelium without low shear (the "other drive" of M0) | Initiation, spread along the vessel | Baumer 2017; Thazhathveettil 2025 (culture) |
+| M2b Crystals, mechanical | Crystals damage neighbouring cells and the cap; endothelial damage raises permeability and feeds M1 | Instability | Nishimura 2017 (sizes from Abela) |
+| M3 Stretch sensing | Cyclic stretch activates endothelium, smooth muscle and macrophages (Piezo1); the collar splints the wall, so stretch falls inside it and concentrates at its edges | Location along the low-shear segment | von der Thüsen 2001 (discussion); Shinge 2021 (review) |
+| M4 Lymphatic drainage | Lipid and immune cells leave through the adventitia at a set rate, which can be lowered | Growth, instability | Published sources still to be registered |
+| M5 Lipid phase state | An ester pool is liquid or smectic at 37 °C according to its fatty acids; smectic droplets are hydrolysed and cleared more slowly | Persistence, regression | Engelman 1976; Ginsburg 1984 |
 
 Links between switches, each of which can be cut in a run:
 
-- **S1 → S2c → S1.** LDL entry overloads the endothelial cell, crystals form
+- **M1 → M2c → M1.** LDL entry overloads the endothelial cell, crystals form
   (within 1 week of diet in Ldlr−/− mice, before macrophages; Baumer 2017),
   permeability rises (2.5 times in culture), more LDL enters. A positive
   feedback with a threshold.
-- **S2 → S0.** Crystals activate endothelium directly (Thazhathveettil 2025,
+- **M2 → M0.** Crystals activate endothelium directly (Thazhathveettil 2025,
   culture), so activation can outlast or outgrow the low-shear segment. With
-  S2c on, the model predicts that lipid entry and adhesion persist after the
-  collar is removed at 3 weeks; with S2c off both return to rest (B1b).
-- **F2 → S0.** IL-1β from the inflammasome raises adhesion molecules but not
+  M2c on, the model predicts that lipid entry and adhesion persist after the
+  collar is removed at 3 weeks; with M2c off both return to rest (B1b).
+- **F2 → M0.** IL-1β from the inflammasome raises adhesion molecules but not
   CCL2: with NLRP3 blocked in the collared carotid, VCAM-1 and ICAM-1 fell,
   MCP-1 did not, and the plaque had fewer macrophages (van der Heijden 2017).
-- **Lytic death → S0 and S2a.** Cells dying by lysis release danger signals
+- **Lytic death → M0 and M2a.** Cells dying by lysis release danger signals
   and IL-1 that prime and activate neighbours (section "Cell fates under
   stress").
 
@@ -94,7 +96,7 @@ Piezo1 differs by cell type, so "Piezo1" is not one rule:
 | --- | --- | --- | --- |
 | Endothelium | Disturbed or oscillatory flow | Ca²⁺, CaMKII, FAK/Src, YAP; adhesion molecules up; blocking it (GsMTx4) slows plaque growth | Lan 2024 (mouse, culture) |
 | Macrophage | Agonist Yoda1 | Foam cell apoptosis, more phagocytosis; plaque regression, smaller core | Pourteymour 2024 (mouse, culture) |
-| Smooth muscle | Stretch | Part of S3 | Shinge 2021; Mu 2026 (reviews) |
+| Smooth muscle | Stretch | Part of M3 | Shinge 2021; Mu 2026 (reviews) |
 | All three | Low shear (femoral model) | Expression up about 1.8, 2.4 and 2.8 times | Zhao 2025 |
 
 Lan 2024 and Pourteymour 2024 point in opposite directions for the plaque
@@ -114,8 +116,8 @@ Hypothesis without a rule:
 
 | Pool | States | What decides the state | Consequence |
 | --- | --- | --- | --- |
-| Cholesteryl esters (droplets, 0.5–5 µm) | Liquid; smectic (layers 35–36 Å) | Fatty acid mix: oleate and saturated esters raise the transition, linoleate lowers it; lesion droplets melt between 28 and 42 °C | S5 |
-| Free cholesterol | Dissolved in membranes and droplets; crystals (50–150 µm long in human plaques) | Amount relative to phospholipid and ester; ester hydrolysis in dying foam cells | S2a, S2b |
+| Cholesteryl esters (droplets, 0.5–5 µm) | Liquid; smectic (layers 35–36 Å) | Fatty acid mix: oleate and saturated esters raise the transition, linoleate lowers it; lesion droplets melt between 28 and 42 °C | M5 |
+| Free cholesterol | Dissolved in membranes and droplets; crystals (50–150 µm long in human plaques) | Amount relative to phospholipid and ester; ester hydrolysis in dying foam cells | M2a, M2b |
 
 A cholesteric phase exists in pure esters only in a narrow window above the
 smectic one and has not been shown in lesions (Ginsburg 1984; Engelman 1976).
@@ -128,14 +130,14 @@ Each row is a simulation with a known outcome.
 
 | Experiment | Outcome | Rules out |
 | --- | --- | --- |
-| LDLr−/− on chow, constrictive collar | No lesion at 6 weeks | S0 alone |
-| ApoE3-Leiden, cholesterol 230 mg/dl | No lesion at 26 weeks | S0 alone; sets a floor for S1 |
+| LDLr−/− on chow, constrictive collar | No lesion at 6 weeks | M0 alone |
+| ApoE3-Leiden, cholesterol 230 mg/dl | No lesion at 26 weeks | M0 alone; sets a floor for M1 |
 | Non-constrictive collar; sham | No lesion | Surgery or contact as trigger |
 | Collar removed after 1 day | No lesion at 8 weeks; no MCP-1 and no permeability change at day 1 | Any rule irreversible within a day |
-| ICAM-1 raised on both sides, lesion mainly upstream | Asymmetry | S0 alone; tests whether S1 predicts too much lesion downstream |
-| Maximal stenosis some distance upstream; in the cast model, plaque starts near the device and grows upstream | Location | Separates S1 from S3 |
+| ICAM-1 raised on both sides, lesion mainly upstream | Asymmetry | M0 alone; tests whether M1 predicts too much lesion downstream |
+| Maximal stenosis some distance upstream; in the cast model, plaque starts near the device and grows upstream | Location | Separates M1 from M3 |
 | Wild-type on chow, collar | Neointima inside the collar, no plaque upstream | Mixing the two lesions |
-| Upstream part young and macrophage-rich (28% against 13%), older part with larger core (21% against 15%) | Sequence | Timing of S2 relative to S1 |
+| Upstream part young and macrophage-rich (28% against 13%), older part with larger core (21% against 15%) | Sequence | Timing of M2 relative to M1 |
 | MCP-1 up at day 2; macrophages 6%, 16%, 34% of intima at 2, 4, 8 weeks | Time course | Rates of B1 to B3 |
 
 Knock-outs and drugs that test the fate rules (primary papers read as text;
@@ -162,7 +164,7 @@ plaques are longer than that.
 
 | Cell type | States | Source of the states |
 | --- | --- | --- |
-| Endothelium | Activation between 0 and 1 (quiescent at normal or high shear); cholesterol load, crystals (S2c); dying | Slager 2005b; Tricot 2000 via Slager |
+| Endothelium | Activation between 0 and 1 (quiescent at normal or high shear); cholesterol load, crystals (M2c); dying | Slager 2005b; Tricot 2000 via Slager |
 | Monocyte | Circulating; adherent; transmigrated | Classical sequence; to reference |
 | Macrophage | Monocyte-derived (undifferentiated); inflammatory, chemokine-secreting; lipid-associated (TREM2+); scar-associated (TREM2+, SPP1+); primed or not; dying (silent or lytic, B6) | Bound 2026 (preprint); integrated plaque atlas subsets |
 | Smooth muscle cell | Contractile; synthetic; apoptotic | Slager 2005b |
@@ -187,15 +189,15 @@ activating macrophage proteases (Slager 2005b, review).
 **Agents.** Endothelial cells are surface agents: a sheet of rings around the
 lumen, 98 cells per ring, 40 µm long, about 16,000 cells on the 6.5 mm segment
 (cell size is an assumption). Each will carry the LDL of the intima column
-beneath it (S1), so no volumetric grid is needed.
+beneath it (M1), so no volumetric grid is needed.
 
-**Rule S0** (`model/endothelium/endothelium.py`, reference implementation;
+**Rule M0** (`model/endothelium/endothelium.py`, reference implementation;
 time step 1 hour). Each cell has an activation *a* between 0 and 1. With *s*
 the shear relative to baseline:
 
     h(s)   = 1 / (1 + (s / s_half)^n)
     A(s)   = max(0, (h(s) - h(1)) / (1 - h(1)))        target from shear
-    drive  = 1 - (1 - A)(1 - e)                        e: other drive (S2, danger signals)
+    drive  = 1 - (1 - A)(1 - e)                        e: other drive (M2, danger signals)
     a moves to the drive with time constant tau_on, but only after lag hours
     of continuous drive; it returns to rest with tau_off
 
@@ -215,18 +217,18 @@ the shear relative to baseline:
   both outputs followed one activation; that was wrong.
 - **Not an output: permeability.** In Ding 2010 permeability rose both
   upstream (low shear) and inside the collar (high shear), so it cannot follow
-  from S0 alone. It belongs to S1, with separate inputs.
-- **Results of S0 alone** (`model/endothelium/test_endothelium.py`):
+  from M0 alone. It belongs to M1, with separate inputs.
+- **Results of M0 alone** (`model/endothelium/test_endothelium.py`):
   sham and non-constrictive collar give no activation; inside the collar none
   (shear 2.5 times baseline); a collar removed after one day gives none.
-  Downstream activation equals upstream: with a Poiseuille field S0 cannot
+  Downstream activation equals upstream: with a Poiseuille field M0 cannot
   explain an upstream lesion, in line with adhesion molecules being raised on
   both sides (von der Thüsen 2001).
 - **Negative result kept:** first-order kinetics without a lag cannot give
   none at day 1, 46% at day 2 and 72% at day 7; it predicts 27% at day 1.
   The lag may be biological (transcription, protein) or the detection limit
   of the staining; the data do not separate the two.
-- **Unexplained:** MCP-1 on 7% of the intima inside the collar, where S0
+- **Unexplained:** MCP-1 on 7% of the intima inside the collar, where M0
   gives none. Endothelial damage upstream at days 2 to 7 (less von Willebrand
   factor staining, platelets adhering; Ding 2010) is not yet a rule; it
   belongs to the fates below.
@@ -235,7 +237,7 @@ the shear relative to baseline:
   apoptosis 2.7% upstream vs 18.8% downstream (Tricot 2000 via Slager 2005b, human).
 - **Next:** port to a BioDynaMo behaviour, checked against the reference.
 
-### B1b. LDL entry, retention and clearance (S1)
+### B1b. LDL entry, retention and clearance (M1)
 
 Each endothelial agent carries *L*, the LDL content of the intima column
 beneath it (`model/endothelium/ldl.py`, reference implementation):
@@ -251,7 +253,7 @@ clearance is threshold candidate (a).
 **Permeability** has its own inputs. With the constrictive collar it rose
 upstream and inside, at days 2 and 7 but not at day 1 (Ding 2010). Assumption:
 it follows the deviation of shear from baseline in either direction, with the
-lag and time constant of S0. Crystals multiply it (S2c).
+lag and time constant of M0. Crystals multiply it (M2c).
 
 | Parameter | Value | Status |
 | --- | --- | --- |
@@ -259,9 +261,9 @@ lag and time constant of S0. Crystals multiply it (S2c).
 | Permeability with the collar | 2.5 times | Assumption within the calibrated range; Ding 2010 is qualitative |
 | k (residence) | 1/3 | Assumption, from memory; source needed |
 | rate | 0.05 per hour | Assumption |
-| S2c: content at which crystals form | 20 | Assumption |
-| S2c: permeability with crystals | 2.5 times | Baumer 2017, culture |
-| S2c: drive to adhesion | 0.5 | Assumption |
+| M2c: content at which crystals form | 20 | Assumption |
+| M2c: permeability with crystals | 2.5 times | Baumer 2017, culture |
+| M2c: drive to adhesion | 0.5 | Assumption |
 
 **Calibration.** The control groups of von der Thüsen 2001 fix two ranges:
 no lesion without constriction at 1281 mg/dl, so C* is above 1281; with the
@@ -275,18 +277,28 @@ test.
 
 | Switches | Result against the control groups |
 | --- | --- |
-| S0 alone | Activation upstream in every group, including LDLr−/− on chow and ApoE3-Leiden, which have no lesion. Fails |
-| S1 alone | Lipid accumulates inside the collar at high cholesterol, where no plaque forms. Fails as a lesion rule |
-| S0 and S1 | All groups reproduced (calibration). Tests passed: nothing after a one-day collar; lipid without activation inside the collar in ApoE−/− mice and none in wild type, in line with the extracellular lipid Baetta 2007 found there; less excess entry on chow than on Western diet in ApoE−/− (ratio 0.42; observed lesion ratio 0.27) |
+| M0 alone | Activation upstream in every group, including LDLr−/− on chow and ApoE3-Leiden, which have no lesion. Fails |
+| M1 alone | Lipid accumulates inside the collar at high cholesterol, where no plaque forms. Fails as a lesion rule |
+| M0 and M1 | All groups reproduced (calibration). Tests passed: nothing after a one-day collar; lipid without activation inside the collar in ApoE−/− mice and none in wild type, in line with the extracellular lipid Baetta 2007 found there; less excess entry on chow than on Western diet in ApoE−/− (ratio 0.42; observed lesion ratio 0.27) |
 
 - **Known failure:** LDLr−/− on Western diet gets 1.23 times the excess entry
   of ApoE−/− but has a lesion 0.4 times as large. Total cholesterol is the
   wrong input across genotypes; the lipoprotein classes differ. To fit the two
   genotypes separately, or to find what differs.
+- **Identifiability (14 December 2026, `docs/identifiability.md`):** the ten
+  calibration outcomes fix two quantities, both as intervals: C* above 1281
+  mg/dl and the lesion threshold upstream between 262 and 731 mg/dl. The
+  permeability factor and k are not separated, and the rate is not
+  constrained. Over all parameter sets that fit, lipid inside the collar in
+  ApoE−/− holds in only 42% (fragile: it passed because of the values
+  chosen), the chow against Western ratio in 93%, no lipid inside the collar
+  in wild type in all. The one-day collar test is a consistency check: it
+  repeats the day-1 information used to set the lag of M0. The genotype
+  failure holds in every set (1.18 to 1.39 times), so it is structural.
 - **Known limit:** downstream equals upstream (Poiseuille field).
-- **S2c, predictions not yet tested:** no crystals in sham animals or after a
-  one-day collar. Collar removed at 3 weeks: with S2c off, lipid clears and
-  the endothelium rests by week 8; with S2c on, entry stays above clearance
+- **M2c, predictions not yet tested:** no crystals in sham animals or after a
+  one-day collar. Collar removed at 3 weeks: with M2c off, lipid clears and
+  the endothelium rests by week 8; with M2c on, entry stays above clearance
   and adhesion persists at 0.5. Whether a collar plaque persists after removal
   of the collar would separate the two.
 - **Threshold candidate (c),** monocyte supply, belongs to B2.
@@ -310,7 +322,7 @@ Slager 2005b proposes as the main one for advanced plaques (hypothesis).
   CCR2 and VLA-4 with VCAM-1. In people, 6-year plaque volume rose 32.6% per
   SD of white cell count, 40.9% per SD of LDL cholesterol and 42.7% per SD of
   systolic pressure (Mendieta 2026). This is candidate (c) for the cholesterol
-  threshold; (a) saturable clearance and (b) endothelial overload sit in S1.
+  threshold; (a) saturable clearance and (b) endothelial overload sit in M1.
 
 ### B3. Monocyte to macrophage differentiation
 
@@ -387,7 +399,7 @@ necroptosis; Frank and Vince 2019):
   neighbours; nearly all act through potassium loss. In a macrophage loaded
   with modified LDL, priming is not a separate hurdle: modified LDL primes,
   and oxidised LDL alone gave IL-1β release in 24 hours (Duewell 2010,
-  culture). The main effect in vivo is through monocyte entry (F2 → S0), not
+  culture). The main effect in vivo is through monocyte entry (F2 → M0), not
   through the core (van der Heijden 2017). A primed and triggered cell secretes IL-1β and
   IL-18, and then lyses with a set probability: secretion can precede death or
   occur without it, since pores are repaired. Apoptotic caspases later switch
@@ -416,14 +428,14 @@ necroptosis; Frank and Vince 2019):
   which the collar model at 6 weeks is not known to have.
 - **Crystals inside macrophages.** Macrophages given oxidised LDL form
   crystals in lysosomes within hours (Duewell 2010): a third source, besides
-  endothelial cells (S2c) and the extracellular pool. In ApoE−/− mice small
+  endothelial cells (M2c) and the extracellular pool. In ApoE−/− mice small
   crystals appear at 2 weeks of diet with the first immune cells, while clefts
   show on ordinary histology only after 8 weeks, so histology underestimates
   early crystals.
 - **Lysis feeds back.** Whatever the route, lysis puts the cell's free
   cholesterol, esters and crystals into the extracellular pool (the core) and
   danger signals into the field, which prime and trigger neighbours (F2) and
-  activate endothelium (the other drive of S0). The core can therefore grow
+  activate endothelium (the other drive of M0). The core can therefore grow
   by propagation. Whether it does is a question for the model.
 - **Death also silences.** A dead cell stops secreting. Death is not always
   more inflammatory than survival (Frank and Vince 2019), so the net effect of
@@ -436,7 +448,7 @@ gasdermin E; all three programmes can run together (PANoptosis). One route
 blocked opens another, so a knock-out is tested as a run with the switch off,
 never by removing death.
 
-- **Inputs:** cholesterol load and crystal contact (B4, S2); TNF, IL-1β and
+- **Inputs:** cholesterol load and crystal contact (B4, M2); TNF, IL-1β and
   danger-signal fields; clearance capacity of neighbours.
 - **Values in hand:** with oxidised LDL in culture, 10% of macrophages were
   apoptotic at 12 hours and all by 60 hours, with membranes failing only after

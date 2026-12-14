@@ -27,17 +27,17 @@ jobs:
       run:
         shell: bash -el -o pipefail {0}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: BioDynaMo skunkworks source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           repository: markomanka/biodynamo
           ref: ${{ env.BDM_TAG }}
           path: bdm-src
 
       - name: Conda environment from the fork
-        uses: mamba-org/setup-micromamba@v2
+        uses: mamba-org/setup-micromamba@v3
         with:
           environment-file: bdm-src/environment.yml
           environment-name: bdm
@@ -45,7 +45,7 @@ jobs:
 
       - name: Restore compiled BioDynaMo
         id: bdm-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: bdm-build
           key: bdm-${{ env.BDM_TAG }}-${{ runner.os }}-paraview-off-${{ hashFiles('bdm-src/environment.yml') }}
@@ -58,7 +58,7 @@ jobs:
 
       - name: Save compiled BioDynaMo
         if: steps.bdm-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: bdm-build
           key: ${{ steps.bdm-cache.outputs.cache-primary-key }}
@@ -125,7 +125,7 @@ jobs:
 
       - name: Keep the output tables
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: vessel-wall-output
           path: |

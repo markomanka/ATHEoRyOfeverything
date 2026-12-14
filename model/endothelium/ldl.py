@@ -1,4 +1,4 @@
-"""Switch S1: LDL entry, retention and clearance in the intima under each
+"""Switch M1: LDL entry, retention and clearance in the intima under each
 endothelial cell. Reference implementation (docs/behaviour-catalogue.md, B1b).
 
 Each endothelial agent carries L, the LDL content of the intima column beneath
@@ -12,16 +12,16 @@ plasma level at which entry equals the maximal clearance in a healthy vessel.
 Clearance saturates (threshold candidate a): for phi < 1 the content settles
 at phi / (1 - phi); for phi > 1 it rises without limit. That is the threshold.
 
-Permeability is not an output of S0. With the constrictive collar it rose both
+Permeability is not an output of M0. With the constrictive collar it rose both
 upstream (low shear) and inside (high shear), at days 2 and 7 but not at day 1
 (Ding 2010). ASSUMPTION: it follows the deviation of shear from baseline in
-either direction, with the same lag and time constant as S0.
+either direction, with the same lag and time constant as M0.
 
-Switch S2c (off by default): a column whose content passes l_crystal forms
+Switch M2c (off by default): a column whose content passes l_crystal forms
 crystals, for good; crystals raise permeability (Baumer 2017) and drive
-adhesion molecules through the other drive of S0 (Thazhathveettil 2025).
+adhesion molecules through the other drive of M0 (Thazhathveettil 2025).
 
-S1 gives lipid; S0 gives adhesion molecules. A foam-cell lesion needs both,
+M1 gives lipid; M0 gives adhesion molecules. A foam-cell lesion needs both,
 and the cells that make it (B2 to B4) are not written yet. Until then a lesion
 is "predicted" where lipid is accumulating and the endothelium is activated.
 """
@@ -39,7 +39,7 @@ import shear  # noqa: E402
 
 
 @dataclass
-class S1Params:
+class M1Params:
     # CALIBRATED on the control groups of von der Thuesen 2001 (see GROUPS):
     # any value with c_star > 1281 and 262 < c_star / (1.38 * perm_collar) < 731 fits.
     c_star: float = 1550.0            # mg/dl
@@ -47,7 +47,7 @@ class S1Params:
     residence_exponent: float = 1 / 3  # ASSUMPTION: from memory, source needed
     s_reference: float = shear.FLOW_FACTOR_COLLAR   # deviation at which permeability is fully raised
     rate_per_h: float = 0.05          # ASSUMPTION: sets how fast content follows entry
-    s2c: bool = False
+    m2c: bool = False
     l_crystal: float = 20.0           # ASSUMPTION
     perm_crystal: float = 2.5         # Baumer 2017, endothelial cells in culture
     drive_crystal: float = 0.5        # ASSUMPTION
@@ -89,9 +89,9 @@ def healthy_vessel():
 
 
 def run(group, experiment, days, p=None, p0=None, removed_after_days=None, record_days=()):
-    """S0 and S1 together on the healthy vessel with the given intervention.
+    """M0 and M1 together on the healthy vessel with the given intervention.
     Returns a dict of regions -> summary, plus the surface and the state."""
-    p, p0 = p or S1Params(), p0 or en.S0Params()
+    p, p0 = p or M1Params(), p0 or en.M0Params()
     exp = en.EXPERIMENTS[experiment] if isinstance(experiment, str) else experiment
     if removed_after_days is not None:
         exp = en.Experiment(exp.name, exp.constricted, exp.flow_factor, removed_after_days * 24.0)
@@ -121,7 +121,7 @@ def run(group, experiment, days, p=None, p0=None, removed_after_days=None, recor
         phi = load(s2, perm, C, p)
         dL = p.rate_per_h * (phi - L / (1.0 + L)) * p0.dt_h
         L = np.maximum(0.0, L + dL)
-        if p.s2c:
+        if p.m2c:
             crystals |= L > p.l_crystal
         day = (t + p0.dt_h) / 24.0
         if day in record_days:
@@ -149,12 +149,13 @@ def run(group, experiment, days, p=None, p0=None, removed_after_days=None, recor
 if __name__ == "__main__":
     import argparse
     import json
-    ap = argparse.ArgumentParser(description="S0 and S1 on the collared carotid")
+    ap = argparse.ArgumentParser(description="M0 and M1 on the collared carotid")
     ap.add_argument("--group", choices=sorted(GROUPS), default="apoe_western")
     ap.add_argument("--experiment", choices=sorted(en.EXPERIMENTS), default="constrictive_collar")
     ap.add_argument("--days", type=float, default=42)
-    ap.add_argument("--s2c", action="store_true", help="endothelial crystals (switch S2c)")
+    ap.add_argument("--m2c", "--s2c", dest="m2c", action="store_true",
+                    help="endothelial crystals (switch M2c; --s2c is the old name)")
     a = ap.parse_args()
-    res, _, _ = run(a.group, a.experiment, a.days, S1Params(s2c=a.s2c))
+    res, _, _ = run(a.group, a.experiment, a.days, M1Params(m2c=a.m2c))
     print(json.dumps({"group": a.group, "experiment": a.experiment, "days": a.days,
-                      "switches": {"S0": True, "S1": True, "S2c": a.s2c}, "regions": res}, indent=1))
+                      "switches": {"M0": True, "M1": True, "M2c": a.m2c}, "regions": res}, indent=1))

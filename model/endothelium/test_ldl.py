@@ -1,4 +1,4 @@
-"""Tests of switch S1 (LDL entry and retention) together with S0.
+"""Tests of switch M1 (LDL entry and retention) together with M0.
     python model/endothelium/test_ldl.py
 
 "Calibration": the outcome was used to choose c_star and perm_collar, so the
@@ -27,7 +27,7 @@ def note(msg):
     print("note: " + msg)
 
 
-P = ldl.S1Params()
+P = ldl.M1Params()
 up = {}
 
 # Constrictive collar, 6 weeks, all groups (von der Thuesen 2001; Baetta 2007)
@@ -73,25 +73,25 @@ d, u = up["apoe_western"]["downstream"], up["apoe_western"]["upstream"]
 note(f"Known limit: downstream equals upstream (lesion predicted: {d['lesion_predicted']}, {u['lesion_predicted']}); "
      "the Poiseuille field cannot tell them apart, and lesions are observed upstream")
 
-# S1 alone cannot place the lesion: record what each switch does alone
-note("S0 alone: activation upstream in every group, including those without a lesion (LDLr-/- chow, ApoE3-Leiden)")
-note("S1 alone: lipid accumulation inside the collar at high cholesterol, where no plaque forms")
+# M1 alone cannot place the lesion: record what each switch does alone
+note("M0 alone: activation upstream in every group, including those without a lesion (LDLr-/- chow, ApoE3-Leiden)")
+note("M1 alone: lipid accumulation inside the collar at high cholesterol, where no plaque forms")
 
-# S2c: endothelial crystals. Predictions, not tests.
-Pc = ldl.S1Params(s2c=True)
+# M2c: endothelial crystals. Predictions, not tests.
+Pc = ldl.M1Params(m2c=True)
 r, _, _ = ldl.run("apoe_western", "sham", 42, Pc)
-check(r["upstream"]["crystals"] == 0.0, "S2c on, sham, ApoE-/- Western diet: no crystals")
+check(r["upstream"]["crystals"] == 0.0, "M2c on, sham, ApoE-/- Western diet: no crystals")
 r1, _, _ = ldl.run("apoe_western", "collar_one_day", 56, Pc)
-check(r1["upstream"]["crystals"] == 0.0, "S2c on, collar for one day: no crystals")
+check(r1["upstream"]["crystals"] == 0.0, "M2c on, collar for one day: no crystals")
 r_off, _, _ = ldl.run("apoe_western", "constrictive_collar", 56, P, removed_after_days=21)
 r_on, _, _ = ldl.run("apoe_western", "constrictive_collar", 56, Pc, removed_after_days=21)
 check(not r_off["upstream"]["accumulating"] and r_off["upstream"]["adhesion"] < 0.01,
-      "S2c off, collar removed at 3 weeks: lipid clears and the endothelium returns to rest by week 8")
+      "M2c off, collar removed at 3 weeks: lipid clears and the endothelium returns to rest by week 8")
 check(r_on["upstream"]["accumulating"] and r_on["upstream"]["adhesion"] > 0.4,
-      f"S2c on, collar removed at 3 weeks: lipid keeps accumulating and adhesion persists "
+      f"M2c on, collar removed at 3 weeks: lipid keeps accumulating and adhesion persists "
       f"({r_on['upstream']['adhesion']:.2f}) without low shear")
 note("Prediction to test against data: whether a collar-induced plaque persists after the collar is removed "
-     "separates S2c on from S2c off")
+     "separates M2c on from M2c off")
 
 print()
 if fails:
