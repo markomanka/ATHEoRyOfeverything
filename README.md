@@ -30,7 +30,7 @@ The model runs on BioDynaMo through a fork maintained for this work
 (https://github.com/markomanka/biodynamo). It starts with the collared mouse
 carotid in 3D, compared with histology through virtual sections; a human
 version follows once the mouse model holds. The project continues work on the
-vessel wall begun at Maastricht University (2009-2013).
+vessel wall begun at Maastricht University (2009–2013 circa).
 
 ## Contents
 

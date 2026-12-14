@@ -11,7 +11,7 @@ abstract: >-
   rather than be imposed. The model runs on a maintained fork of BioDynaMo,
   starts with the collared mouse carotid in 3D, and is compared with
   histology through virtual sections. It continues work on the vessel wall
-  begun at Maastricht University (2009-2013). Work in progress.
+  begun at Maastricht University (2009–2013 circa). Work in progress.
 authors:
   - family-names: Manca
     given-names: Marco
