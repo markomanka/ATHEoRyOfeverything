@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use or reuse this work, please cite it as below (the DOI of the release you used, or the concept DOI for all versions)."
 type: software
-title: "ATHEoRy of everything: agent-based models of the atherosclerotic vessel wall"
+title: "ATHEoRyOfeverything: agent-based models of the atherosclerotic vessel wall"
 abstract: >-
   An agent-based simulation of the developmental trajectory of
   atherosclerosis, from the healthy vessel wall to the advanced plaque, built

@@ -1,4 +1,7 @@
-# ATHEoRy of everything
+# ATHEoRyOfeverything
+
+The capitals read ATHERO, the common short name for atherosclerosis; the
+whole name states the aim, an in silico simulation of the whole plaque.
 
 Agent-based models of the atherosclerotic vessel wall, built on the
 [BioDynaMo skunkworks](https://github.com/markomanka/biodynamo) fork, to test whether
