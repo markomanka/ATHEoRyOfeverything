@@ -63,4 +63,8 @@ Outcomes: none yet.
 Status: 14 December 2026, Marco Manca. Calibration and test data were split
 before building, in `docs/test-plan-b2-b4.md`; that file is the record.
 
-Outcomes: none yet.
+Outcome, 15 December 2026 (`docs/results-b2-b4.md`): growth in the model is
+linear, in the animals accelerating; two of four calibration values and four
+of nine tests fail, robustly to the unidentified uptake. Expected failures
+(late shortfall, no core, no Xing pattern) occurred; the early overshoot and
+early composition were not expected.

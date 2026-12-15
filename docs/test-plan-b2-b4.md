@@ -59,3 +59,28 @@ audit (`docs/identifiability.md`) is rerun for them after calibration.
   necrotic core, the model is expected to fall short of the late values
   (day 56, week 6 composition) and to miss the core altogether. A pass there
   would itself need checking.
+
+## Amendment, 15 December 2026, before the first run
+
+Details the split left open, fixed before any B2 to B4 code was run:
+
+- **Site and conversion.** Intimal area is read 0.5 mm upstream of the
+  collar (the ring centred at z = 2500 µm). von der Thüsen 2001 and Ding 2010
+  were pressure-fixed (`pressure_fixed_cryo`, no conversion); Donners 2005 was
+  immersion-fixed paraffin (`immersion_paraffin`, tissue area factor 1.04).
+- **Plasma cholesterol of Ding 2010:** 22 to 30 mmol/l (row 167); the model
+  uses the middle, 26 mmol/l = 1005 mg/dl.
+- **Donners 2005:** the register holds no spread, so its test is the growth
+  ratio between weeks 5 and 9 (observed 1.31), passing within a factor of
+  1.5, with the absolute areas reported beside it.
+- **Volume to area.** Area shares in a section equal volume shares in the
+  tissue (Delesse principle); the intimal thickness of a column is its volume
+  over the footprint of its endothelial cell, and the intima grows inward
+  from the internal elastic lamina.
+- **Outside the plan, reported but not scored:** the sham intimal area of
+  ApoE−/− on Western diet (0.03 ×10⁵ µm², row 171), as a check of the healthy
+  baseline.
+- **Known limit, stated before running:** the lumen does not narrow as the
+  plaque grows (milestone 0.3), so shear stays that of the healthy collared
+  vessel. The Xing 2018 pattern along the vessel cannot emerge without a
+  growth front and is expected to be absent.

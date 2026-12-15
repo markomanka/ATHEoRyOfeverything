@@ -40,7 +40,7 @@ Rules:
 | M0 Shear sensing | 1 | Two parameter combinations fixed by data (`docs/identifiability.md`) |
 | M1 LDL residence | 1 | Two quantities fixed, as intervals; one test fragile; genotype failure structural |
 | M2c Endothelial crystals | 1, off by default | No in vivo calibration |
-| B2 to B4 Monocyte entry, macrophages, foam cells | 0 | Test plan dated 14 December 2026 |
+| B2 to B4 Monocyte entry, macrophages, foam cells | 2 | Tested 15 December 2026: growth linear where observed accelerating; uptake not identified (`docs/results-b2-b4.md`) |
 | M2a, M2b, M3, M4, M5; F1 to F5; B5 to B9 | 0 | M4 predictions on record |
 | BioDynaMo simulation scaffold | 3 for geometry only | Thin-slab harness; no cell behaviour ported yet |
 

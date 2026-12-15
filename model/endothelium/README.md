@@ -27,6 +27,12 @@ Both tests together take under half a minute. They need numpy and scipy
 audits what the calibration data pin down in M0 and M1
 (`docs/identifiability.md`); about a minute.
 
+    python model/endothelium/test_foam.py
+
+runs B2 to B4 (`foam.py`: monocyte entry, macrophages, foam cells) against
+the test plan `docs/test-plan-b2-b4.md` and prints every result, passed or
+failed (`docs/results-b2-b4.md`); a few seconds. Only code checks fail the build.
+
 Limits: shear is a steady Poiseuille estimate, the same all around the lumen
 and blind to the jet and recirculation downstream of the collar, so downstream
 equals upstream. A "predicted lesion" means lipid accumulating under an

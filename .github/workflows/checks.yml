@@ -75,6 +75,9 @@ jobs:
       - name: Identifiability of M0 and M1 (what the calibration data pin down)
         run: python model/endothelium/identifiability.py --check
 
+      - name: B2 to B4, monocytes and foam cells (code checks; test plan reported)
+        run: python model/endothelium/test_foam.py
+
       - name: C++ reader of the label volume
         working-directory: model/volume
         run: |
