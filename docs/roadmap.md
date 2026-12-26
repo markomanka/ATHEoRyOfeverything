@@ -57,6 +57,7 @@ Rule set by Marco Manca, 26 December 2026. It applies to every test plan.
 | M6 to M9 Flow feedback, lesional recruitment, proliferation, monocytosis; M2c with B2 to B4 | 2 | Tested 26 December 2026: none explains the acceleration; M6 slows growth, M7 and M8 run away for lack of a brake (`docs/results-0.3.md`) |
 | M10 Depth limit; F1 in a first form (loss only) | 2 | Tested 26 December 2026: no run explains the acceleration; the calibration on total intima is wrong for a model without matrix and smooth muscle (`docs/results-0.3-brake.md`) |
 | M11 to M13 Smooth muscle, its lipid uptake, matrix (first form of B9) | 2 | Tested 26 December 2026: smooth muscle is needed; no run explains the acceleration, because lipid rises too slowly; no brake yet on smooth muscle and matrix (`docs/results-0.3-wall.md`) |
+| Read-out of the lipid stain; M12a, M13d; division at measured rates | 2 | Tested 26 December 2026: 5 of 48 fits calibrated, none explains the acceleration; late actin too low; rests on unstained early lipid (`docs/results-0.3-lipid.md`) |
 | M2a, M2b, M3, M4, M5; F1 to F5; B5 to B9 | 0 | M4 predictions on record |
 | BioDynaMo simulation scaffold | 3 for geometry only | Thin-slab harness; no cell behaviour ported yet |
 

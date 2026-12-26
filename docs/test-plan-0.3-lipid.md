@@ -188,6 +188,18 @@ microscopy in the collared carotid at day 14.
 - **P-03-28.** M12a makes T17 easier and T18 harder, and does not change the
   misfit by more than 10%.
 
+## Amendment, 26 December 2026, while writing the code and before any fit
+
+**T10 and T12 cannot test these runs.** The plan makes the division rate an
+input, the same on every day. T10 asks that division per macrophage falls with
+time, so every run fails it; T12 asks that it stays at or below 0.10 per day, so
+every run passes it. Both follow from the rule, whatever the fit. This is a
+mistake in the plan: as written, no run could ever explain the acceleration.
+
+Both stay in the tables, and verdicts are given with and without them. The
+question behind T10 stays open, since a rate that falls as lesions age is not in
+these runs. No other test changes.
+
 ## What would change our mind
 
 If lipid at day 14 stays too high at s = 0.15, the read-out is not the whole

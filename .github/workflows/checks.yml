@@ -87,6 +87,9 @@ jobs:
       - name: Milestone 0.3, third part, smooth muscle and matrix (code checks; test plan reported)
         run: python model/endothelium/test_wall.py
 
+      - name: Milestone 0.3, fourth part, lipid read-out and matrix breakdown (code checks; test plan reported)
+        run: python model/endothelium/test_lipid.py
+
       - name: C++ reader of the label volume
         working-directory: model/volume
         run: |

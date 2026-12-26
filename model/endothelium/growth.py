@@ -31,6 +31,15 @@ Third part, smooth muscle and matrix (docs/test-plan-0.3-wall.md). Cells per
          twice at MATRIX_DOUBLES_AT
     M10 split: k_depth limits recruitment, k_div limits division
 
+Fourth part, read-out of the lipid stain and matrix breakdown
+(docs/test-plan-0.3-lipid.md).
+
+    M12a smooth muscle cells with actin take up lipid too, at the same rate
+         per cell; QS is then shared by C and S
+    M13d dE/dt = -k_break (macrophage share of the intima / 0.29) E
+    read-out  stained lipid = lipid in cells + s * lipid outside (stained_lipid)
+    l_start   multiplies the lipid of the healthy wall at the start
+
 The vessel is axisymmetric in all of these rules, so the state is held per
 ring, not per cell. Every array has shape (parameter sets, rings): many
 parameter sets run together.
@@ -60,6 +69,7 @@ XING_WEEKS = (0.0, 5.0, 7.0, 9.0)        # flow after placement, Xing 2018 (regi
 XING_FLOW = (1.0, 19.8 / 28.0, 16.4 / 28.0, 9.9 / 28.0)
 MAX_STENOSIS = 0.99                      # numerical floor of the lumen
 F1S_FULL_AT = 0.40                       # relative plaque area at which F1s is complete
+MAC_SHARE_QUILLARD = 0.29                # macrophage share of the intima at which k_break was derived (Quillard 2011)
 MATRIX_DOUBLES_AT = 0.25                 # matrix share of the intima at which M13r doubles LDL retention
 COLLAR_TRIGGER_D = 2.0                   # M11c: founders appear on this day
 DOUBLING_CHOW_D = 74.0                   # Apoe-/- on chow, middle of 63-86 days (Swirski 2007)
@@ -83,6 +93,8 @@ class Switches:
     m12: bool = False
     m13: bool = False
     m13r: bool = False
+    m12a: bool = False
+    m13d: bool = False
 
 
 @dataclass(frozen=True)
@@ -102,9 +114,9 @@ GROUPS = {
 
 # columns of a parameter array
 NAMES = ("k_entry", "uptake", "v_lipid", "c7", "g8_per_day", "l_crystal", "k_depth",
-         "k_div", "founders", "smc_limit", "k_mod", "k_matrix", "smc_uptake", "g_smc", "v_smc")
+         "k_div", "founders", "smc_limit", "k_mod", "k_matrix", "smc_uptake", "g_smc", "v_smc", "k_break", "l_start")
 OFF = dict(k_depth=1e9, k_div=1e9, founders=0.0, smc_limit=10.0, k_mod=0.0, k_matrix=0.0,
-           smc_uptake=1.0, g_smc=0.217, v_smc=2000.0)          # values for rows recorded before these existed
+           smc_uptake=1.0, g_smc=0.217, v_smc=2000.0, k_break=0.0, l_start=1.0)          # values for rows recorded before these existed
 FREE_OF = {"m7": "c7", "m8": "g8_per_day", "m2c": "l_crystal", "m10": "k_depth", "m10_split": "k_div",
            "m11": ("founders", "smc_limit"), "m12": "k_mod", "m13": "k_matrix"}
 
@@ -159,7 +171,7 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
     if missing:
         P = np.hstack([P, np.tile([OFF[n] for n in missing], (len(P), 1))])
     (k_entry, uptake, v_lipid, c7, g8, l_crystal, k_depth, k_div, founders, smc_limit, k_mod, k_matrix,
-     smc_uptake, g_smc, v_smc) = (P[:, [i]] for i in range(P.shape[1]))
+     smc_uptake, g_smc, v_smc, k_break, l_start) = (P[:, [i]] for i in range(P.shape[1]))
     f, p, p0 = foam.FoamParams(), p or ldl.M1Params(), p0 or en.M0Params()
     g = GROUPS[group] if isinstance(group, str) else group
     v = vessel(stride)
@@ -181,7 +193,7 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
     s_ref = np.broadcast_to(base_ff * (R0 / r_ref) ** 3, shape)
 
     # per 640 um^2 of wall: L content, M monocytes, X macrophages, Q lipid held
-    L = np.full(shape, ldl.healthy_content(g.cholesterol, p))
+    L = np.full(shape, ldl.healthy_content(g.cholesterol, p)) * l_start
     M, X, Q, q, qc, a, ac, b, bc = (np.zeros(shape) for _ in range(9))
     crystals = np.zeros(shape, bool)
     entered, divided, died, cell_days = (np.zeros(shape) for _ in range(4))
@@ -257,14 +269,19 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
             new = np.maximum(per_ref * go - seeded, 0.0) * lumen_open
             N = C + S
             grow = g_smc / 24.0 * dt * np.clip(1.0 - N / smc_limit, 0.0, None) * lumen_open
+            if sw.m13d:
+                share = (M * f.v_mono_um3 + X * f.v_mac_um3 + Q) * scale / dz / area()
+                E = E * np.exp(-k_break / 24.0 * dt * share / MAC_SHARE_QUILLARD)
             if sw.m13:
                 E = E + k_matrix / 24.0 * dt * N * lumen_open
             C, S, seeded = C * (1.0 + grow) + new, S * (1.0 + grow), seeded + new
             if sw.m12:
                 lost = C * (1.0 - np.exp(-k_mod / 24.0 * dt))
                 C, S = C - lost, S + lost
-                roomS = np.clip(1.0 - QS / np.maximum(S * f.q_max_um3, 1e-12), 0.0, 1.0)
-                US = np.minimum(smc_uptake * uptake * S * L / (1.0 + L) * roomS * dt, L)
+            if sw.m12 or sw.m12a:
+                eat = S + C if sw.m12a else S
+                roomS = np.clip(1.0 - QS / np.maximum(eat * f.q_max_um3, 1e-12), 0.0, 1.0)
+                US = np.minimum(smc_uptake * uptake * eat * L / (1.0 + L) * roomS * dt, L)
                 L, QS = L - US, QS + US * v_lipid
         cell_days = cell_days + X * dt / 24.0
         if loses:
@@ -280,7 +297,8 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
             A = area()
             rec[want[step + 1]] = dict(
                 area=A, stenosis=np.minimum(A, lam_area) / lam_area, lumen=np.maximum(lam_area - A, 0.0),
-                mac=M * f.v_mono_um3 + X * f.v_mac_um3 + Q, lipid=Q + QS + v_lipid * L, count=M + X,
+                mac=M * f.v_mono_um3 + X * f.v_mac_um3 + Q, lipid=Q + QS + v_lipid * L,
+                lipid_out=v_lipid * L, count=M + X,
                 volume=(A - np.pi * (lam ** 2 - r_ref ** 2)) * dz / scale if not flat_wall else None,
                 entered=entered.copy(), divided=np.broadcast_to(divided, shape).copy(), shear_rel=s * np.ones(shape),
                 died=died.copy(), cell_days=cell_days.copy(), drive=drive * lumen_open * np.ones(shape),
@@ -342,6 +360,35 @@ def residuals_wall(P, sw, stride=1, flat_wall=False, stain=1.0, smc_in_mac=0.0):
         cols += [np.log(b[d]["area"][:, r] / foam.DING_AREA[d][0]),
                  np.log((b[d]["mac"] + smc_in_mac * b[d]["smc_changed"])[:, r] * k / (stain * DING_MAC_AREA[d])),
                  np.log(b[d]["lipid"][:, r] * k / (stain * DING_LIPID_AREA[d])),
+                 np.log(np.maximum(b[d]["actin"][:, r] * k, 1e-3) / DING_ACTIN_AREA[d])]
+    return np.stack(cols, axis=1)
+
+
+def stained_share(s, day):
+    """Share of the lipid outside cells that Oil Red O shows. s: a number, or
+    "rising": 0.15 to day 14, then in a straight line to 1 at day 56."""
+    return float(np.interp(day, (14.0, 56.0), (0.15, 1.0))) if s == "rising" else float(s)
+
+
+def stained_lipid(rec, day, s):
+    """Volume shown by the lipid stain (um^3 per 640 um^2): all lipid in cells, a share of the rest."""
+    r = rec[day]
+    return r["Q"] + r["QS"] + stained_share(s, day) * r["lipid_out"]
+
+
+def residuals_lipid(P, sw, stride=1, flat_wall=False, s=0.15):
+    """residuals_wall with the lipid areas read by stained_lipid; s = 1 is the old read-out."""
+    only = not (sw.m6 or sw.m6b)
+    r = 0 if only else vessel(stride)["ring"]
+    kw = dict(stride=stride, only_ring=only, flat_wall=flat_wall)
+    a = run(P, sw, "vdt", 42, CAL_DAYS, **kw)
+    b = run(P, sw, "ding", 28, (14, 28), **kw)
+    cols = [np.log(a[d]["area"][:, r] / foam.VDT_APOE[d][0]) for d in CAL_DAYS]
+    for d in (14, 28):
+        k = b[d]["to_area"]
+        cols += [np.log(b[d]["area"][:, r] / foam.DING_AREA[d][0]),
+                 np.log(b[d]["mac"][:, r] * k / DING_MAC_AREA[d]),
+                 np.log(np.maximum(stained_lipid(b, d, s)[:, r] * k, 1e-3) / DING_LIPID_AREA[d]),
                  np.log(np.maximum(b[d]["actin"][:, r] * k, 1e-3) / DING_ACTIN_AREA[d])]
     return np.stack(cols, axis=1)
 

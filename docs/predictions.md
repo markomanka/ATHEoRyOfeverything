@@ -123,4 +123,11 @@ short: the new read-out helps and is not enough; hiding more lipid always fits
 better, which is a warning; at measured division rates the late shift from blood
 to division is lost; matrix breakdown is too slow to matter.
 
-Outcomes: none yet.
+Outcomes, 26 December 2026 (`docs/results-0.3-lipid.md`): P-03-23, 25, 26 and 27
+held; P-03-22 in part; P-03-24 and 28 failed. No run explains the acceleration.
+Five of 48 fits meet the calibration, and division at 0.09 per day is enough for
+the shift from blood to division. The fits need much unstained lipid at day 14.
+
+**P-03-29, on record for an experiment.** Collared carotid, ApoE-/- on Western
+diet: all lipid in the wall at day 14, stained or not, is 35 to 50% of that at
+day 28, where Oil Red O shows 6% (Ding 2010).

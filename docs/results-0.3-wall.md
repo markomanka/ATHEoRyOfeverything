@@ -246,4 +246,4 @@ it was.
   4 weeks. In the best run here they hold 15% at day 28; in the exploratory run,
   73%.
 
-Next plan: `docs/test-plan-0.3-lipid.md`.
+Next plan: `docs/test-plan-0.3-lipid.md`; its results: `docs/results-0.3-lipid.md`.
