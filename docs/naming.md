@@ -33,6 +33,7 @@ rule.
 | M11 (a, b, c) | Smooth muscle entry and expansion, triggered by low shear (a), macrophages (b) or the collar itself (c) | Python reference written and tested (`docs/results-0.3-wall.md`) |
 | M12 | Smooth muscle cells lose actin and take up lipid | As M11 |
 | M13, M13r | Matrix laid down by smooth muscle cells, as a field; M13r: matrix retains LDL | As M11 |
+| M12a, M13d | M12a: smooth muscle cells with actin take up lipid too; M13d: macrophages break matrix down | Provisional; test plan dated 26 December 2026 (`docs/test-plan-0.3-lipid.md`) |
 
 ## Why the switches were renamed
 

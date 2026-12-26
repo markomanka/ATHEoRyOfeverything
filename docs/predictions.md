@@ -114,3 +114,13 @@ blood to division needs separate limits.
 Outcomes, 26 December 2026 (`docs/results-0.3-wall.md`): P-03-15, 16 and 19
 held; P-03-17, 18 and 21 in part; P-03-14 and 20 failed. No run explains the
 acceleration: the LDL rule cannot make stained lipid rise 17-fold in two weeks.
+
+## Milestone 0.3, fourth part: read-out of the lipid stain, matrix breakdown
+
+Status: 26 December 2026, Marco Manca. P-03-22 to P-03-28 are written in
+`docs/test-plan-0.3-lipid.md` before any code; that file is the record. In
+short: the new read-out helps and is not enough; hiding more lipid always fits
+better, which is a warning; at measured division rates the late shift from blood
+to division is lost; matrix breakdown is too slow to matter.
+
+Outcomes: none yet.

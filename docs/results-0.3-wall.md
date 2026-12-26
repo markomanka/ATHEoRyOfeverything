@@ -23,6 +23,10 @@ committed in `aa1b3de` before any of this code. Code:
   lipid outside cells, and early lipid is the kind it shows least (below). This
   is for the next plan, not a result.
 
+**Corrected on 26 December 2026**, after Guyton 1992 was read in full: the point
+on the brake above, the starting lipid and the rising share below. See
+"Corrections" at the end.
+
 ## Best run of each combination
 
 Best of six (uptake ratio 1 or 3; growth 0.14, 0.22, 0.32 per day). `+` pass.
@@ -221,3 +225,25 @@ uptake, from fail to pass. No conclusion changes.
    macrophages are the candidates in the catalogue (B9).
 3. **Limit the division rate to what was measured**, as an input and not as a
    test read afterwards; it is what lets M8 stand in for recruitment.
+
+## Corrections, 26 December 2026
+
+No number above changes. Three readings of them do. The text above is left as
+it was.
+
+- **"Smooth muscle and matrix need a brake" is not shown by closure at day 56.**
+  In Ding 2010 the intima fills 98% of the space inside the media by then (171
+  of 175 ×10³ µm²), so a closed lumen is what was observed. The fault is closing
+  too early: 67 of 108 fits are more than 95% occluded at week 6, where von der
+  Thüsen 2001 finds 85 ± 5%.
+- **"The model starts with none" is wrong.** It starts with the lipid of a
+  healthy wall in equilibrium, 3% of what the best run holds at day 14.
+- **A stained share that rises as particles fuse is not supported within 4
+  weeks.** Guyton 1992 (https://pubmed.ncbi.nlm.nih.gov/1415485/), now read in
+  full with its figures, finds the lipid outside cells mostly membranous from
+  week 1 to week 4. It does support a small share: that lipid is hard to see by
+  light microscopy. It also finds that foam cells hold the bulk of the lipid at
+  4 weeks. In the best run here they hold 15% at day 28; in the exploratory run,
+  73%.
+
+Next plan: `docs/test-plan-0.3-lipid.md`.
