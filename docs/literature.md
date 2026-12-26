@@ -160,3 +160,14 @@ Inflammasome and necroptosis in mouse atherosclerosis (primary papers):
 | Tacke et al. 2007, J Clin Invest 117:185-94, https://doi.org/10.1172/JCI28549 | Full text with figures. Ly-6C^hi monocytes enter plaques using CCR2, CX3CR1 and CCR5. Background for M7 |
 | Althagafi et al. 2026, Circ Res 139:e328541, https://doi.org/10.1161/CIRCRESAHA.126.328541 | Full text with figures. Ldlr−/−: resident intimal macrophages rise then decline; monocyte recruitment progressively expands lesion macrophages early. Tests T7 and T9 |
 | Cybulsky et al. 2016, Circ Res 118:637-52, https://doi.org/10.1161/CIRCRESAHA.115.306542 | Review, full text. First foam cells are resident intimal myeloid cells; recruitment rises after about 2 weeks of hypercholesterolaemia; stages of mouse lesions by weeks of diet. Background for the open point P-03-6 |
+
+## What limits lesional macrophages (26 December 2026, PubMed)
+
+| Paper | Use |
+|---|---|
+| Potteaux et al. 2011, J Clin Invest 121:2025-36, https://doi.org/10.1172/JCI43802 | Abstract. Macrophages −72% in 4 weeks once recruitment is suppressed; stable apoptosis; no egress. Loss rate of F1 |
+| Swirski et al. 2006, Proc Natl Acad Sci USA 103:10340-5, https://doi.org/10.1073/pnas.0604260103 | Abstract. Labelled monocytes entering the aorta rise with age and correlate with lesion surface area. Test T11, basis of M10 |
+| Lhoták et al. 2016, J Am Heart Assoc 5:e003945, https://doi.org/10.1161/JAHA.116.003945 | Passages with numbers, figures not seen. BrdU-positive cells per section at 2 h: 3.64 (12 weeks) to 1.31 (24 weeks); 43% of new cells born locally early; no apoptosis in fatty streaks. Test T10. Disagrees with Robbins 2013 on when division matters |
+| Zhu et al. 2009, J Exp Med 206:2141-9, https://doi.org/10.1084/jem.20090866 | Passages with numbers, figures not seen. Division and recruitment rise together over the first weeks; 88% of dividing nuclei at lesion borders. Basis of M10 |
+| Härdtner et al. 2020, Basic Res Cardiol 115:78, https://doi.org/10.1007/s00395-020-00838-4 | Passages with numbers, figures not seen. Lower cholesterol halves division; no egress. Background: division depends on lipid uptake |
+| Williams et al. 2020, Nat Immunol 21:1194-204, https://doi.org/10.1038/s41590-020-0768-4 | Passages with numbers, figures not seen. Resident intimal macrophages: Ki67 in 5.7%; negligible in plaque by day 84. Background |

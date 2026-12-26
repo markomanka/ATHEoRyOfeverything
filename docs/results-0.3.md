@@ -129,6 +129,13 @@ Reported, not changed (`docs/roadmap.md`, "When a test may change"):
   understate the collar. M7 and M8 fail against either.
 - **T4 cannot pass in one dimension** (see P-03-1).
 
+**Amended the same day.** T6 now also counts macrophages, and only runs with
+local division pass it: table of old and new verdicts in
+`docs/test-plan-0.3.md`, last amendment. T1 and T2 were found to be
+impossible to pass for a correct model, because vessel size differs between
+studies; they leave the criterion of the next part
+(`docs/test-plan-0.3-brake.md`). The table above is unchanged.
+
 ## Limits
 
 - Lesions are not stopped when the vessel is full: areas beyond the lamina

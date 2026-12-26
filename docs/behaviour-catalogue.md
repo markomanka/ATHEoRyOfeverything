@@ -76,6 +76,7 @@ on" says which question the switch addresses.
 | M7 Lesional recruitment | Macrophages in the intima add to monocyte entry (chemokine from lesional cells, not only from the endothelium) | Acceleration | Tacke 2007 (background) |
 | M8 Local proliferation | Lesional macrophages divide; net rate until loss exists (F1 to F3) | Acceleration; source of macrophages late | Robbins 2013; Lindau 2016 |
 | M9 Hypercholesterolaemic monocytosis | Monocyte supply doubles every month on diet | Acceleration | Swirski 2007 |
+| M10 Depth limit | Only macrophages near the lesion surface recruit (M7) or divide (M8); the number that counts saturates | What stops the feedback | Swirski 2006; Zhu 2009; Lhoták 2016 |
 
 Links between switches, each of which can be cut in a run:
 

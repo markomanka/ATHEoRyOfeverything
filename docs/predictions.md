@@ -86,3 +86,14 @@ front, which one dimension cannot give; P-03-2, P-03-3, P-03-4 and P-03-6
 held; P-03-5 half wrong (M2c passes the day-14 composition without uptake and
 fails day 56 instead); P-03-7 held for the overshoot, with no support for
 growth by lipid loading. No switch explains the acceleration.
+
+## Milestone 0.3, second part: what stops the feedback
+
+Status: 26 December 2026, Marco Manca. P-03-8 to P-03-13 are written in
+`docs/test-plan-0.3-brake.md` before any code; that file is the record. In
+short: a constant loss changes nothing in the shape; a loss rising with the
+lesion is not enough; a depth limit makes late growth near-linear; only
+recruitment and division together, with depth limit and loss, can explain
+the acceleration, and may still fail early; the early lipid excess stays.
+
+Outcomes: none yet.

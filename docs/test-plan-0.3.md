@@ -230,3 +230,51 @@ stays as written; where this amendment differs, this amendment holds.
 **Correction to the sources above.** All six were read in full, figures
 included: Swirski 2007, Tacke 2007 and Althagafi 2026 are no longer
 "abstract only", and Robbins figure values are no longer "not read".
+
+## Amendment, 26 December 2026, after the first run: T6 also counts macrophages
+
+Approved by Marco Manca. Rule: `docs/roadmap.md`, "When a test may change".
+
+**Mistake in the test.** T6 asked only about lesion area. About half of the
+modelled lesion is extracellular lipid, which needs no monocytes, so area
+barely responds to halving them: the model with no switch passes with every
+new macrophage coming from blood. The question of T6 is about macrophages, and
+Lindau 2016 (https://doi.org/10.1007/s00395-016-0535-8) measured them.
+
+**Data** (Fig. 1d and 6g, read from plot, approximate). Mac3-stained area:
+0.126 mm² at week 8; at week 20, 0.185 (control) and 0.169 (treated). Growth
+kept: 0.73. Lesion area: 0.406; 0.671 and 0.606; growth kept 0.75, which is
+the line already in use. Blood monocytes were about 0.52 of control.
+
+**New line.** Macrophage number: growth kept at least 0.62, that is, nearer to
+the observed 0.73 than to the 0.50 expected if every new macrophage came from
+blood. The line on area stays. Both are needed to pass. The uncertainty of the
+observed value is large (about ±0.4, from the standard errors), so T6 is weak
+evidence either way.
+
+**Correction.** The amendment above gives root lesion areas of 0.71 and
+0.65 mm² at week 20. Read again at higher resolution they are 0.67 and 0.61.
+
+**Results already obtained, against both** (`docs/results-0.3.md`; uptake 0 /
+0.1):
+
+| Run | Growth kept, area | Growth kept, number | Old T6 | New T6 |
+| --- | --- | --- | --- | --- |
+| None | 0.82 / 0.91 | 0.50 / 0.50 | + | − |
+| M6 | 0.83 / 0.91 | 0.52 / 0.51 | + | − |
+| M6b | 0.85 / 0.92 | 0.51 / 0.51 | + | − |
+| M7 | 0.21 / 0.16 | 0.16 / 0.12 | − | − |
+| M6+M7 | 0.16 / 0.12 | 0.15 / 0.10 | − | − |
+| M8 | 0.99 / 0.99 | 0.99 / 0.99 | + | + |
+| M6+M8 | 0.99 / 1.00 | 0.99 / 1.00 | + | + |
+| M6b+M8 | 0.99 / 1.00 | 0.99 / 1.00 | + | + |
+| M9, 33 days | 0.71 / 0.82 | 0.50 / 0.50 | − / + | − |
+| M9, 38 days | 0.72 / 0.83 | 0.50 / 0.50 | − / + | − |
+| M6+M9, 33 days | 0.75 / 0.83 | 0.56 / 0.53 | + | − |
+| M6+M9, 38 days | 0.76 / 0.84 | 0.55 / 0.52 | + | − |
+| M2c | 0.89 / 0.95 | 0.50 / 0.50 | + | − |
+| M6+M2c | 0.88 / 0.88 | 0.51 / 0.49 | + | − |
+| All | 0.23 / 0.27 | 0.20 / 0.24 | − | − |
+
+Only runs with local division pass now. No conclusion of the first part
+changes; P-03-3 is supported more clearly.

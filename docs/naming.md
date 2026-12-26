@@ -29,6 +29,7 @@ rule.
 | M7 | Lesional recruitment: macrophages add to monocyte entry | Python reference written and tested (`docs/results-0.3.md`) |
 | M8 | Local proliferation of lesional macrophages | Python reference written and tested (`docs/results-0.3.md`) |
 | M9 | Hypercholesterolaemic monocytosis: monocyte supply rises with time on diet | Python reference written and tested (`docs/results-0.3.md`) |
+| M10 | Depth limit: only macrophages near the surface recruit or divide | Test plan dated 26 December 2026 (`docs/test-plan-0.3-brake.md`) |
 
 ## Why the switches were renamed
 
