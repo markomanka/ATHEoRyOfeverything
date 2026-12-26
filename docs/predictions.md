@@ -96,4 +96,8 @@ lesion is not enough; a depth limit makes late growth near-linear; only
 recruitment and division together, with depth limit and loss, can explain
 the acceleration, and may still fail early; the early lipid excess stays.
 
-Outcomes: none yet.
+Outcomes, 26 December 2026 (`docs/results-0.3-brake.md`): P-03-8, P-03-9 and
+P-03-13 held; P-03-10 failed (no calibrated point passes T9); P-03-11 held for
+T11 and T5, not for T6; P-03-12: no run works. The calibration itself was found
+wrong: it asks macrophages and lipid to fill an intima of which they stain at
+most 12, 45 and 76% at days 14, 28 and 56 (Ding 2010).

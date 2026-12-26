@@ -16,6 +16,12 @@ as flat and understates late growth (11% at the model's week 6). Corrected and
 refitted, growth from week 3 to 6 is 2.0-fold instead of 1.9 and every verdict
 below is unchanged: `docs/results-0.3.md`. The numbers below are the original ones.
 
+**Calibration found wrong, 26 December 2026.** This calibration uses total intimal
+area, but the model holds only macrophages and lipid, which stain at most 12, 45
+and 76% of the intima at days 14, 28 and 56 (Ding 2010). The results below stand
+as records of what was run; a recalibration is proposed in
+`docs/results-0.3-brake.md`.
+
 ## Calibration
 
 Three free parameters, four calibration values, least squares on log ratios,

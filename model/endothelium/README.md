@@ -42,6 +42,13 @@ a minute. `--fit` refits every run (about eight minutes). Results:
 `docs/results-0.3.md`. `growth.py` with all switches off replaces `foam.py`,
 whose section area has a known error.
 
+    python model/endothelium/test_brake.py
+
+runs the second part of milestone 0.3 (macrophage loss F1, depth limit M10)
+against `docs/test-plan-0.3-brake.md`; about a minute. `--fit` refits (about 15
+minutes), `--map` recomputes the map (about 8). Results:
+`docs/results-0.3-brake.md`.
+
 Limits: shear is a steady Poiseuille estimate, the same all around the lumen
 and blind to the jet and recirculation downstream of the collar, so downstream
 equals upstream. A "predicted lesion" means lipid accumulating under an

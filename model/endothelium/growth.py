@@ -10,6 +10,14 @@ and tests decided beforehand in docs/test-plan-0.3.md.
     M9   monocyte supply doubles every dt9 days from the start of the diet
     M2c  endothelial crystals (rule of ldl.py), here with B2 to B4
 
+Second part, what stops the feedback (docs/test-plan-0.3-brake.md):
+
+    F1   macrophages die at a constant rate; the lipid they held returns to
+         the extracellular pool (no corpses or core yet)
+    F1s  the same, with a rate that rises with relative plaque area
+    M10  depth limit: X K / (K + X) macrophages recruit (M7) or divide (M8)
+    occlusion  entry of cells and LDL, and division, stop in a closed lumen
+
 The vessel is axisymmetric in all of these rules, so the state is held per
 ring, not per cell. Every array has shape (parameter sets, rings): many
 parameter sets run together.
@@ -38,6 +46,7 @@ PRESSURE_DROP_PA = 80 * 133.322          # mean pressure, Ding 2010 (register)
 XING_WEEKS = (0.0, 5.0, 7.0, 9.0)        # flow after placement, Xing 2018 (register)
 XING_FLOW = (1.0, 19.8 / 28.0, 16.4 / 28.0, 9.9 / 28.0)
 MAX_STENOSIS = 0.99                      # numerical floor of the lumen
+F1S_FULL_AT = 0.40                       # relative plaque area at which F1s is complete
 DOUBLING_CHOW_D = 74.0                   # Apoe-/- on chow, middle of 63-86 days (Swirski 2007)
 
 
@@ -50,6 +59,10 @@ class Switches:
     m9: bool = False
     m2c: bool = False
     doubling_d: float = 35.5             # M9; run at 33 and 38
+    m10: bool = False
+    f1_per_day: float = 0.0              # F1: constant loss rate
+    f1s_per_day: float = 0.0             # F1s: loss rate reached at F1S_FULL_AT
+    occlusion: bool = False              # on in the second part; off reproduces the first
 
 
 @dataclass(frozen=True)
@@ -68,15 +81,15 @@ GROUPS = {
 }
 
 # columns of a parameter array
-NAMES = ("k_entry", "uptake", "v_lipid", "c7", "g8_per_day", "l_crystal")
-FREE_OF = {"m7": "c7", "m8": "g8_per_day", "m2c": "l_crystal"}
+NAMES = ("k_entry", "uptake", "v_lipid", "c7", "g8_per_day", "l_crystal", "k_depth")
+FREE_OF = {"m7": "c7", "m8": "g8_per_day", "m2c": "l_crystal", "m10": "k_depth"}
 
 
 def params(**kw):
     """One row of parameters; anything not given takes the B2-B4 value or off."""
     f = foam.FoamParams()
     d = dict(k_entry=f.k_entry_per_h, uptake=f.uptake_per_h, v_lipid=f.v_lipid_um3, c7=0.0, g8_per_day=0.0,
-             l_crystal=ldl.M1Params().l_crystal)
+             l_crystal=ldl.M1Params().l_crystal, k_depth=1e9)
     d.update(kw)
     return np.array([[d[n] for n in NAMES]], float)
 
@@ -115,10 +128,12 @@ def flow_factor(r_um, r_ref_um, dz_um, total):
 
 
 def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, stride=1, only_ring=False,
-        flat_wall=False, halve_supply_from_d=None, p=None, p0=None):
+        flat_wall=False, halve_supply_from_d=None, stop_entry_from_d=None, p=None, p0=None):
     """Run every row of P. Returns {day: arrays (sets, rings)}."""
     P = np.atleast_2d(np.asarray(P, float))
-    k_entry, uptake, v_lipid, c7, g8, l_crystal = (P[:, [i]] for i in range(P.shape[1]))
+    if P.shape[1] == len(NAMES) - 1:                  # rows recorded before M10 existed
+        P = np.hstack([P, np.full((len(P), 1), 1e9)])
+    k_entry, uptake, v_lipid, c7, g8, l_crystal, k_depth = (P[:, [i]] for i in range(P.shape[1]))
     f, p, p0 = foam.FoamParams(), p or ldl.M1Params(), p0 or en.M0Params()
     g = GROUPS[group] if isinstance(group, str) else group
     v = vessel(stride)
@@ -143,7 +158,7 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
     L = np.full(shape, ldl.healthy_content(g.cholesterol, p))
     M, X, Q, q, qc, a, ac, b, bc = (np.zeros(shape) for _ in range(9))
     crystals = np.zeros(shape, bool)
-    entered, divided = np.zeros(shape), np.zeros(shape)
+    entered, divided, died, cell_days = (np.zeros(shape) for _ in range(4))
 
     def area():
         vol = M * f.v_mono_um3 + X * f.v_mac_um3 + Q + v_lipid * L      # um^3 per 640 um^2
@@ -158,6 +173,7 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
     lnd = np.log(2.0) / ((DOUBLING_CHOW_D if g.chow else sw.doubling_d) * 24.0)
     mature_frac = 1.0 - np.exp(-dt / f.t_diff_h)
     divide_frac = np.expm1(g8 / 24.0 * dt)
+    loses = sw.f1_per_day > 0 or sw.f1s_per_day > 0
     for step in range(int(round(days * 24 / dt))):
         t = step * dt
         if sw.m6 or sw.m6b:
@@ -176,24 +192,40 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
         if sw.m2c:
             perm = perm * np.where(crystals, p.perm_crystal, 1.0)
         phi = ldl.load(s, perm, g.cholesterol, p)
+        lumen_open = 1.0
+        if sw.occlusion or sw.f1s_per_day > 0:
+            rpa = area() / lam_area
+        if sw.occlusion:
+            lumen_open = (rpa < MAX_STENOSIS).astype(float)
+            phi = phi * lumen_open
+        counted = X * k_depth / (k_depth + X) if sw.m10 else X
         dL = p.rate_per_h * (phi - L / (1.0 + L)) * dt
         drive = 1.0 - (1.0 - a) * (1.0 - b)
         if sw.m7:
-            drive = drive + c7 * X
+            drive = drive + c7 * counted
         supply = g.cholesterol / foam.C_REF
         if sw.m9:
             supply *= np.exp(lnd * (t + g.diet_before_surgery_d * 24.0))
         if halve_supply_from_d is not None and t >= halve_supply_from_d * 24.0:
             supply *= 0.5
-        entry = k_entry * drive * supply * dt
+        if stop_entry_from_d is not None and t >= stop_entry_from_d * 24.0:
+            supply = 0.0
+        entry = k_entry * drive * supply * lumen_open * dt
         mature = M * mature_frac
-        division = X * divide_frac if sw.m8 else 0.0
+        division = counted * divide_frac * lumen_open if sw.m8 else np.zeros(shape)
         room = np.clip(1.0 - Q / np.maximum(X * f.q_max_um3, 1e-12), 0.0, 1.0)
         U = np.minimum(uptake * X * L / (1.0 + L) * room * dt, np.maximum(L + dL, 0.0))
         M = M + entry - mature
         X = X + mature + division
         Q = Q + U * v_lipid
         L = np.maximum(0.0, L + dL - U)
+        cell_days = cell_days + X * dt / 24.0
+        if loses:
+            rate = sw.f1_per_day + sw.f1s_per_day * (np.clip(rpa / F1S_FULL_AT, 0.0, 1.0) if sw.f1s_per_day > 0 else 0.0)
+            gone_frac = 1.0 - np.exp(-rate / 24.0 * dt)
+            died = died + X * gone_frac
+            L = L + Q * gone_frac / v_lipid
+            X, Q = X * (1.0 - gone_frac), Q * (1.0 - gone_frac)
         entered, divided = entered + entry, divided + division
         if sw.m2c:
             crystals = crystals | (L > l_crystal)
@@ -204,7 +236,9 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
                 mac=M * f.v_mono_um3 + X * f.v_mac_um3 + Q, lipid=Q + v_lipid * L, count=M + X,
                 volume=(A - np.pi * (lam ** 2 - r_ref ** 2)) * dz / scale if not flat_wall else None,
                 entered=entered.copy(), divided=np.broadcast_to(divided, shape).copy(), shear_rel=s * np.ones(shape),
-                flow_rel=ff[:, 0].copy(), adhesion=drive if not sw.m7 else 1.0 - (1.0 - a) * (1.0 - b),
+                died=died.copy(), cell_days=cell_days.copy(), drive=drive * lumen_open * np.ones(shape),
+                divisions_per_cell_day=(g8 * counted * lumen_open / np.maximum(X, 1e-30) if sw.m8 else np.zeros(shape)),
+                to_area=scale / dz, flow_rel=ff[:, 0].copy(), adhesion=drive if not sw.m7 else 1.0 - (1.0 - a) * (1.0 - b),
                 L=L.copy(), Q=Q.copy(), X=X.copy(), M=M.copy(), crystals=crystals.copy())
     return rec
 
@@ -225,24 +259,46 @@ def residuals(P, sw, stride=1, flat_wall=False):
     return np.stack(cols, axis=1)
 
 
+DING_MAC_AREA = {14: 0.06 * 21e3, 28: 0.16 * 75e3, 56: 0.34 * 171e3}      # um^2, shares x intima, Ding 2010
+DING_LIPID_AREA = {14: 0.06 * 21e3, 28: 0.29 * 75e3, 56: 0.42 * 171e3}
+
+
+def residuals_brake(P, sw, stride=1, flat_wall=False):
+    """The four values above and the macrophage-stained area at days 14 and 28
+    (docs/test-plan-0.3-brake.md), shape (sets, 6)."""
+    only = not (sw.m6 or sw.m6b)
+    r = 0 if only else vessel(stride)["ring"]
+    kw = dict(stride=stride, only_ring=only, flat_wall=flat_wall)
+    a = run(P, sw, "vdt", 42, CAL_DAYS, **kw)
+    b = run(P, sw, "ding", 28, (14, 28), **kw)
+    cols = [np.log(a[d]["area"][:, r] / foam.VDT_APOE[d][0]) for d in CAL_DAYS]
+    cols.append(np.log(b[28]["mac"][:, r] / b[28]["lipid"][:, r] / foam.DING_RATIO[28]))
+    cols += [np.log(b[d]["mac"][:, r] * b[d]["to_area"] / DING_MAC_AREA[d]) for d in (14, 28)]
+    return np.stack(cols, axis=1)
+
+
 BOUNDS = dict(k_entry=(1e-7, 1.0), v_lipid=(1.0, 1e5), c7=(1e-6, 1e2), g8_per_day=(1e-4, 1.0), l_crystal=(2.7, 1e3),
-              uptake=(1e-4, 10.0))
+              uptake=(1e-4, 10.0), k_depth=(0.05, 1e4))
 STARTS = dict(k_entry=(5e-4, 7e-3, 3e-2), v_lipid=(30.0, 300.0), c7=(0.003, 0.1), g8_per_day=(0.02, 0.12),
-              l_crystal=(8.0, 13.0, 60.0))
+              l_crystal=(8.0, 13.0, 60.0), k_depth=(3.0, 12.0, 50.0))
 
 
 def free_names(sw):
     return ["k_entry", "v_lipid"] + [n for s, n in FREE_OF.items() if getattr(sw, s)]
 
 
-def fit(sw, fixed, stride=1, flat_wall=False, iterations=40):
+def fit(sw, fixed, stride=1, flat_wall=False, iterations=40, residuals=residuals, starts=None):
     """Levenberg-Marquardt on the log residuals, in log parameters, from every
     combination of STARTS, all in one batch. fixed: list of dicts of fixed
-    values (one fit per dict). Returns [(parameter row, objective)]."""
+    values (one fit per dict). starts: list of dicts replacing STARTS.
+    Returns [(parameter row, objective)]."""
     import itertools
     names = [n for n in free_names(sw) if n not in fixed[0]]
     col = [NAMES.index(n) for n in names]
-    grid = np.log(np.array(list(itertools.product(*(STARTS[n] for n in names)))))
+    if starts is None:
+        grid = np.log(np.array(list(itertools.product(*(STARTS[n] for n in names)))))
+    else:
+        grid = np.log(np.array([[d[n] for n in names] for d in starts]))
     lo, hi = (np.log([BOUNDS[n][i] for n in names]) for i in (0, 1))
     ns, nf, nd = len(grid), len(fixed), len(names)
     x = np.tile(grid, (nf, 1))
@@ -258,11 +314,12 @@ def fit(sw, fixed, stride=1, flat_wall=False, iterations=40):
         return r, (r ** 2).sum(axis=1)
 
     r, obj = objective(x)
+    nr = r.shape[1]
     mu, h = np.full(len(x), 1e-2), 0.01
     for _ in range(iterations):
         steps = np.repeat(x, nd, axis=0) + np.tile(np.eye(nd) * h, (len(x), 1))
         rj, _ = objective(steps, nd)
-        J = ((rj.reshape(len(x), nd, 4) - r[:, None, :]) / h).transpose(0, 2, 1)
+        J = ((rj.reshape(len(x), nd, nr) - r[:, None, :]) / h).transpose(0, 2, 1)
         H, grad = J.transpose(0, 2, 1) @ J, (J.transpose(0, 2, 1) @ r[:, :, None])[:, :, 0]
         D = np.maximum(np.einsum("ijj->ij", H), 1e-6)
         dx = -np.linalg.solve(H + mu[:, None, None] * (np.eye(nd) * D[:, :, None]), grad[:, :, None])[:, :, 0]

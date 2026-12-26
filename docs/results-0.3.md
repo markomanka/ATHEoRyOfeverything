@@ -43,6 +43,12 @@ Every verdict of `docs/results-b2-b4.md` is unchanged. Growth is still
 near-linear, so the reason for this milestone stands. `foam.py` is kept as it was, as the
 record of that result; `growth.py` with all switches off replaces it.
 
+**Calibration found wrong, 26 December 2026.** This calibration uses total intimal
+area, but the model holds only macrophages and lipid, which stain at most 12, 45
+and 76% of the intima at days 14, 28 and 56 (Ding 2010). The results below stand
+as records of what was run; a recalibration is proposed in
+`docs/results-0.3-brake.md`.
+
 ## Main table
 
 Uptake 0 / uptake 0.1 where they differ. `+` pass, `−` fail. Growth is week 6
