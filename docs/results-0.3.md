@@ -148,7 +148,10 @@ studies; they leave the criterion of the next part
   (198,000 µm²) mean "occluded", not a size.
 - Diet start is set at surgery except for von der Thüsen 2001 (affects M9).
   **Correction, 26 December 2026:** for Ding 2010 this is wrong; the diet began 2
-  weeks before surgery, as the register says. To be corrected with the next code.
+  weeks before surgery, as the register says. Corrected in `growth.py` and the M9
+  runs refitted: objectives 0.64 / 0.78 (33 days), 0.66 / 0.79 (38 days), with M6
+  1.02 / 1.18 and 1.04 / 1.19; growth unchanged. T6 for M9, 38 days, uptake 0,
+  goes from fail to pass. The table above is as first run.
 - M9 on chow uses the middle of the measured range, 74 days.
 - Ranges of the new parameters (objective below 0.2, no uptake): M7 strength
   (`c7`) about 2 to 20; M8 0.10 to 0.17 per day. Wider profiles are in

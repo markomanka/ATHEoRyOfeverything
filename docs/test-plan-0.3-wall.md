@@ -184,6 +184,14 @@ are reported as not separated, with the experiment that would separate them.
 - **P-03-21.** T9 and T13 stay hard to pass together: macrophage area grows
   4.8-fold in the collar, T9 allows at most 3.15 for their number.
 
+## Amendment, 26 December 2026, after the first fits
+
+A smooth muscle cell volume of 1,300 µm³ is added to the variants of the best
+run. Reason: an estimate now exists, 1,000 to 2,200 µm³, from cell density
+(Chappell 2016) and the share of smooth muscle in the media (Kristek 2004,
+https://doi.org/10.1590/s0100-879x2004000400018); the derivation is in
+`docs/results-0.3-wall.md`. The planned values stay. No test changes.
+
 ## What would change our mind
 
 If no run qualifies with macrophages, smooth muscle and matrix all present, the

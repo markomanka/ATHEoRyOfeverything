@@ -111,4 +111,6 @@ the smooth muscle clones measured after ligation are too few; the collar
 itself, not shear, starts smooth muscle growth; the shift of macrophages from
 blood to division needs separate limits.
 
-Outcomes: none yet.
+Outcomes, 26 December 2026 (`docs/results-0.3-wall.md`): P-03-15, 16 and 19
+held; P-03-17, 18 and 21 in part; P-03-14 and 20 failed. No run explains the
+acceleration: the LDL rule cannot make stained lipid rise 17-fold in two weeks.

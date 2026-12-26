@@ -30,9 +30,9 @@ rule.
 | M8 | Local proliferation of lesional macrophages | Python reference written and tested (`docs/results-0.3.md`) |
 | M9 | Hypercholesterolaemic monocytosis: monocyte supply rises with time on diet | Python reference written and tested (`docs/results-0.3.md`) |
 | M10 | Depth limit: only macrophages near the surface recruit or divide | Python reference written and tested (`docs/results-0.3-brake.md`) |
-| M11 (a, b, c) | Smooth muscle entry and expansion, triggered by low shear (a), macrophages (b) or the collar itself (c) | Provisional; test plan dated 26 December 2026 (`docs/test-plan-0.3-wall.md`) |
-| M12 | Smooth muscle cells lose actin and take up lipid | Provisional; same plan |
-| M13, M13r | Matrix laid down by smooth muscle cells, as a field; M13r: matrix retains LDL | Provisional; same plan |
+| M11 (a, b, c) | Smooth muscle entry and expansion, triggered by low shear (a), macrophages (b) or the collar itself (c) | Python reference written and tested (`docs/results-0.3-wall.md`) |
+| M12 | Smooth muscle cells lose actin and take up lipid | As M11 |
+| M13, M13r | Matrix laid down by smooth muscle cells, as a field; M13r: matrix retains LDL | As M11 |
 
 ## Why the switches were renamed
 

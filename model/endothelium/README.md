@@ -49,6 +49,13 @@ against `docs/test-plan-0.3-brake.md`; about a minute. `--fit` refits (about 15
 minutes), `--map` recomputes the map (about 8). Results:
 `docs/results-0.3-brake.md`.
 
+    python model/endothelium/test_wall.py
+
+runs the third part of milestone 0.3 (smooth muscle M11 and M12, matrix M13)
+against `docs/test-plan-0.3-wall.md`; about two minutes. `--fit all` refits
+(about 16 minutes), `--variants` refits the variants of the best run (about 9).
+Results: `docs/results-0.3-wall.md`.
+
 Limits: shear is a steady Poiseuille estimate, the same all around the lumen
 and blind to the jet and recirculation downstream of the collar, so downstream
 equals upstream. A "predicted lesion" means lipid accumulating under an
