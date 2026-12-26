@@ -33,6 +33,15 @@ runs B2 to B4 (`foam.py`: monocyte entry, macrophages, foam cells) against
 the test plan `docs/test-plan-b2-b4.md` and prints every result, passed or
 failed (`docs/results-b2-b4.md`); a few seconds. Only code checks fail the build.
 
+    python model/endothelium/test_growth.py
+
+runs milestone 0.3 (`growth.py`: flow feedback M6, lesional recruitment M7,
+local division M8, monocytosis M9 and crystals M2c on top of B2 to B4) against
+`docs/test-plan-0.3.md`, from the recorded fits (`growth_fits.json`); about half
+a minute. `--fit` refits every run (about eight minutes). Results:
+`docs/results-0.3.md`. `growth.py` with all switches off replaces `foam.py`,
+whose section area has a known error.
+
 Limits: shear is a steady Poiseuille estimate, the same all around the lumen
 and blind to the jet and recirculation downstream of the collar, so downstream
 equals upstream. A "predicted lesion" means lipid accumulating under an

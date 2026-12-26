@@ -53,8 +53,8 @@ Rule set by Marco Manca, 26 December 2026. It applies to every test plan.
 | M0 Shear sensing | 1 | Two parameter combinations fixed by data (`docs/identifiability.md`) |
 | M1 LDL residence | 1 | Two quantities fixed, as intervals; one test fragile; genotype failure structural |
 | M2c Endothelial crystals | 1, off by default | No in vivo calibration |
-| B2 to B4 Monocyte entry, macrophages, foam cells | 2 | Tested 15 December 2026: growth linear where observed accelerating; uptake not identified (`docs/results-b2-b4.md`) |
-| M6 to M9 Flow feedback, lesional recruitment, proliferation, monocytosis | 0 | Test plan dated 26 December 2026 (`docs/test-plan-0.3.md`) |
+| B2 to B4 Monocyte entry, macrophages, foam cells | 2 | Tested 15 December 2026: growth linear where observed accelerating; uptake not identified (`docs/results-b2-b4.md`); section area corrected 26 December (`docs/results-0.3.md`) |
+| M6 to M9 Flow feedback, lesional recruitment, proliferation, monocytosis; M2c with B2 to B4 | 2 | Tested 26 December 2026: none explains the acceleration; M6 slows growth, M7 and M8 run away for lack of a brake (`docs/results-0.3.md`) |
 | M2a, M2b, M3, M4, M5; F1 to F5; B5 to B9 | 0 | M4 predictions on record |
 | BioDynaMo simulation scaffold | 3 for geometry only | Thin-slab harness; no cell behaviour ported yet |
 

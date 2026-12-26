@@ -11,6 +11,11 @@ are reported, not enforced).
 code ran, but it is committed together with these results, so its date
 cannot be checked independently.
 
+**Correction, 26 December 2026.** The section area used here treats the wall
+as flat and understates late growth (11% at the model's week 6). Corrected and
+refitted, growth from week 3 to 6 is 2.0-fold instead of 1.9 and every verdict
+below is unchanged: `docs/results-0.3.md`. The numbers below are the original ones.
+
 ## Calibration
 
 Three free parameters, four calibration values, least squares on log ratios,

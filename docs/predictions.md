@@ -81,4 +81,8 @@ led by lipid; the early lipid excess stays. P-03-7 (amendment of the same
 day, before code): acceleration of area may come from volume per cell, not
 cell number; M7 and M8 are expected to overshoot the macrophage count.
 
-Outcomes: none yet.
+Outcomes, 26 December 2026 (`docs/results-0.3.md`): P-03-1 held except the
+front, which one dimension cannot give; P-03-2, P-03-3, P-03-4 and P-03-6
+held; P-03-5 half wrong (M2c passes the day-14 composition without uptake and
+fails day 56 instead); P-03-7 held for the overshoot, with no support for
+growth by lipid loading. No switch explains the acceleration.

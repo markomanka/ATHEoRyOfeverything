@@ -1,0 +1,281 @@
+"""Milestone 0.3: flow feedback and candidate accelerating mechanisms, as
+switches on top of M0, M1 and B2 to B4. Python reference; rules, calibration
+and tests decided beforehand in docs/test-plan-0.3.md.
+
+    M6   flow feedback: the intima narrows the lumen; flow follows from a fixed
+         pressure drop over the circuit in series; shear feeds M0 and M1
+    M6b  as M6, but flow is imposed as measured (Xing 2018), not computed
+    M7   entry = k * (adhesion + c7 * macrophages per 640 um^2) * supply
+    M8   dX/dt += g8 * X (net rate: no loss exists yet)
+    M9   monocyte supply doubles every dt9 days from the start of the diet
+    M2c  endothelial crystals (rule of ldl.py), here with B2 to B4
+
+The vessel is axisymmetric in all of these rules, so the state is held per
+ring, not per cell. Every array has shape (parameter sets, rings): many
+parameter sets run together.
+
+CORRECTION to foam.py: there the intimal thickness is volume over the area of
+the lamina, as on a flat wall, and the section area is the annulus of that
+thickness. On a wall that grows inward this loses volume (5% at 38,000 um^2,
+11% at 72,000, 32% at 146,000). Here the section area is volume over ring length, which
+conserves volume. flat_wall=True restores the old read-out, for comparison.
+"""
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[1] / "model" / "volume"))
+import endothelium as en  # noqa: E402
+import foam  # noqa: E402
+import ldl  # noqa: E402
+import shear  # noqa: E402
+
+PRESSURE_DROP_PA = 80 * 133.322          # mean pressure, Ding 2010 (register)
+XING_WEEKS = (0.0, 5.0, 7.0, 9.0)        # flow after placement, Xing 2018 (register)
+XING_FLOW = (1.0, 19.8 / 28.0, 16.4 / 28.0, 9.9 / 28.0)
+MAX_STENOSIS = 0.99                      # numerical floor of the lumen
+DOUBLING_CHOW_D = 74.0                   # Apoe-/- on chow, middle of 63-86 days (Swirski 2007)
+
+
+@dataclass(frozen=True)
+class Switches:
+    m6: bool = False
+    m6b: bool = False
+    m7: bool = False
+    m8: bool = False
+    m9: bool = False
+    m2c: bool = False
+    doubling_d: float = 35.5             # M9; run at 33 and 38
+
+
+@dataclass(frozen=True)
+class Group:
+    cholesterol: float                   # mg/dl
+    diet_before_surgery_d: float = 0.0   # ASSUMPTION where the study does not say
+    chow: bool = False
+
+
+GROUPS = {
+    "vdt": Group(foam.C_REF, 14.0),      # von der Thuesen 2001: diet 2 weeks before surgery
+    "ding": Group(foam.DING_CHOLESTEROL),
+    "donners": Group(foam.C_REF),
+    "vdt_chow": Group(ldl.GROUPS["apoe_chow"]["cholesterol"], 14.0, True),
+    "vdt_ldlr": Group(ldl.GROUPS["ldlr_western"]["cholesterol"], 14.0),
+}
+
+# columns of a parameter array
+NAMES = ("k_entry", "uptake", "v_lipid", "c7", "g8_per_day", "l_crystal")
+FREE_OF = {"m7": "c7", "m8": "g8_per_day", "m2c": "l_crystal"}
+
+
+def params(**kw):
+    """One row of parameters; anything not given takes the B2-B4 value or off."""
+    f = foam.FoamParams()
+    d = dict(k_entry=f.k_entry_per_h, uptake=f.uptake_per_h, v_lipid=f.v_lipid_um3, c7=0.0, g8_per_day=0.0,
+             l_crystal=ldl.M1Params().l_crystal)
+    d.update(kw)
+    return np.array([[d[n] for n in NAMES]], float)
+
+
+_VESSEL = {}
+
+
+def vessel(stride=1):
+    """Rings of the healthy vessel with the collar; stride > 1 keeps every
+    n-th ring (always including the reading ring), each standing for n."""
+    if stride not in _VESSEL:
+        prm, z, rc = ldl.healthy_vessel()
+        R0 = prm.lumen_radius
+        surf = en.build_surface(z, np.full(z.shape, R0))
+        ring = int(np.argmin(np.abs(surf.z_um - foam.READ_Z_UM)))
+        idx = np.arange(ring % stride, surf.z_um.size, stride)
+        _VESSEL[stride] = dict(z=surf.z_um[idx], R0=R0, collared=np.interp(surf.z_um, z, rc)[idx],
+                               ring=int(np.where(idx == ring)[0][0]), dz=surf.ring_length_um,
+                               weight=stride, collar_start=prm.collar_start)
+    return _VESSEL[stride]
+
+
+def circuit(collared, R0):
+    """Baseline and collared resistance (Pa s / m^3) of the whole circuit."""
+    q0 = shear.FLOW_BASELINE_MM3_S * 1e-9
+    base = PRESSURE_DROP_PA / q0
+    return base, base / shear.FLOW_FACTOR_COLLAR
+
+
+def flow_factor(r_um, r_ref_um, dz_um, total):
+    """Flow over the pre-surgery flow, with the plaque's extra Poiseuille
+    resistance in series with the circuit it sits in."""
+    k = 8 * shear.VISCOSITY_PA_S * dz_um * 1e-6 / np.pi
+    extra = k * ((r_um * 1e-6) ** -4.0 - (r_ref_um * 1e-6) ** -4.0).sum(axis=-1)
+    return PRESSURE_DROP_PA / (total + extra) / (shear.FLOW_BASELINE_MM3_S * 1e-9)
+
+
+def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, stride=1, only_ring=False,
+        flat_wall=False, halve_supply_from_d=None, p=None, p0=None):
+    """Run every row of P. Returns {day: arrays (sets, rings)}."""
+    P = np.atleast_2d(np.asarray(P, float))
+    k_entry, uptake, v_lipid, c7, g8, l_crystal = (P[:, [i]] for i in range(P.shape[1]))
+    f, p, p0 = foam.FoamParams(), p or ldl.M1Params(), p0 or en.M0Params()
+    g = GROUPS[group] if isinstance(group, str) else group
+    v = vessel(stride)
+    if only_ring and (sw.m6 or sw.m6b):
+        raise ValueError("flow feedback needs the whole vessel")
+    sel = slice(v["ring"], v["ring"] + 1) if only_ring else slice(None)
+    R0, dz = v["R0"], v["dz"]
+    r_ref = (v["collared"] if collar else np.full_like(v["collared"], R0))[sel]
+    z = v["z"][sel]
+    shape = (P.shape[0], z.size)
+    lam = r_ref + f.baseline_intima_um                # internal elastic lamina, fixed
+    lam_area = np.pi * lam ** 2
+    foot_ring = 2 * np.pi * R0 * dz                   # endothelial area of a ring (um^2)
+    scale = foot_ring / foam.A_REF_UM2                # reference footprints per ring
+    dt = p0.dt_h
+    base_ff = shear.FLOW_FACTOR_COLLAR if collar else 1.0
+    base_res, coll_res = circuit(v["collared"], R0)
+    total = coll_res if collar else base_res
+    s_ref = np.broadcast_to(base_ff * (R0 / r_ref) ** 3, shape)
+
+    # per 640 um^2 of wall: L content, M monocytes, X macrophages, Q lipid held
+    L = np.full(shape, ldl.healthy_content(g.cholesterol, p))
+    M, X, Q, q, qc, a, ac, b, bc = (np.zeros(shape) for _ in range(9))
+    crystals = np.zeros(shape, bool)
+    entered, divided = np.zeros(shape), np.zeros(shape)
+
+    def area():
+        vol = M * f.v_mono_um3 + X * f.v_mac_um3 + Q + v_lipid * L      # um^3 per 640 um^2
+        if flat_wall:
+            return foam.intimal_area_um2(f.baseline_intima_um + vol / foam.A_REF_UM2, lam)
+        return np.pi * (lam ** 2 - r_ref ** 2) + vol * scale / dz
+
+    A0 = area()
+    ff = np.full((shape[0], 1), base_ff)
+    s, rec = s_ref, {}
+    want = {int(round(d * 24 / dt)): d for d in record_days}
+    lnd = np.log(2.0) / ((DOUBLING_CHOW_D if g.chow else sw.doubling_d) * 24.0)
+    mature_frac = 1.0 - np.exp(-dt / f.t_diff_h)
+    divide_frac = np.expm1(g8 / 24.0 * dt)
+    for step in range(int(round(days * 24 / dt))):
+        t = step * dt
+        if sw.m6 or sw.m6b:
+            gone = np.clip(area() - A0, 0.0, MAX_STENOSIS * np.pi * r_ref ** 2)
+            r = np.sqrt(r_ref ** 2 - gone / np.pi)
+            if sw.m6b:
+                ff = np.full((shape[0], 1), base_ff * (np.interp(t / 168.0, XING_WEEKS, XING_FLOW) if collar else 1.0))
+            else:
+                ff = flow_factor(r, r_ref, dz * v["weight"], total)[:, None]
+            s = ff * (R0 / r) ** 3
+        a, ac = en.follow(a, ac, en.target(s, p0), p0)
+        if sw.m2c:
+            b, bc = en.follow(b, bc, np.where(crystals, p.drive_crystal, 0.0), p0)
+        q, qc = en.follow(q, qc, ldl.permeability_target(s, p), p0)
+        perm = 1.0 + (p.perm_collar - 1.0) * q
+        if sw.m2c:
+            perm = perm * np.where(crystals, p.perm_crystal, 1.0)
+        phi = ldl.load(s, perm, g.cholesterol, p)
+        dL = p.rate_per_h * (phi - L / (1.0 + L)) * dt
+        drive = 1.0 - (1.0 - a) * (1.0 - b)
+        if sw.m7:
+            drive = drive + c7 * X
+        supply = g.cholesterol / foam.C_REF
+        if sw.m9:
+            supply *= np.exp(lnd * (t + g.diet_before_surgery_d * 24.0))
+        if halve_supply_from_d is not None and t >= halve_supply_from_d * 24.0:
+            supply *= 0.5
+        entry = k_entry * drive * supply * dt
+        mature = M * mature_frac
+        division = X * divide_frac if sw.m8 else 0.0
+        room = np.clip(1.0 - Q / np.maximum(X * f.q_max_um3, 1e-12), 0.0, 1.0)
+        U = np.minimum(uptake * X * L / (1.0 + L) * room * dt, np.maximum(L + dL, 0.0))
+        M = M + entry - mature
+        X = X + mature + division
+        Q = Q + U * v_lipid
+        L = np.maximum(0.0, L + dL - U)
+        entered, divided = entered + entry, divided + division
+        if sw.m2c:
+            crystals = crystals | (L > l_crystal)
+        if (step + 1) in want:
+            A = area()
+            rec[want[step + 1]] = dict(
+                area=A, stenosis=np.minimum(A, lam_area) / lam_area, lumen=np.maximum(lam_area - A, 0.0),
+                mac=M * f.v_mono_um3 + X * f.v_mac_um3 + Q, lipid=Q + v_lipid * L, count=M + X,
+                volume=(A - np.pi * (lam ** 2 - r_ref ** 2)) * dz / scale if not flat_wall else None,
+                entered=entered.copy(), divided=np.broadcast_to(divided, shape).copy(), shear_rel=s * np.ones(shape),
+                flow_rel=ff[:, 0].copy(), adhesion=drive if not sw.m7 else 1.0 - (1.0 - a) * (1.0 - b),
+                L=L.copy(), Q=Q.copy(), X=X.copy(), M=M.copy(), crystals=crystals.copy())
+    return rec
+
+
+# ---------------------------------------------------------------- calibration
+CAL_DAYS = (7, 21, 42)
+
+
+def residuals(P, sw, stride=1, flat_wall=False):
+    """log(model / observed) of the four calibration values, shape (sets, 4)."""
+    only = not (sw.m6 or sw.m6b)
+    r = 0 if only else vessel(stride)["ring"]
+    kw = dict(stride=stride, only_ring=only, flat_wall=flat_wall)
+    a = run(P, sw, "vdt", 42, CAL_DAYS, **kw)
+    b = run(P, sw, "ding", 28, (28,), **kw)[28]
+    cols = [np.log(a[d]["area"][:, r] / foam.VDT_APOE[d][0]) for d in CAL_DAYS]
+    cols.append(np.log(b["mac"][:, r] / b["lipid"][:, r] / foam.DING_RATIO[28]))
+    return np.stack(cols, axis=1)
+
+
+BOUNDS = dict(k_entry=(1e-7, 1.0), v_lipid=(1.0, 1e5), c7=(1e-6, 1e2), g8_per_day=(1e-4, 1.0), l_crystal=(2.7, 1e3),
+              uptake=(1e-4, 10.0))
+STARTS = dict(k_entry=(5e-4, 7e-3, 3e-2), v_lipid=(30.0, 300.0), c7=(0.003, 0.1), g8_per_day=(0.02, 0.12),
+              l_crystal=(8.0, 13.0, 60.0))
+
+
+def free_names(sw):
+    return ["k_entry", "v_lipid"] + [n for s, n in FREE_OF.items() if getattr(sw, s)]
+
+
+def fit(sw, fixed, stride=1, flat_wall=False, iterations=40):
+    """Levenberg-Marquardt on the log residuals, in log parameters, from every
+    combination of STARTS, all in one batch. fixed: list of dicts of fixed
+    values (one fit per dict). Returns [(parameter row, objective)]."""
+    import itertools
+    names = [n for n in free_names(sw) if n not in fixed[0]]
+    col = [NAMES.index(n) for n in names]
+    grid = np.log(np.array(list(itertools.product(*(STARTS[n] for n in names)))))
+    lo, hi = (np.log([BOUNDS[n][i] for n in names]) for i in (0, 1))
+    ns, nf, nd = len(grid), len(fixed), len(names)
+    x = np.tile(grid, (nf, 1))
+    base = np.repeat(np.concatenate([params(**d) for d in fixed]), ns, axis=0)
+
+    def rows(xx, reps):
+        P = np.repeat(base, reps, axis=0)
+        P[:, col] = np.exp(xx)
+        return P
+
+    def objective(xx, reps=1):
+        r = residuals(rows(xx, reps), sw, stride, flat_wall)
+        return r, (r ** 2).sum(axis=1)
+
+    r, obj = objective(x)
+    mu, h = np.full(len(x), 1e-2), 0.01
+    for _ in range(iterations):
+        steps = np.repeat(x, nd, axis=0) + np.tile(np.eye(nd) * h, (len(x), 1))
+        rj, _ = objective(steps, nd)
+        J = ((rj.reshape(len(x), nd, 4) - r[:, None, :]) / h).transpose(0, 2, 1)
+        H, grad = J.transpose(0, 2, 1) @ J, (J.transpose(0, 2, 1) @ r[:, :, None])[:, :, 0]
+        D = np.maximum(np.einsum("ijj->ij", H), 1e-6)
+        dx = -np.linalg.solve(H + mu[:, None, None] * (np.eye(nd) * D[:, :, None]), grad[:, :, None])[:, :, 0]
+        xn = np.clip(x + np.clip(dx, -1.0, 1.0), lo, hi)
+        rn, on = objective(xn)
+        better = on < obj
+        gain = np.where(better, obj - on, 0.0)
+        x, r, obj = np.where(better[:, None], xn, x), np.where(better[:, None], rn, r), np.where(better, on, obj)
+        mu = np.clip(np.where(better, mu * 0.3, mu * 4.0), 1e-9, 1e6)
+        if gain.max() < 1e-7 and mu.min() > 1e2:
+            break
+    P, out = rows(x, 1), []
+    for i in range(nf):
+        j = i * ns + int(np.argmin(obj[i * ns:(i + 1) * ns]))
+        out.append((P[j], float(obj[j])))
+    return out

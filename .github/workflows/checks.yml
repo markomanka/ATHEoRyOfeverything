@@ -78,6 +78,9 @@ jobs:
       - name: B2 to B4, monocytes and foam cells (code checks; test plan reported)
         run: python model/endothelium/test_foam.py
 
+      - name: Milestone 0.3, flow feedback and accelerating mechanisms (code checks; test plan reported)
+        run: python model/endothelium/test_growth.py
+
       - name: C++ reader of the label volume
         working-directory: model/volume
         run: |

@@ -22,6 +22,11 @@ FREE (calibrated): k_entry, u, v_lipid. FIXED by assumption (the calibration
 data cannot fix them): supply proportional to plasma cholesterol; t_diff;
 cell volumes; q_max. No smooth muscle, matrix, cell death, egress or lumen
 feedback yet: shear stays that of the healthy collared vessel.
+
+KNOWN ERROR (found 26 December 2026): the section area treats the wall as
+flat and loses volume as the plaque grows (11% at 72,000 um^2). Kept as the
+record of docs/results-b2-b4.md; corrected in growth.py, which with all
+switches off replaces this module (docs/results-0.3.md).
 """
 import sys
 from dataclasses import dataclass, replace

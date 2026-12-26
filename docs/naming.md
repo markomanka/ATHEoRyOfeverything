@@ -25,10 +25,10 @@ rule.
 | M3 | Stretch sensing | Catalogue only |
 | M4 | Lymphatic drainage | Not started; draft predictions in `docs/predictions.md` |
 | M5 | Lipid phase state of the ester pool | Catalogue only |
-| M6 | Flow feedback: the plaque narrows the lumen, flow and shear follow | Test plan dated 26 December 2026 (`docs/test-plan-0.3.md`) |
-| M7 | Lesional recruitment: macrophages add to monocyte entry | Test plan dated 26 December 2026 |
-| M8 | Local proliferation of lesional macrophages | Test plan dated 26 December 2026 |
-| M9 | Hypercholesterolaemic monocytosis: monocyte supply rises with time on diet | Test plan dated 26 December 2026 |
+| M6 | Flow feedback: the plaque narrows the lumen, flow and shear follow | Python reference written and tested (`docs/results-0.3.md`) |
+| M7 | Lesional recruitment: macrophages add to monocyte entry | Python reference written and tested (`docs/results-0.3.md`) |
+| M8 | Local proliferation of lesional macrophages | Python reference written and tested (`docs/results-0.3.md`) |
+| M9 | Hypercholesterolaemic monocytosis: monocyte supply rises with time on diet | Python reference written and tested (`docs/results-0.3.md`) |
 
 ## Why the switches were renamed
 
