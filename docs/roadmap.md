@@ -56,6 +56,7 @@ Rule set by Marco Manca, 26 December 2026. It applies to every test plan.
 | B2 to B4 Monocyte entry, macrophages, foam cells | 2 | Tested 15 December 2026: growth linear where observed accelerating; uptake not identified (`docs/results-b2-b4.md`); section area corrected 26 December (`docs/results-0.3.md`) |
 | M6 to M9 Flow feedback, lesional recruitment, proliferation, monocytosis; M2c with B2 to B4 | 2 | Tested 26 December 2026: none explains the acceleration; M6 slows growth, M7 and M8 run away for lack of a brake (`docs/results-0.3.md`) |
 | M10 Depth limit; F1 in a first form (loss only) | 2 | Tested 26 December 2026: no run explains the acceleration; the calibration on total intima is wrong for a model without matrix and smooth muscle (`docs/results-0.3-brake.md`) |
+| M11 to M13 Smooth muscle, its lipid uptake, matrix (first form of B9) | 0 | Test plan dated 26 December 2026 (`docs/test-plan-0.3-wall.md`) |
 | M2a, M2b, M3, M4, M5; F1 to F5; B5 to B9 | 0 | M4 predictions on record |
 | BioDynaMo simulation scaffold | 3 for geometry only | Thin-slab harness; no cell behaviour ported yet |
 
@@ -82,9 +83,9 @@ This table is updated with each release.
 | --- | --- | --- |
 | 0.1.0 (released 14 December 2026) | Specification; M0 and M1 in Python; identifiability audit | Control groups of the collar model |
 | 0.2.0 | B2 to B4 in Python: lesions with size and composition | `docs/test-plan-b2-b4.md` |
-| 0.3.0 | Why lesions accelerate: flow feedback (M6) and candidate mechanisms M7 to M9 and M2c as switches; early stages emerge in one run | `docs/test-plan-0.3.md` (26 December 2026): stenosis and lumen loss, shear over time, source of new macrophages early and late. Second part, what stops the feedback: `docs/test-plan-0.3-brake.md` |
+| 0.3.0 | Why lesions accelerate: flow feedback (M6) and candidate mechanisms M7 to M9 and M2c as switches; early stages emerge in one run | `docs/test-plan-0.3.md` (26 December 2026): stenosis and lumen loss, shear over time, source of new macrophages early and late. Second part, what stops the feedback: `docs/test-plan-0.3-brake.md`. Third part, smooth muscle and matrix, moved forward from 0.6.0: `docs/test-plan-0.3-wall.md` |
 | 0.4.0 | BioDynaMo port of M0 to B4 and the growth feedback, converged with the Python reference | Python results reproduced within tolerance; placement of cells in 3D |
 | 0.5.0 | Cell fates F1 to F3 and crystals (M2a, M2c): necrotic core | Knock-outs: van der Heijden 2017, Duewell 2010, Lin 2013 |
-| 0.6.0 | Smooth muscle and cap (B9); stretch sensing (M3) | Composition at day 56 and week 6; cap formation |
+| 0.6.0 | The cap (rest of B9), with matrix also as a fibre network; stretch sensing (M3) | Composition at day 56 and week 6; cap formation |
 | 0.7.0 | Lymphatic drainage (M4); lipid phase (M5) | M4 predictions on record |
 | 1.0.0 | Mouse model complete | All of the above in one run |

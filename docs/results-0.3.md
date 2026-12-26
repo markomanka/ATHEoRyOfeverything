@@ -146,8 +146,9 @@ studies; they leave the criterion of the next part
 
 - Lesions are not stopped when the vessel is full: areas beyond the lamina
   (198,000 µm²) mean "occluded", not a size.
-- Diet start is known for von der Thüsen 2001 only; elsewhere it is set at
-  surgery (affects M9).
+- Diet start is set at surgery except for von der Thüsen 2001 (affects M9).
+  **Correction, 26 December 2026:** for Ding 2010 this is wrong; the diet began 2
+  weeks before surgery, as the register says. To be corrected with the next code.
 - M9 on chow uses the middle of the measured range, 74 days.
 - Ranges of the new parameters (objective below 0.2, no uptake): M7 strength
   (`c7`) about 2 to 20; M8 0.10 to 0.17 per day. Wider profiles are in

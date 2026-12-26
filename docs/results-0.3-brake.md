@@ -101,7 +101,9 @@ Reported, not changed.
 - The map has no flow feedback (M6). With M6 the 42 fits pass 3 to 5 of 9,
   like those without.
 - The shares of Ding 2010 are read from one figure. The conclusion rests on
-  them; they should be checked again against the paper.
+  them; they should be checked again against the paper. **Checked, 26 December
+  2026:** the axes and methods confirm shares of the intima
+  (`docs/test-plan-0.3-wall.md`).
 
 ## Proposed next step
 

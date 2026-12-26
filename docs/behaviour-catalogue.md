@@ -495,7 +495,14 @@ intima (PDGF-BB, I19), proliferate and lay down matrix; scar-associated
 macrophages and TGF-β support this, while high-shear signals and macrophage
 proteases thin the cap (Slager 2005b; Bound 2026).
 
-- **Values needed:** migration and proliferation rates (gap).
+- **Lipid:** smooth muscle cells are 63 to 73% of foam cells in ApoE−/− mice at 6
+  weeks of Western diet (Wang 2019, https://doi.org/10.1161/ATVBAHA.119.312434);
+  most have lost actin (Shankman 2015, https://doi.org/10.1038/nm.3866).
+- **Proliferation:** about 0.22 per day (0.14 to 0.32), derived from clone sizes 28
+  days after carotid ligation (Chappell 2016,
+  https://doi.org/10.1161/CIRCRESAHA.116.309799).
+- **Values needed:** migration rate and matrix laid down per cell (gap). First form
+  in `docs/test-plan-0.3-wall.md`.
 - **Tests:** cap smooth muscle content (Daissormont 2011, fewer with pDC depletion).
 
 ### B10. T cells and pDCs

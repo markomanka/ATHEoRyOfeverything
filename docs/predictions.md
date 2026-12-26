@@ -101,3 +101,14 @@ P-03-13 held; P-03-10 failed (no calibrated point passes T9); P-03-11 held for
 T11 and T5, not for T6; P-03-12: no run works. The calibration itself was found
 wrong: it asks macrophages and lipid to fill an intima of which they stain at
 most 12, 45 and 76% at days 14, 28 and 56 (Ding 2010).
+
+## Milestone 0.3, third part: smooth muscle and matrix
+
+Status: 26 December 2026, Marco Manca. P-03-14 to P-03-21 are written in
+`docs/test-plan-0.3-wall.md` before any code; that file is the record. In
+short: the early lipid excess goes; macrophages still need recruitment early;
+the smooth muscle clones measured after ligation are too few; the collar
+itself, not shear, starts smooth muscle growth; the shift of macrophages from
+blood to division needs separate limits.
+
+Outcomes: none yet.
