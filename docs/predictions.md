@@ -131,3 +131,13 @@ the shift from blood to division. The fits need much unstained lipid at day 14.
 **P-03-29, on record for an experiment.** Collared carotid, ApoE-/- on Western
 diet: all lipid in the wall at day 14, stained or not, is 35 to 50% of that at
 day 28, where Oil Red O shows 6% (Ding 2010).
+
+## Milestone 0.3, fifth part: retention of LDL, early matrix
+
+Status: 26 December 2026, Marco Manca. P-03-30 to P-03-36 are written in
+`docs/test-plan-0.3-retention.md` before any code; that file is the record. In
+short: smooth muscle needs lipid as well as low shear; retention does better than
+entry; with lipid outside cells limited, an early matrix is needed, and the early
+lesion is poor in cells.
+
+Outcomes: none yet.

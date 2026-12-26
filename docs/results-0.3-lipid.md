@@ -167,3 +167,15 @@ and stay.
    planned for 0.6, and the likely reason why T16 fails in all runs.
 3. **Write recruitment as a switch** with one parameter instead of c₇ and the
    depth limit.
+
+## Added on 26 December 2026: the fits fail in a normal mouse
+
+No number above changes. Read at 100 mg/dl of cholesterol, all 48 fits still grow
+an intima upstream of the collar: 5,200 to 9,200 µm² at day 14, over 40,000 at day
+28. In normal mice none is seen at 2 weeks (Steffensen 2015,
+https://doi.org/10.1161/ATVBAHA.115.305874). Smooth muscle enters in the model
+because shear is low, whatever the lipid, so **triggers M11a and M11c are refuted
+as written, upstream of the collar**, and the five calibrated fits with them. At day 14 the fits also hold
+6,900 to 9,400 µm³ per cell, against 2,000 to 4,200 derived from later lesions.
+
+Next plan: `docs/test-plan-0.3-retention.md`.

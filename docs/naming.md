@@ -34,6 +34,7 @@ rule.
 | M12 | Smooth muscle cells lose actin and take up lipid | As M11 |
 | M13, M13r | Matrix laid down by smooth muscle cells, as a field; M13r: matrix retains LDL | As M11 |
 | M12a, M13d | M12a: smooth muscle cells with actin take up lipid too; M13d: macrophages break matrix down | Python reference written and tested (`docs/results-0.3-lipid.md`); M12a off by default |
+| M1r, M11d, M13e, M7s | M1r: low shear raises retention of LDL, not entry; M11d: smooth muscle enters only where lipid accumulates; M13e: early matrix from the media; M7s: recruitment as a switch | Provisional; test plan dated 26 December 2026 (`docs/test-plan-0.3-retention.md`) |
 
 ## Why the switches were renamed
 
