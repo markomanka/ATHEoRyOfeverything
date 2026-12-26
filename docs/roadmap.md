@@ -31,6 +31,19 @@ Rules:
   level 4 by milestone 0.n+1.
 - 1.0.0 requires every component it uses at level 4 or 5.
 
+## When a test may change
+
+Rule set by Marco Manca, 26 December 2026. It applies to every test plan.
+
+- A test is never relaxed because the model fails it.
+- A test is changed when we find a substantial mistake in it, or when new
+  biological knowledge (experiments in animals or organoids, data from
+  patients) shows that it asks the wrong question or expects the wrong value.
+- The reason must stand without reference to the model's result, and the
+  change is made whether it helps the model or hurts it.
+- Each change is a dated amendment with its reason and source. The old test
+  stays readable, and results already obtained are reported against both.
+
 ## Components now
 
 | Component | Level | Note |
@@ -41,6 +54,7 @@ Rules:
 | M1 LDL residence | 1 | Two quantities fixed, as intervals; one test fragile; genotype failure structural |
 | M2c Endothelial crystals | 1, off by default | No in vivo calibration |
 | B2 to B4 Monocyte entry, macrophages, foam cells | 2 | Tested 15 December 2026: growth linear where observed accelerating; uptake not identified (`docs/results-b2-b4.md`) |
+| M6 to M9 Flow feedback, lesional recruitment, proliferation, monocytosis | 0 | Test plan dated 26 December 2026 (`docs/test-plan-0.3.md`) |
 | M2a, M2b, M3, M4, M5; F1 to F5; B5 to B9 | 0 | M4 predictions on record |
 | BioDynaMo simulation scaffold | 3 for geometry only | Thin-slab harness; no cell behaviour ported yet |
 
@@ -67,7 +81,7 @@ This table is updated with each release.
 | --- | --- | --- |
 | 0.1.0 (released 14 December 2026) | Specification; M0 and M1 in Python; identifiability audit | Control groups of the collar model |
 | 0.2.0 | B2 to B4 in Python: lesions with size and composition | `docs/test-plan-b2-b4.md` |
-| 0.3.0 | Growth feeds back on lumen and shear; stages emerge in one run | Stenosis over time (von der Thüsen 2001, Xing 2018); shear falling as the plaque grows |
+| 0.3.0 | Why lesions accelerate: flow feedback (M6) and candidate mechanisms M7 to M9 and M2c as switches; early stages emerge in one run | `docs/test-plan-0.3.md` (26 December 2026): stenosis and lumen loss, shear over time, source of new macrophages early and late |
 | 0.4.0 | BioDynaMo port of M0 to B4 and the growth feedback, converged with the Python reference | Python results reproduced within tolerance; placement of cells in 3D |
 | 0.5.0 | Cell fates F1 to F3 and crystals (M2a, M2c): necrotic core | Knock-outs: van der Heijden 2017, Duewell 2010, Lin 2013 |
 | 0.6.0 | Smooth muscle and cap (B9); stretch sensing (M3) | Composition at day 56 and week 6; cap formation |

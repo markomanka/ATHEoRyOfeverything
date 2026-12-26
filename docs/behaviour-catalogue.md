@@ -72,6 +72,10 @@ on" says which question the switch addresses.
 | M3 Stretch sensing | Cyclic stretch activates endothelium, smooth muscle and macrophages (Piezo1); the collar splints the wall, so stretch falls inside it and concentrates at its edges | Location along the low-shear segment | von der Thüsen 2001 (discussion); Shinge 2021 (review) |
 | M4 Lymphatic drainage | Lipid and immune cells leave through the adventitia at a set rate, which can be lowered | Growth, instability | Published sources still to be registered |
 | M5 Lipid phase state | An ester pool is liquid or smectic at 37 °C according to its fatty acids; smectic droplets are hydrolysed and cleared more slowly | Persistence, regression | Engelman 1976; Ginsburg 1984 |
+| M6 Flow feedback | The intima narrows the lumen; flow follows from a fixed pressure drop over the circuit (downstream bed, collar, plaque, in series); shear feeds M0 and M1 | Whether growth accelerates or self-limits; stenosis | Physics; Xing 2018 (flow and shear over time) |
+| M7 Lesional recruitment | Macrophages in the intima add to monocyte entry (chemokine from lesional cells, not only from the endothelium) | Acceleration | Tacke 2007 (background) |
+| M8 Local proliferation | Lesional macrophages divide; net rate until loss exists (F1 to F3) | Acceleration; source of macrophages late | Robbins 2013; Lindau 2016 |
+| M9 Hypercholesterolaemic monocytosis | Monocyte supply doubles every month on diet | Acceleration | Swirski 2007 |
 
 Links between switches, each of which can be cut in a run:
 

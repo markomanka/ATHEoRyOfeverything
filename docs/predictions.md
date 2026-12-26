@@ -68,3 +68,17 @@ linear, in the animals accelerating; two of four calibration values and four
 of nine tests fail, robustly to the unidentified uptake. Expected failures
 (late shortfall, no core, no Xing pattern) occurred; the early overshoot and
 early composition were not expected.
+
+## Milestone 0.3, why lesions accelerate
+
+Status: 26 December 2026, Marco Manca. P-03-1 to P-03-6 are written in
+`docs/test-plan-0.3.md` before any code for M6 to M9; that file is the
+record. In short: M6 alone brakes in one dimension (shear at the
+narrowing rises faster than flow falls); M9 helps but not enough; M7 and
+M8 agree on size and differ on the source of macrophages; no single
+switch explains both early recruitment and late proliferation; M2c is
+led by lipid; the early lipid excess stays. P-03-7 (amendment of the same
+day, before code): acceleration of area may come from volume per cell, not
+cell number; M7 and M8 are expected to overshoot the macrophage count.
+
+Outcomes: none yet.

@@ -149,3 +149,14 @@ Inflammasome and necroptosis in mouse atherosclerosis (primary papers):
 | Zeng et al. 2025, Aging Dis 16:1889-1917, https://doi.org/10.14336/AD.2024.0922 | Narrative review of vascular inflammaging; catalogue ideas only (eNOS uncoupling, paracrine senescence) |
 | Branson 2026, "How would you actually build a systems immunology model?", https://www.branson.kim/p/how-would-you-actually-build | Essay, not reviewed, synthetic examples: parameter sloppiness, regularisation lowers spread not bias, shares against absolute counts. Method only |
 | Gutenkunst et al. 2007, PLoS Comput Biol 3:e189, https://doi.org/10.1371/journal.pcbi.0030189 | Sloppy parameter sensitivities; basis of `docs/identifiability.md` (cited via Branson, not read) |
+
+## Sources of lesional macrophages (read 26 December 2026; full texts with figures supplied by Marco)
+
+| Paper | Use |
+|---|---|
+| Robbins et al. 2013, Nat Med 19:1166-72, https://doi.org/10.1038/nm.3258 | Full text with figures. Apoe−/− aorta, established disease: 92% of macrophages BrdU-labelled within 4 weeks; at most about 13% of new macrophages from blood, the rest local division; early lesions draw more on recruitment. Test T5 and M8 |
+| Lindau et al. 2016, Basic Res Cardiol 111:20, https://doi.org/10.1007/s00395-016-0535-8 | Full text with figures. SYK inhibition halves blood monocytes; prevents early lesions but not growth of established ones (lesions still grew by more than 50%; Ki67 share unchanged). Test T6 |
+| Swirski et al. 2007, J Clin Invest 117:195-205, https://doi.org/10.1172/JCI29950 | Full text with figures. Ly-6C^hi monocytes double in blood every month on high-fat diet. Rule of M9 |
+| Tacke et al. 2007, J Clin Invest 117:185-94, https://doi.org/10.1172/JCI28549 | Full text with figures. Ly-6C^hi monocytes enter plaques using CCR2, CX3CR1 and CCR5. Background for M7 |
+| Althagafi et al. 2026, Circ Res 139:e328541, https://doi.org/10.1161/CIRCRESAHA.126.328541 | Full text with figures. Ldlr−/−: resident intimal macrophages rise then decline; monocyte recruitment progressively expands lesion macrophages early. Tests T7 and T9 |
+| Cybulsky et al. 2016, Circ Res 118:637-52, https://doi.org/10.1161/CIRCRESAHA.115.306542 | Review, full text. First foam cells are resident intimal myeloid cells; recruitment rises after about 2 weeks of hypercholesterolaemia; stages of mouse lesions by weeks of diet. Background for the open point P-03-6 |
