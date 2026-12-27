@@ -177,3 +177,7 @@ Inflammasome and necroptosis in mouse atherosclerosis (primary papers):
 References, use and how far each was read: `docs/flow-and-mechanics.md` (Pedrigi 2016,
 Patel 2021, Thon 2018, Warren 2025, Caballero 2026, Pfaller 2024, Eberth 2009a and
 2009b, Ferruzzi 2011, Omojola 2022).
+
+## Heartbeat and growth (27 December 2026)
+
+References, use and how far each was read: `docs/heartbeat-and-growth.md`.

@@ -1,0 +1,285 @@
+# Heartbeat and growth: what the model requires, and what it only wants
+
+27 December 2026, Marco Manca (drafted with Claude). Answers the fourteen questions sent the same
+day by the work on the BioDynaMo fork. **No rule, test or prediction of the model
+changes here.** The pass marks under questions 13 and 14 are set before anything runs; they will be copied into the
+test plan of the flow and stretch experiment (`docs/roadmap.md`, 0.4.0).
+
+Each answer says what it rests on: **measured**, **model**, or **assumed**. Numbers marked
+(computed) come from `model/volume/heartbeat_numbers.py`, on the 14 mouse carotids measured
+one by one (`docs/flow-and-mechanics.md`).
+
+## In short
+
+1. **Keep a summary of each beat, not the beat.** The summary must hold the delay between shear and
+   stretch: in cell culture that delay alone changes the endothelium.
+2. **Pulse or mean? Not settled.** The full text of Eberth 2009b supports the pulse less than its
+   abstract does.
+3. **Two still states are enough for stretch in the healthy vessel** (computed).
+4. **Do not let stress drive growth yet.** In the mouse carotid stress did not return to a target.
+5. **One limit serves flow and stress:** a new solution when the lumen area has changed by 3%.
+6. **Rupture and fatigue stay out** of the mouse model. The human papers on them are kept for later.
+
+## A. What the heartbeat does
+
+### 1. Which features matter, and to whom?
+
+| Who | Feature | Rests on |
+| --- | --- | --- |
+| Endothelium | Mean shear, relative to the healthy vessel | Measured in the collar; the basis of M0, M1r and M6 |
+| Endothelium | Shear that changes direction | Measured downstream of a tapered cuff only (Pedrigi 2016). No rule uses it |
+| Endothelium | Size of the cyclic stretch, and its delay from shear | Measured in culture (Qiu 2000, Dancu 2004, Amaya 2015) |
+| Smooth muscle | Size of the cyclic stretch | Culture and reviews (Brown 2016). In the living mouse the side with the higher pulse contracted less and had 2.2 times the nuclei of the other side, all layers together (Eberth 2009b) |
+| Macrophages | Size of the cyclic stretch, **only once activated** | Measured in culture: 4% at 1 Hz raised MMP-1 five times with a stimulus and not at all without (Yang 2000) |
+| Collagen | Steady tension, which slows its breakdown | Measured on single molecules, with a bacterial enzyme (Camp 2011); review (Saini 2020) |
+| Elastin | Number of cycles and their size | A model needed it to reproduce the banded mouse (Cardamone 2010, abstract). Not measured |
+
+**Number of beats, or their frequency: open, and it may matter.** In ApoE−/− mice ivabradine slowed the
+heart by 13% with the same pressure and lipids. Plaque fell by more than 40% in the aortic
+root and 70% in the ascending aorta (Custodis 2008, abstract). A slower heart also changes the shape of the beat, so
+frequency, number and shape cannot be told apart. The drug may act by itself: in another study metoprolol slowed
+the heart as much and did not restore the endothelium (Schirmer 2012, abstract).
+
+**Rate of change: nobody separates it from size and frequency** in what we read.
+
+### 2. Is a summary of the beat enough?
+
+**Yes, if it holds the delay between peak shear and peak stretch.** Endothelial cells given the same
+shear and the same stretch, in step or in opposition, differ: 17 of 38 genes rose in
+opposition, most of them ones that favour plaque, NF-κB included; VCAM-1 was 2.3 times higher, p = 0.07 (Amaya 2015). No rule of
+the model uses the delay today. It is one number per place: cheap to keep, impossible
+to recover later.
+
+In our healthy carotid the delay should hardly differ from place to place: the pulse crosses 10 mm
+in 8 degrees of the beat, and shear leads flow by 2 (computed). It is set by the pressure and flow
+that enter the vessel. The collar can change it by changing those two.
+
+### 3. Mean or pulse?
+
+Full text of Eberth 2009b now read. **It supports a role for the pulse. It does not support a growth rule driven by the
+pulse alone**, for four reasons:
+
+| | Normal | Right, high pulse | Left, low pulse |
+| --- | --- | --- | --- |
+| Pulse pressure, mmHg (computed) | 43 | 56 | 27 |
+| Mean pressure, mmHg (computed) | 92 | 87 | 77 |
+| Mean flow, ml/s | 0.016 | 0.022 | 0.012 |
+| Wall, µm | 25 | 88 | 42 |
+| Stress around the vessel, kPa | 124 | 45 | 53 |
+
+1. **The left carotid thickened too, with a *lower* pulse than normal.** A rule in which wall follows pulse gets it wrong.
+2. **Mean pressure differed little between groups**, so a correlation of 0.02 with it cannot
+   exclude it.
+3. Flow changed together with the pulse.
+4. Most of the growth was in the **outer** layer, in mice without high lipid. It is not a plaque.
+
+**For the model: M3 does not change, and no mechanism is added.** The candidate on record is
+the one of Cardamone 2010: growth responds to stress *and* to its rate of change. MCP-1 also rose with the pulse, which could link M3 to
+recruitment: worth a test when M3 is built (0.6.0).
+
+### 4. Does damage add up over beats?
+
+**In this model, not before 1.0.0, except elastin as a candidate.**
+
+- **Rupture of a cap: left out.** There is no cap before 0.6.0. The evidence is human:
+  carotid plaque softens and stretches for good over two hours of cycles, more at 1.5 than at 1 Hz (Paritala
+  2020, eight strips in all), and in a simulation a heart at 150 instead of 60 beats raises the peak stress of the cap by up to 18% (Zareh 2019).
+- **The simulated crack does not settle pulse against mean** (Rezvani-Sharif 2016, eight human
+  coronary plaques). Halving the pulse made plaques last 2.5 to 3.5 times longer. But its law of
+  crack growth counts only the *change* of stress in a beat, so the pulse was bound to win: that is an
+  assumption, not a finding. Its cycles cannot be read as time either: the constant of the law was set to 1,
+  and the plaques would last from half an hour to 13 hours at 70 beats per minute (computed). What it does
+  show, for the human stage: cracks start at the shoulder, and a crack moves the stress elsewhere, so wall stress must be solved again
+  after each step.
+- **Elastin under the plaque: a candidate** for outward remodelling. Not a rule.
+
+Asked of the fork: nothing now. Keep heart rate as an input, so that cycles can be counted.
+
+### 5. Does the beat move substances?
+
+**Stretch does. Whether the beat does is not known.** In rabbit aorta kept in a bath, LDL in the wall rose about
+9 times when pressure went from 70 to 120 mmHg. **With a rigid sleeve that stopped the wall from widening, it did not
+rise at all** (Meyer 1996, abstract; steady pressure, 30 minutes). So what counts there is
+the stretched wall, not the pressure.
+
+This matters for the collar, which is a rigid sleeve: less LDL would enter inside it because the
+wall is not stretched. It is a rival to the explanation by shear. On record, not a rule. The
+experiment that would tell about the beat: the same bath, steady against pulsing pressure with
+the same mean.
+
+### 6. Where in the wall?
+
+| Where | Status |
+| --- | --- |
+| One value per place on the lumen, for shear and its delay | Requirement |
+| Around the vessel, not only along it, once the plaque is eccentric | Requirement in 3D. With an unchanged outer wall, stress next to the plaque shoulder reached 1.5 times normal and fell below normal behind the plaque (Rezvani-Sharif 2018, human coronary, idealised model) |
+| By depth: endothelium, intima, media | Requirement when M3 exists |
+| Edges of the collar | Requirement for the experiment, desideratum for the cells. The vessel bends there and our thin-tube arithmetic does not hold |
+| Around a soft plaque | Desideratum. The moving wall lowers shear by 24% there against 11% over the whole artery (Patel 2021, model) |
+
+## B. Growth and the moving wall
+
+### 7. What drives growth?
+
+**Only the tissue that cells add, for now** (assumed). A stress target is the usual rule in models of the
+healthy artery, but it fails twice here:
+
+- **It did not hold in the mouse carotid**: five to eight weeks after banding, stress was 36% and 43% of normal (Eberth 2009b).
+  The authors warn that new collagen may not carry load yet.
+- **In a plaque it would ask for the opposite of what is seen.** With the outer wall in place, an intima of 38,000 µm² halves
+  the stress averaged across the wall, and 72,000 µm² leave a third (computed). A target would
+  then remove tissue.
+
+If stress is added later, the target is the stress of the same vessel before the collar: 95 kPa at mean pressure
+(77 to 136 across vessels; computed). Taken vessel by vessel, never from an average.
+
+### 8. What must the wall remember?
+
+| Memory | Status | Why |
+| --- | --- | --- |
+| Growth so far, by place and by kind of tissue | Requirement | Mass must be conserved |
+| Unloaded shape, or the prestress of the living vessel | Requirement for stretch | Without it plaque and wall get the wrong stretch. New plaque starts without prestress |
+| Stretch along the vessel (1.7) | Requirement for stretch | Measured; it fell to 1.27 in the banded mouse |
+| Elastin left, by place | Desideratum | Hardly replaced in the adult (assumed); it holds the vessel's shape |
+| Age of collagen | Left out at first | Half-life 60 to 70 days in normal rats, 17 in hypertensive ones (Nissen 1978, abstract); our runs last 56 days |
+
+### 9. How should the wall move between two solutions?
+
+**Let growth accumulate, and move the wall in steps.** The hourly movement of the Python model is a
+convenience, not a requirement. At the fastest growth we have to reproduce the surface moves 3.5 µm in three days (computed), less than
+a cell. **Requirement:** no step moves the surface by more than 5 µm, half a small cell (assumed).
+Cells, matrix and amounts of substances move together, and totals are conserved.
+
+### 10. When is a solution too old?
+
+**By how much the lumen has changed, not by days.** At 3% of the lumen area shear is 4.5% off and stress averaged across
+the wall 12% off (computed). Stress ages almost three times faster than shear, because the wall is thin.
+
+| Quantity | Limit | Status |
+| --- | --- | --- |
+| Lumen area, at any place | 3% | Requirement. Our tests put the intima at most 1.6% off with an exchange every 3 days |
+| Days | 3 at most | Requirement |
+| Tissue added in a section, once a rule uses stress | 5% of the wall (about 2,800 µm², a day and a half at full speed) | Desideratum |
+
+How much error biology tolerates is not known. For scale: lesions of equally treated mice differ from one
+another by more than their mean (40,000 ± 53,000 µm², von der Thüsen 2001). An error of 5% in the
+intima is far below that.
+
+### 11. What happens as the lumen closes?
+
+**The model follows it until three quarters of the lumen are gone, then the run ends** and is
+reported as closed (assumed). Beyond that, turbulence, clotting and collapse would decide,
+and none of them is in the model. A run that closes where mice stay open is a failure, not an error of the solver.
+
+## C. The experiment
+
+### 12. Can it separate the possibilities?
+
+**Partly. Downstream yes, upstream no.** For the healthy vessel (computed, medians of 14 vessels):
+
+| Place | Mean stress | Peak stress | Cyclic stretch |
+| --- | --- | --- | --- |
+| Upstream | As without the collar | As without the collar | 17.5% (3 to 23) at 78 to 120 mmHg |
+| Inside a rigid collar | Carried by the collar | Carried by the collar | 0 |
+| Downstream, if the collar lets the whole pulse through | −17% | −12% | **+22%** |
+| Downstream, if it halves the pulse | −17% | −29% | −39% |
+
+- **Upstream nothing but shear changes, away from the edge.** Unless the full solution finds more, neither stress nor
+  stretch can place the lesion upstream. This weakens M3 for our collar again.
+- **Downstream, mean stress and stretch can move in opposite directions.** Lower pressure leaves the
+  wall softer; Patel's map also has stretch highest just downstream. How much of the pulse passes decides it, and that is the number to get first.
+- These figures leave out bending at the edges and a possible rise of pressure upstream.
+
+**Published data that already separate them:** a rigid cast around arterial branches of rabbits, set at low
+pressure *without* narrowing the lumen, prevented lesions that formed everywhere else (Thubrikar 1988, abstract; 10
+rabbits). Silicone casts and casts set at normal pressure did not. The cast removes stretch and stress without the high
+shear of our collar. It does not separate stress from stretch.
+
+### 13. A full beat with a moving wall, or two still states?
+
+**Two still states for stretch and stress, plus one beat of flow with a rigid wall.** The pulse reaches
+the whole vessel almost at once (8 degrees over 10 mm), and moving the wall takes about a millionth of the pulse pressure
+(computed). Shear comes from the beat of flow.
+
+**Two states are not enough if**, in one full beat with a moving wall run on one vessel as a check, any of these holds:
+
+- cyclic stretch differs by more than 10% of its value at any place more than 0.25 mm from an edge;
+- its maximum moves by more than 0.5 mm;
+- mean shear relative to baseline differs by more than 10% at any place;
+- the delay between shear and stretch differs by more than 45 degrees between two places.
+
+### 14. What would refute a summary of the beat?
+
+**The model alone cannot:** its cells only see the summary, so two beats with the same summary give
+the same lesion. The summary can be refuted in two ways, with these marks (assumed, set before any run):
+
+- **By computation.** If the delay differs by more than 45 degrees between the upstream side and the same place without the
+  collar, a summary *without* the delay is refuted for our vessel. Below 45 degrees the delay is
+  kept but no rule needs it. Culture has tested only the extremes, in step or opposite.
+- **In the laboratory.** Two beats with the same mean, size, frequency and delay but a different *shape*, on
+  endothelial cells for 7 hours as in Amaya 2015. If VCAM-1 differs by more than 1.5 times, the
+  summary is refuted.
+
+## Requirements
+
+| Requirement or desideratum | Where and when | Accuracy needed | Rests on | How it will be tested | Needed from |
+| --- | --- | --- | --- | --- | --- |
+| **R1** Mean shear, relative to the healthy vessel | Each endothelial cell, each exchange | 5% | Measured (Ding 2010, Steffensen 2015) | Against `shear.py` upstream, steady flow | 0.4.0 |
+| **R2** New solution at 3% of lumen area, and every 3 days at most | Anywhere | Intima within 5% of an exchange ten times as often | Model (`flow_exchange.py`) | The same comparison, in 3D | 0.4.0 |
+| **R3** Growth moves cells, matrix and substances together | Each step, 5 µm at most | Totals conserved to 0.1% | Assumed | Totals before and after a step | 0.4.0 |
+| **R4** Growth kept by place and kind of tissue | Whole wall | As R3 | Assumed | As R3 | 0.4.0 |
+| **R5** Wall mesh saved at each exchange, fluid mesh made anew from it | Each exchange | Lumen area within 1% | Agreed on 27 December | Lumen area before and after | 0.4.0 |
+| **R6** Room for a summary per place: mean, highest and lowest shear along the vessel; mean and peak stress; cyclic stretch; delay; heart rate | Lumen surface | Stretch 10% of its value; delay 15 degrees | Culture; computed | Questions 13 and 14 | Format 0.4.0, used 0.6.0 |
+| **R7** Living prestress and stretch along the vessel in the wall solution | Whole wall | Widening of each measured vessel within 10% of its value | Measured (Eberth 2009a, Ferruzzi 2011) | Inflation of each vessel | Experiment |
+| **R8** Values around the vessel | Each endothelial cell | As R1 | Model (Rezvani-Sharif 2018, Pfaller 2024) | An eccentric plaque | First eccentric plaque |
+| **D1** Stress and stretch by depth | Intima, media | 10% | Culture (smooth muscle, macrophages) | Against a thick tube | 0.6.0 |
+| **D2** Own limit for stress: 5% of the wall added | Each section | See question 10 | Computed | Halve the interval | With the first stress rule |
+| **D3** Elastin left, by place, and an outer wall that can move | Media | To be set | Measured without elastin (Ferruzzi 2011) | Not planned | After 0.6.0 |
+| **D4** Values at the collar edges | Within 0.25 mm | 20% | Model (Patel 2021) | Finer mesh | Experiment |
+
+Accuracies are assumptions unless the text gives a source.
+
+## What remains open
+
+- Pulse, mean, or rate of change as a driver of growth.
+- Whether frequency or number of beats acts by itself on plaque.
+- How much of the pulse passes the collar, and whether mean flow falls as much as its peak.
+- Whether pulsing moves LDL beyond what a steady stretch does.
+- Whether stretch, not shear, explains why nothing grows *inside* the collar.
+
+## Left out on purpose
+
+Cap rupture and fatigue; viscous behaviour of the wall; age of collagen; a stress target for growth; flow of
+water inside the wall; turbulence, clotting and collapse near closure; the motion of the heart, which bends
+coronary arteries and not the carotid.
+
+## Papers, and how far each was read
+
+Full text: **Eberth 2009b**, from PubMed Central, figures not seen, https://doi.org/10.1097/HJH.0b013e32832e8dc8;
+**Amaya 2015**, discussion and Table 2, https://doi.org/10.1371/journal.pone.0129952.
+
+In part, from files supplied by Marco:
+
+| Source | Use here |
+| --- | --- |
+| Rezvani-Sharif 2018, thesis, Macquarie University. Chapters 3, 4 and 6 are removed from the public copy; published as https://doi.org/10.1007/s13239-018-0370-1 and https://doi.org/10.1007/s11517-018-1910-4, and chapter 6 as the paper below | Question 6. Human |
+| Rezvani-Sharif 2016, https://doi.org/10.1007/s11517-016-1600-z. Full text and Fig. 4 | Question 4. Flat sections, linear material, no measured growth of cracks. The text gives a loss of 10 to 14% of life for a mean pressure of 93 to 133 mmHg; the curves of Fig. 4a show 20 to 24% |
+| Zareh 2019, https://doi.org/10.1007/s13239-019-00413-6 | Question 4. Its outer wall cannot move, so stresses are indicative |
+| Paritala 2020, https://doi.org/10.3389/fbioe.2020.00060 | Question 4. Plaque from four patients |
+| Brown 2016, https://doi.org/10.1038/nrcardio.2015.203 | Question 1. Review; accepted manuscript |
+| Ohayon 2014, https://doi.org/10.1007/s10439-013-0888-1 | Background: above 10% stretch the endothelium reacts to lower shear (cited there); wall stiffness as a further factor of location |
+| Wang 2025, https://doi.org/10.1038/s44325-025-00048-8 | Background, rupture and erosion |
+| Kim and Weber 2021, https://doi.org/10.4070/kcj.2021.0227 | Background, pulse pressure and coronary disease in patients |
+| Li 2023, https://doi.org/10.1016/j.jcin.2023.02.012 | For the human stage: strain above 12% of the lesion went with later infarction (risk 7.3 times; 44 patients, 132 controls) |
+| Roy 2024, https://doi.org/10.1063/5.0226771 | For the human stage: rigid against moving wall differs most beyond the narrowing |
+| Baek 2026, https://doi.org/10.1186/s40580-026-00567-9 | Not used: slope of the plaque and shear in patients, no heartbeat data |
+
+Abstracts from PubMed: Cardamone 2010, https://doi.org/10.1093/imammb/dqq001; Meyer 1996, https://doi.org/10.1161/01.res.79.3.532;
+Thubrikar 1988, https://doi.org/10.1161/01.atv.8.4.410; Custodis 2008, https://doi.org/10.1161/CIRCULATIONAHA.107.746537;
+Schirmer 2012, https://doi.org/10.1093/eurheartj/ehr255; Yang 2000, https://doi.org/10.1016/S0002-9440(10)65051-1;
+Qiu 2000, https://doi.org/10.1159/000025726; Dancu 2004, https://doi.org/10.1161/01.ATV.0000143855.85343.0e;
+Nissen 1978, https://doi.org/10.1073/pnas.75.1.451; Camp 2011, https://doi.org/10.1021/ja110098b;
+Saini 2020, https://doi.org/10.1016/j.matbio.2019.06.001.
+
+Pedrigi 2016, Patel 2021, Pfaller 2024, Eberth 2009a and Ferruzzi 2011: see `docs/flow-and-mechanics.md`. Ding 2010, Steffensen 2015 and
+von der Thüsen 2001: in the register.

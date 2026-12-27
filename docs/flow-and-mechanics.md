@@ -4,7 +4,8 @@
 mechanics, what the literature already settles, and what to compute first. It
 starts from a note exchanged with the work on the BioDynaMo fork. **This is not a
 test plan:** the experiment below gets its own dated plan, with pass marks, before
-any solver runs. Numbers marked (computed) come from
+any solver runs. What the heartbeat does to cells, and how growth moves the wall:
+`docs/heartbeat-and-growth.md`. Numbers marked (computed) come from
 `model/volume/flow_numbers.py` and `model/endothelium/flow_exchange.py`.
 
 ## Two deformations, kept apart
@@ -155,7 +156,8 @@ plaque needs the 3D field.
 | Pfaller 2024, mouse aorta | How to couple flow and growth so that they agree at each step | Aorta; growth only at equilibrium |
 
 Tools, as hypotheses: FEBio first (flow, wall and growth in one program);
-svMultiPhysics as an independent check. Files exchanged at each growth step. Nothing
+svMultiPhysics as an independent check. Files exchanged at each growth step. The wall mesh is
+saved at each exchange, and the fluid mesh is made anew from it. Nothing
 is installed or tested yet. Long runs go to a server or CI.
 
 ## Missing inputs
@@ -174,6 +176,6 @@ is installed or tested yet. Long runs go to a server or CI.
 - **Pfaller 2024.** FSGe: a fast and strongly-coupled 3D fluid-solid-growth interaction method. Comput Methods Appl Mech Eng 431:117259. https://doi.org/10.1016/j.cma.2024.117259. Full text, figures not seen.
 - **Eberth 2009a.** Mechanics of carotid arteries in a mouse model of Marfan syndrome. Ann Biomed Eng 37:1093-104. https://doi.org/10.1007/s10439-009-9686-1. Methods, results, discussion and Supplemental Table 1; figures and other tables not seen.
 - **Ferruzzi 2011.** Mechanical assessment of elastin integrity in fibrillin-1-deficient carotid arteries: implications for Marfan syndrome. Cardiovasc Res 92:287-95. https://doi.org/10.1093/cvr/cvr195. Full text and tables; figures and supplement not seen.
-- **Eberth 2009b.** Importance of pulsatility in hypertensive carotid artery growth and remodeling. J Hypertens 27:2010-21. https://doi.org/10.1097/HJH.0b013e32832e8dc8. Abstract: wall thickness followed pulse pressure (r 0.63), not mean pressure (r 0.02).
+- **Eberth 2009b.** Importance of pulsatility in hypertensive carotid artery growth and remodeling. J Hypertens 27:2010-21. https://doi.org/10.1097/HJH.0b013e32832e8dc8. Full text, figures not seen (abstract only until 27 December 2026): wall thickness followed pulse pressure (r 0.63), not mean pressure (r 0.02), but the side with the lower pulse thickened too; see `docs/heartbeat-and-growth.md`.
 - **Omojola 2022.** Comparative analysis of arterial compliance in mice genetically null for cathepsins K, L, or S. J Biomech 143:111266. https://doi.org/10.1016/j.jbiomech.2022.111266. Abstract.
 - Already in the register: **Ding 2010**, https://doi.org/10.1152/ajpheart.00308.2009; **Steffensen 2015**, https://doi.org/10.1161/ATVBAHA.115.305874; **von der Thüsen 2001**, https://doi.org/10.1161/01.CIR.103.8.1164; **Xing 2018**, https://doi.org/10.1098/rsos.171447.
