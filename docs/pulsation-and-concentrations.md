@@ -174,11 +174,65 @@ They continue the list in `docs/heartbeat-and-growth.md`. Names and limits are p
 | **R12** Room for a factor on the entry of each substance, by place and time, relative to the healthy vessel. **Set to 1** | Exact at 1; room up to 10 | Factor 1 reproduces the run without it | Measured in pig aorta, 2 to 6 times, and upstream of a narrowing in dogs, growing over 4 weeks; size in the mouse unknown | Format 0.4.0 |
 | **R13** Room for an inward or outward drift and for a factor on diffusion, by place, direction and substance. **Set to 0 and 1** | 1% | Steady profile between a fixed value and a closed end: exp(drift × distance / diffusion) | Measured in gels and cartilage, not in arteries | Format 0.4.0 |
 | **R14** Each stored field says: per volume of tissue or of water, or an amount; averaged over the beat or at a moment; attached to tissue or to space; free or held; unit | None missing | Reading a file without one of these fails | Sections 1 and 3 | Format 0.4.0 |
+| **R15** (explained below) Making the grid of the substances again | Amounts: exact. Held: not on the grid; if unavoidable, 0.5% each time and 5% over the run. Free: 5% each time, then one hour of diffusion before cells read them | Known profiles, moved once and ten times | Computed; limits assumed | First moving wall |
 | **D5** Frequency and size of a slow rhythm (0.01 to 0.3 Hz), next to heart rate | — | — | Measured in brain arteries (Skøtt 2025), unknown in the carotid | When measured |
 | **D6** If cells ever signal through stretch: steps of 5 minutes at most, grid at most a tenth of the wavelength | — | Halve both | Boocock 2020 | With that rule |
 
-**For BioDynaMo:** R9 first. Where the fields stay on a fixed grid, they must be carried with the tissue at every move of the wall. **For abm-io:** R12, R13 and R14 are fields to
+**For BioDynaMo:** R9 first. The grid is attached to the tissue (tested by the fork on 27 December 2026; see below, R15). **For abm-io:** R12, R13 and R14 are fields to
 reserve. Not asked for: water flow solved inside the wall, or substances solved within the beat.
+
+### The grid of the substances: answer to the fork, 27 December 2026
+
+The fork ran the test of R9 on a slab of 34 µm. On a grid fixed in space no method passed: after 1,000 round trips at least 40% of the
+profile was wrong, even with methods that keep amounts exactly. **So substances live on a grid attached to the tissue.** What remains
+is the step where that grid, distorted by growth, is made again. Numbers: `model/volume/regrid_error.py`.
+
+**Error:** sum of the absolute differences of concentration, over the total, before and after, on the same tissue.
+
+| Kind | Each new grid | Whole run | Why |
+| --- | --- | --- | --- |
+| Amounts, all kinds, also by section along the vessel | Exact, up to rounding | Exact | Cut the old voxels, hand each piece to the new ones |
+| Free (LDL in the fluid, signals) | 5% | No sum needed | Diffusion erases it: to a third within 36 minutes for the slowest case, much less for small errors |
+| Held (retained LDL, crystals, matrix) | **Not on the grid.** If unavoidable, 0.5% | 5%, sum of all | Nothing erases it. It would slowly move lipid in depth by itself |
+
+After a new grid, diffusion runs for one hour of model time before cells read the free substances. The limits are assumed; the fading is computed.
+
+**What one new grid costs** (computed, one way, amounts exact, each voxel with a slope, mean of 200 offsets). Widths of soft layers are at half height.
+
+| Profile | Voxels 1.5 µm | Voxels 3 µm |
+| --- | --- | --- |
+| Free LDL, falling over 10 µm | below 0.05% | 0.1% |
+| Held, soft, 10 µm wide | 0.2% | 1.4% |
+| Held, soft, 6 µm wide | 0.8% | 5% |
+| Held, soft, 3 µm wide | 5% | 20% |
+| Held, sharp edges, 12 µm wide | 2.6% | 4.6% |
+| Held, sharp edges, 6 µm wide | 5% | 9% |
+
+The fork's own test gives 1.6, 7.4, 3.5 and 6.9% for the layers of 6, 3, 12 (sharp) and 6 µm (sharp) at 1.5 µm: the same picture, a little higher.
+
+**So held substances travel with cells or points of matter. That is the rule**, for crystals, matrix and the LDL held on it. Sharp edges are out of reach for voxels of this size, and
+crystals and the border of a core may well be sharp. The exception is a soft layer at least seven voxels wide at half height.
+
+**Corrected on 27 December 2026, after the fork's reply.** The first version allowed 1% for each new grid. With up to ten grids that makes 10%, twice the limit
+of the run: hence 0.5%. It also called "about 6 µm" a layer that measures 5 µm at half height.
+
+**The equation on the grid** (asked by the fork, checked on a sheared and unevenly stretched grid). With F the deformation since the last grid, J its change of volume, c the concentration in the *water* of
+the tissue as it is now, and φ the share of water:
+
+    d(J φ c)/dt = Div( J F⁻¹ (φ D) F⁻ᵀ Grad c ) + J × (made - removed, per volume of tissue as it is now)
+
+Div and Grad are taken on the grid. Where φ is the same everywhere it drops out, and the amount per voxel is J c. Where it differs, as between a fatty core and the tissue around it, it must stay:
+diffusion evens out the concentration in the water, not in the tissue. A drift (R13) adds -Div( J F⁻¹ v φ c ).
+
+**When to make it again:** when a voxel has doubled its volume, or one side is twice as stretched as another. The intima doubled three times between
+days 14 and 56 (Ding 2010), so fewer than ten times in a run (estimate). With held
+substances off the grid, this touches the free ones only.
+
+**Which shape the grid is attached to.** Not the unloaded vessel: **the wall at its average pressure, as it was when the grid was last made.** Two reasons. The diffusion
+coefficients we have were measured in walls under pressure (Truskey 1992), so they hold there, equal in all directions, and direction enters only through growth since then.
+And the heartbeat, being averaged (R11), never distorts it.
+
+**New tissue brings volume, not substance.** Amounts stay, free concentrations fall and diffusion refills them; held concentrations fall and stay low until something new is held.
 
 ## 7. What would settle it
 

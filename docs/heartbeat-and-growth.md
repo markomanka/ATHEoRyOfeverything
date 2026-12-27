@@ -242,7 +242,7 @@ the same lesion. The summary can be refuted in two ways, with these marks (assum
 
 Accuracies are assumptions unless the text gives a source.
 
-R9 to R14, D5 and D6, on substances in a moving wall: `docs/pulsation-and-concentrations.md`.
+R9 to R15, D5 and D6, on substances in a moving wall: `docs/pulsation-and-concentrations.md`.
 
 ## Amendment of 27 December 2026: R1, R2, R3, R5 and R6
 
