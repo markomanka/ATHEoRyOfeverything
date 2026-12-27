@@ -69,7 +69,7 @@ on" says which question the switch addresses.
 | M2a Crystals, immune | Free cholesterol above a threshold crystallises; primed macrophages touching crystals, or overloaded with cholesterol without crystals, activate the inflammasome, secrete IL-1β (I15) and shift to the inflammatory state; they recruit neutrophils (B7) | Initiation, growth, inflammation | Yutani 2025; Nishimura 2017; O'Rourke 2022; Li and Sallam 2024 (commentary) |
 | M2c Crystals, endothelial | Endothelial cells overloaded with LDL form crystals beneath themselves; crystals raise permeability (feeding M1) and activate the endothelium without low shear (the "other drive" of M0) | Initiation, spread along the vessel | Baumer 2017; Thazhathveettil 2025 (culture) |
 | M2b Crystals, mechanical | Crystals damage neighbouring cells and the cap; endothelial damage raises permeability and feeds M1 | Instability | Nishimura 2017 (sizes from Abela) |
-| M3 Stretch sensing | Cyclic stretch activates endothelium, smooth muscle and macrophages (Piezo1); the collar splints the wall, so stretch falls inside it and concentrates at its edges | Location along the low-shear segment | von der Thüsen 2001 (discussion); Shinge 2021 (review) |
+| M3 Stretch sensing | Cyclic stretch activates endothelium, smooth muscle and macrophages (Piezo1); the collar splints the wall, so stretch falls inside it and concentrates at its edges. Half supported: in one mouse with a tapered cuff stretch is near zero inside, highest just downstream and only moderate upstream (`docs/flow-and-mechanics.md`) | Location along the low-shear segment | von der Thüsen 2001 (discussion); Shinge 2021 (review); Patel 2021 |
 | M4 Lymphatic drainage | Lipid and immune cells leave through the adventitia at a set rate, which can be lowered | Growth, instability | Published sources still to be registered |
 | M5 Lipid phase state | An ester pool is liquid or smectic at 37 °C according to its fatty acids; smectic droplets are hydrolysed and cleared more slowly | Persistence, regression | Engelman 1976; Ginsburg 1984 |
 | M6 Flow feedback | The intima narrows the lumen; flow follows from a fixed pressure drop over the circuit (downstream bed, collar, plaque, in series); shear feeds M0 and M1 | Whether growth accelerates or self-limits; stenosis | Physics; Xing 2018 (flow and shear over time) |
@@ -161,7 +161,8 @@ loss in ApoE−/− mice) is recalled but not read, and is to be found.
 
 Limits: the shear field is a Poiseuille estimate (`model/volume/shear.py`),
 valid upstream and inside the collar but not for the jet and recirculation
-downstream; wall stretch is not yet computed; crystal damage in a mouse cap of
+downstream; its fall to 0.38 upstream rests on peak, not mean, velocity
+(`docs/flow-and-mechanics.md`); wall stretch is not yet computed; crystal damage in a mouse cap of
 about 10 µm is a strong assumption, since the crystals described in human
 plaques are longer than that.
 

@@ -186,7 +186,8 @@ The first two decide the mouse geometry; the rest can follow.
 - [ ] Measured layer thicknesses to replace the derived ones (lumen, media and EEL areas from Baetta 2007 and Donners 2005 are now in the register).
 - [ ] Does Maastricht hold mouse serial sections or 3D images that give plaque length as well as thickness?
 - [ ] Mouse wall shear stress in the arch and at the branch, from published flow models.
-- [ ] Which flow solver to use outside the simulation, on the same geometry, and how often to recompute as the lumen changes.
+- [ ] Which flow solver to use outside the simulation, on the same geometry, and how often to recompute as the lumen changes. First answers of 27 December 2026 in `docs/flow-and-mechanics.md`: FEBio to be tried first; every 3 days, or when the lumen area changes by 3%.
+- [ ] Whether mean flow upstream falls as much as peak velocity does with the collar (0.38; Ding 2010).
 - [ ] For the human version only: 3D carotid vessel-wall MRI with segmentations, from public datasets or from the groups behind 3D multi-contrast carotid MRI (Wei 2020; Balu 2026). Not needed before the mouse model holds.
 - [ ] Whether Hossain's four plaque parameters can be fitted to Maastricht serial sections, to give measured values for extent, skewness and eccentricity.
 - [ ] How each histology dataset was fixed and embedded (pressure or immersion, paraffin or cryosections), and whether any vessel was measured both in vivo and on the slide.

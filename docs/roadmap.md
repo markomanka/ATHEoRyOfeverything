@@ -49,7 +49,7 @@ Rule set by Marco Manca, 26 December 2026. It applies to every test plan.
 | Component | Level | Note |
 | --- | --- | --- |
 | Geometry, 3D label volume, deformation to the slide, virtual sections | 2 in Python; C++ reader in CI | Staged geometries are built from histology and do not grow |
-| Shear | 1 | Poiseuille from lumen area; axisymmetric, no jet or recirculation |
+| Shear | 1 | Poiseuille from lumen area; axisymmetric, no jet or recirculation. Open: whether mean flow falls as much as its peak (`docs/flow-and-mechanics.md`) |
 | M0 Shear sensing | 1 | Two parameter combinations fixed by data (`docs/identifiability.md`) |
 | M1 LDL residence | 1 | Two quantities fixed, as intervals; one test fragile; genotype failure structural |
 | M2c Endothelial crystals | 1, off by default | No in vivo calibration |
@@ -85,7 +85,7 @@ This table is updated with each release.
 | 0.1.0 (released 14 December 2026) | Specification; M0 and M1 in Python; identifiability audit | Control groups of the collar model |
 | 0.2.0 | B2 to B4 in Python: lesions with size and composition | `docs/test-plan-b2-b4.md` |
 | 0.3.0 | Why lesions accelerate: flow feedback (M6) and candidate mechanisms M7 to M9 and M2c as switches; early stages emerge in one run | `docs/test-plan-0.3.md` (26 December 2026): stenosis and lumen loss, shear over time, source of new macrophages early and late. Second part, what stops the feedback: `docs/test-plan-0.3-brake.md`. Third part, smooth muscle and matrix, moved forward from 0.6.0: `docs/test-plan-0.3-wall.md`. Fourth part, what the lipid stain shows: `docs/test-plan-0.3-lipid.md`. Fifth part, what holds lipid and fills the early intima: `docs/test-plan-0.3-retention.md` |
-| 0.4.0 | BioDynaMo port of M0 to B4 and the growth feedback, converged with the Python reference | Python results reproduced within tolerance; placement of cells in 3D |
+| 0.4.0 | First, flow and cyclic stretch in the healthy collared vessel, without cells (`docs/flow-and-mechanics.md`; its test plan is to be written). Then the BioDynaMo port of M0 to B4 and the growth feedback, converged with the Python reference | Python results reproduced within tolerance; placement of cells in 3D |
 | 0.5.0 | Cell fates F1 to F3 and crystals (M2a, M2c): necrotic core | Knock-outs: van der Heijden 2017, Duewell 2010, Lin 2013 |
 | 0.6.0 | The cap (rest of B9), with matrix also as a fibre network; stretch sensing (M3) | Composition at day 56 and week 6; cap formation |
 | 0.7.0 | Lymphatic drainage (M4); lipid phase (M5) | M4 predictions on record |

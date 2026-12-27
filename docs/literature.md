@@ -171,3 +171,9 @@ Inflammasome and necroptosis in mouse atherosclerosis (primary papers):
 | Zhu et al. 2009, J Exp Med 206:2141-9, https://doi.org/10.1084/jem.20090866 | Passages with numbers, figures not seen. Division and recruitment rise together over the first weeks; 88% of dividing nuclei at lesion borders. Basis of M10 |
 | Härdtner et al. 2020, Basic Res Cardiol 115:78, https://doi.org/10.1007/s00395-020-00838-4 | Passages with numbers, figures not seen. Lower cholesterol halves division; no egress. Background: division depends on lipid uptake |
 | Williams et al. 2020, Nat Immunol 21:1194-204, https://doi.org/10.1038/s41590-020-0768-4 | Passages with numbers, figures not seen. Resident intimal macrophages: Ki67 in 5.7%; negligible in plaque by day 84. Background |
+
+## Flow and wall mechanics (27 December 2026)
+
+References, use and how far each was read: `docs/flow-and-mechanics.md` (Pedrigi 2016,
+Patel 2021, Thon 2018, Warren 2025, Caballero 2026, Pfaller 2024, Eberth 2009a and
+2009b, Ferruzzi 2011, Omojola 2022).

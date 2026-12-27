@@ -67,6 +67,7 @@ import shear  # noqa: E402
 PRESSURE_DROP_PA = 80 * 133.322          # mean pressure, Ding 2010 (register)
 XING_WEEKS = (0.0, 5.0, 7.0, 9.0)        # flow after placement, Xing 2018 (register)
 XING_FLOW = (1.0, 19.8 / 28.0, 16.4 / 28.0, 9.9 / 28.0)
+FLOW_EVERY_H = 0.0                       # M6: hours between updates of flow; 0 = every step
 MAX_STENOSIS = 0.99                      # numerical floor of the lumen
 F1S_FULL_AT = 0.40                       # relative plaque area at which F1s is complete
 MAC_SHARE_QUILLARD = 0.29                # macrophage share of the intima at which k_break was derived (Quillard 2011)
@@ -216,9 +217,10 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
     mature_frac = 1.0 - np.exp(-dt / f.t_diff_h)
     divide_frac = np.expm1(g8 / 24.0 * dt)
     loses = sw.f1_per_day > 0 or sw.f1s_per_day > 0
+    flow_steps = max(1, int(round(FLOW_EVERY_H / dt)))
     for step in range(int(round(days * 24 / dt))):
         t = step * dt
-        if sw.m6 or sw.m6b:
+        if (sw.m6 or sw.m6b) and step % flow_steps == 0:
             gone = np.clip(area() - A0, 0.0, MAX_STENOSIS * np.pi * r_ref ** 2)
             r = np.sqrt(r_ref ** 2 - gone / np.pi)
             if sw.m6b:
