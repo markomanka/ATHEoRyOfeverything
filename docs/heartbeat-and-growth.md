@@ -152,7 +152,7 @@ Cells, matrix and amounts of substances move together, and totals are conserved.
 
 ### 10. When is a solution too old?
 
-**By how much the lumen has changed, not by days.** At 3% of the lumen area shear is 4.5% off and stress averaged across
+**By how much the lumen has changed, not by days.** At 3% of the lumen area shear is 4.7% off (first written 4.5%) and stress averaged across
 the wall 12% off (computed). Stress ages almost three times faster than shear, because the wall is thin.
 
 | Quantity | Limit | Status |
@@ -224,12 +224,12 @@ the same lesion. The summary can be refuted in two ways, with these marks (assum
 
 | Requirement or desideratum | Where and when | Accuracy needed | Rests on | How it will be tested | Needed from |
 | --- | --- | --- | --- | --- | --- |
-| **R1** Mean shear, relative to the healthy vessel | Each endothelial cell, each exchange | 5% | Measured (Ding 2010, Steffensen 2015) | Against `shear.py` upstream, steady flow | 0.4.0 |
-| **R2** New solution at 3% of lumen area, and every 3 days at most | Anywhere | Intima within 5% of an exchange ten times as often | Model (`flow_exchange.py`) | The same comparison, in 3D | 0.4.0 |
-| **R3** Growth moves cells, matrix and substances together | Each step, 5 µm at most | Totals conserved to 0.1% | Assumed | Totals before and after a step | 0.4.0 |
+| **R1** (amended below) Mean shear, relative to the healthy vessel | Each endothelial cell, each exchange | 5% | Measured (Ding 2010, Steffensen 2015) | Against `shear.py` upstream, steady flow | 0.4.0 |
+| **R2** (amended below) New solution at 3% of lumen area, and every 3 days at most | Anywhere | Intima within 5% of an exchange ten times as often | Model (`flow_exchange.py`) | The same comparison, in 3D | 0.4.0 |
+| **R3** (amended below) Growth moves cells, matrix and substances together | Each step, 5 µm at most | Totals conserved to 0.1% | Assumed | Totals before and after a step | 0.4.0 |
 | **R4** Growth kept by place and kind of tissue | Whole wall | As R3 | Assumed | As R3 | 0.4.0 |
-| **R5** Wall mesh saved at each exchange, fluid mesh made anew from it | Each exchange | Lumen area within 1% | Agreed on 27 December | Lumen area before and after | 0.4.0 |
-| **R6** Room for a summary per place: mean, highest and lowest shear along the vessel; mean and peak stress; cyclic stretch; delay; heart rate | Lumen surface | Stretch 10% of its value; delay 15 degrees | Culture; computed | Questions 13 and 14 | Format 0.4.0, used 0.6.0 |
+| **R5** (amended below) Wall mesh saved at each exchange, fluid mesh made anew from it | Each exchange | Lumen area within 1% | Agreed on 27 December | Lumen area before and after | 0.4.0 |
+| **R6** (amended below) Room for a summary per place: mean, highest and lowest shear along the vessel; mean and peak stress; cyclic stretch; delay; heart rate | Lumen surface | Stretch 10% of its value; delay 15 degrees | Culture; computed | Questions 13 and 14 | Format 0.4.0, used 0.6.0 |
 | **R7** Living prestress and stretch along the vessel in the wall solution | Whole wall | Widening of each measured vessel within 10% of its value | Measured (Eberth 2009a, Ferruzzi 2011) | Inflation of each vessel | Experiment |
 | **R8** Values around the vessel | Each endothelial cell | As R1 | Model (Rezvani-Sharif 2018, Pfaller 2024) | An eccentric plaque | First eccentric plaque |
 | **D1** Stress and stretch by depth | Intima, media | 10% | Culture (smooth muscle, macrophages) | Against a thick tube | 0.6.0 |
@@ -238,6 +238,59 @@ the same lesion. The summary can be refuted in two ways, with these marks (assum
 | **D4** Values at the collar edges | Within 0.25 mm | 20% | Model (Patel 2021) | Finer mesh | Experiment |
 
 Accuracies are assumptions unless the text gives a source.
+
+## Amendment of 27 December 2026: R1, R2, R3, R5 and R6
+
+After three remarks by the work on the fork, all accepted. The table above keeps the first version; where
+they differ, this section holds. Limits are assumptions unless the text says where they come from.
+
+**R1. Shear: at the moment of each solution, not always.** The two limits meant different things
+and were not told apart. Now:
+
+| Error on relative shear | Limit | Checked by |
+| --- | --- | --- |
+| Of the solution itself, mesh included | 2% | Halving the mesh |
+| From age, until the next solution | What a 3% change of lumen area gives: 4.7% | R2 |
+| At any time, both together | 7% | The two above |
+
+The 5% of the first version stays only as the *test* against `shear.py` upstream: a comparison of two
+methods, not an allowance.
+
+Why 2%, from the model (`model/endothelium/flow_limits.py`, four recorded fits): **an error that never changes
+sign passes to the intima almost one for one.** Shear 5% off throughout gives an intima up to 5.3% off; 10% gives
+10.3%. The error of age matters less, because it returns to zero at each solution: with the 3% rule shear was at
+most 3.7% off and the intima 1.8%. So the constant error is the one to keep small. The healthy vessel must be solved with the same
+mesh and settings, so that shared errors cancel in the ratio.
+
+**R5. Lumen area of the new fluid mesh: 0.5%, not 1%.** That is 0.75% of shear, inside the 2% of R1. 0.2% is
+not needed, though it is cheap: a circle drawn with 40 straight sides loses 0.4% of its area, with 58 sides 0.2%
+(computed). The fluid mesh is always made from the saved wall, never from the previous fluid mesh, so this
+error does not add up.
+
+**R3. Totals: 1% over the whole run, not 0.1% per step.** For each kind separately (cells by type, matrix,
+lipid, LDL outside cells), against a ledger of what was added and removed, at every
+exchange and not only at the end. A run with many steps therefore needs a smaller error per step. Better still, a
+method that conserves by construction. The three errors together keep the intima within the 5% of R2: about 2 from the solution, 1.8 from age, 1 from
+totals.
+
+**R6. Delay: store the first harmonic, not the angle.** For shear and for stretch, two numbers each (cosine and
+sine part over the beat). The delay is computed from them when it is needed.
+
+- **Where stretch is zero, as inside the collar, the delay is "no value"**: never 0, which would mean "in
+  step". The harmonic of stretch is simply zero there, which is true.
+- No value is given where cyclic stretch is below 1%, or where the harmonic of shear is below 5% of mean shear (assumed).
+  The pass marks of questions 13 and 14 compare only places that have a value.
+- Delay = angle of stretch minus angle of shear, from -180 to 180 degrees; negative when stretch peaks after shear. Differences are
+  taken around the circle: from 170 to -170 is 20 degrees.
+- **Positive shear points along the vessel from the heart to the head.** The direction is fixed once on the healthy
+  vessel and does not follow the flow of the moment, so reversed flow is negative. Around the vessel, positive is
+  clockwise when looking from the heart towards the head; needed only from the first eccentric plaque (R8).
+
+**R2 and the stepwise wall: the fork is right.** In the Python model the position of the wall acts only
+through flow, so our test says nothing about a wall that waits. What it does support is the 3% rule: repeated here, it needed 19 to 43
+solutions in the same fits. **The test in 3D, set now:** the same growth, with the wall moved every day and then
+only at each exchange. Passed if at every exchange the intima differs by at most 2% and no cell by more than 5 µm from its
+position in the daily run. If it fails, the wall moves every day and only flow waits.
 
 ## What remains open
 

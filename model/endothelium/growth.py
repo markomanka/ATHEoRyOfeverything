@@ -79,6 +79,9 @@ PRESSURE_DROP_PA = 80 * 133.322          # mean pressure, Ding 2010 (register)
 XING_WEEKS = (0.0, 5.0, 7.0, 9.0)        # flow after placement, Xing 2018 (register)
 XING_FLOW = (1.0, 19.8 / 28.0, 16.4 / 28.0, 9.9 / 28.0)
 FLOW_EVERY_H = 0.0                       # M6: hours between updates of flow; 0 = every step
+FLOW_AREA_FRAC = 0.0                     # M6: also update when the lumen area has changed by this fraction anywhere
+SHEAR_BIAS = 0.0                         # M6: constant relative error put on shear, to test how much is tolerated
+FLOW_SOLUTIONS = [0]                     # M6: updates of flow in the last run
 MAX_STENOSIS = 0.99                      # numerical floor of the lumen
 F1S_FULL_AT = 0.40                       # relative plaque area at which F1s is complete
 MAC_SHARE_QUILLARD = 0.29                # macrophage share of the intima at which k_break was derived (Quillard 2011)
@@ -236,16 +239,22 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
     divide_frac = np.expm1(g8 / 24.0 * dt)
     loses = sw.f1_per_day > 0 or sw.f1s_per_day > 0
     flow_steps = max(1, int(round(FLOW_EVERY_H / dt)))
+    FLOW_SOLUTIONS[0], solved_at, solved_r = 0, 0, None
     for step in range(int(round(days * 24 / dt))):
         t = step * dt
-        if (sw.m6 or sw.m6b) and step % flow_steps == 0:
+        solve = (sw.m6 or sw.m6b) and (step == 0 or step - solved_at >= flow_steps)
+        if (sw.m6 or sw.m6b) and (solve or FLOW_AREA_FRAC > 0):
             gone = np.clip(area() - A0, 0.0, MAX_STENOSIS * np.pi * r_ref ** 2)
             r = np.sqrt(r_ref ** 2 - gone / np.pi)
+            solve = solve or bool((np.abs((r / solved_r) ** 2 - 1.0) >= FLOW_AREA_FRAC).any())
+        if solve:
+            solved_at, solved_r = step, r
+            FLOW_SOLUTIONS[0] += 1
             if sw.m6b:
                 ff = np.full((shape[0], 1), base_ff * (np.interp(t / 168.0, XING_WEEKS, XING_FLOW) if collar else 1.0))
             else:
                 ff = flow_factor(r, r_ref, dz * v["weight"], total)[:, None]
-            s = ff * (R0 / r) ** 3
+            s = ff * (R0 / r) ** 3 * (1.0 + SHEAR_BIAS)
         a, ac = en.follow(a, ac, en.target(s, p0), p0)
         if sw.m2c:
             b, bc = en.follow(b, bc, np.where(crystals, p.drive_crystal, 0.0), p0)

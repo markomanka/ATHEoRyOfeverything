@@ -140,7 +140,8 @@ Halving the step brings no instability, unlike the one-exchange scheme of Pfalle
 whose growth model jumps straight to equilibrium. Shear itself is less forgiving: once
 three quarters of the lumen are gone, it is 50% off with an exchange every 3 days.
 **Working rule: every 3 days, and sooner if the lumen area has changed by 3% anywhere**
-(which is 4.5% of shear). It is a proposal to be tested again in 3D.
+(which is 4.7% of shear). It is a proposal to be tested again in 3D; the limits and
+the test are in `docs/heartbeat-and-growth.md`, amendment.
 
 One caution from Pfaller 2024: 3D and Poiseuille shear gave different growth once the
 vessel was asymmetric. Their Poiseuille version uses the local radius at each point;
