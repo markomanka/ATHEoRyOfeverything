@@ -181,3 +181,7 @@ Patel 2021, Thon 2018, Warren 2025, Caballero 2026, Pfaller 2024, Eberth 2009a a
 ## Heartbeat and growth (27 December 2026)
 
 References, use and how far each was read: `docs/heartbeat-and-growth.md`.
+
+## Pulsation, distortion and concentrations (27 December 2026)
+
+References, use and how far each was read: `docs/pulsation-and-concentrations.md`.

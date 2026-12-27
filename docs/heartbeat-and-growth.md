@@ -107,6 +107,9 @@ wall is not stretched. It is a rival to the explanation by shear. On record, not
 experiment that would tell about the beat: the same bath, steady against pulsing pressure with
 the same mean.
 
+Worked out from first principles and other tissues, with the requirements that follow (R9 to R14):
+`docs/pulsation-and-concentrations.md`.
+
 ### 6. Where in the wall?
 
 | Where | Status |
@@ -238,6 +241,8 @@ the same lesion. The summary can be refuted in two ways, with these marks (assum
 | **D4** Values at the collar edges | Within 0.25 mm | 20% | Model (Patel 2021) | Finer mesh | Experiment |
 
 Accuracies are assumptions unless the text gives a source.
+
+R9 to R14, D5 and D6, on substances in a moving wall: `docs/pulsation-and-concentrations.md`.
 
 ## Amendment of 27 December 2026: R1, R2, R3, R5 and R6
 
