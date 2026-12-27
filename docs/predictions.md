@@ -140,4 +140,7 @@ short: smooth muscle needs lipid as well as low shear; retention does better tha
 entry; with lipid outside cells limited, an early matrix is needed, and the early
 lesion is poor in cells.
 
-Outcomes: none yet.
+Outcomes, 27 December 2026 (`docs/results-0.3-retention.md`): P-03-31, 34 and 36 held;
+P-03-30 in part; P-03-32, 33 and 35 failed. No fit explains the acceleration. Retention
+beats entry in all 32 pairs. The early matrix fits the areas with the wrong timing.
+Lipid is short from day 28 on in all 64 fits.

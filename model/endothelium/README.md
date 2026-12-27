@@ -64,6 +64,14 @@ minutes. `--checks` runs only the code checks (seconds), `--fit all` refits (abo
 9 minutes), `--variants` and `--explore` refit the variants (about 9). Results:
 `docs/results-0.3-lipid.md`.
 
+    python model/endothelium/test_retention.py
+
+runs the fifth part of milestone 0.3 (retention M1r, lipid-dependent entry of smooth
+muscle M11d, early matrix M13e, recruitment as a switch M7s) against
+`docs/test-plan-0.3-retention.md`; a few minutes. `--checks`, `--fit all` (about 20
+minutes on one core) and `--variants` (about 8) as above. Results:
+`docs/results-0.3-retention.md`.
+
 Limits: shear is a steady Poiseuille estimate, the same all around the lumen
 and blind to the jet and recirculation downstream of the collar, so downstream
 equals upstream. A "predicted lesion" means lipid accumulating under an

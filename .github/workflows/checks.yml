@@ -90,6 +90,9 @@ jobs:
       - name: Milestone 0.3, fourth part, lipid read-out and matrix breakdown (code checks; test plan reported)
         run: python model/endothelium/test_lipid.py
 
+      - name: Milestone 0.3, fifth part, retention and early matrix (code checks; test plan reported)
+        run: python model/endothelium/test_retention.py
+
       - name: C++ reader of the label volume
         working-directory: model/volume
         run: |

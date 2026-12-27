@@ -40,6 +40,17 @@ Fourth part, read-out of the lipid stain and matrix breakdown
     read-out  stained lipid = lipid in cells + s * lipid outside (stained_lipid)
     l_start   multiplies the lipid of the healthy wall at the start
 
+Fifth part, what holds lipid and fills the early intima
+(docs/test-plan-0.3-retention.md). u is how far shear has fallen, 0 to 1; R(t)
+rises from 0 to 0.37 at day 1 and 1 at day 14 after the collar.
+
+    M1r  phi = C / c* [1 + (A - 1) R u], A the full factor of M1: low shear
+         raises retention, not entry; nothing where shear is raised
+    M11  trigger d: as a, but only while lipid accumulates (phi > 1)
+    M13e early matrix: dE/dt = k_early R u while phi > 1, laid by the media
+    M7s  recruitment as a switch: with more than 0.05 macrophages per 640 um^2
+         entry = k * (adhesion + c7s) * supply
+
 The vessel is axisymmetric in all of these rules, so the state is held per
 ring, not per cell. Every array has shape (parameter sets, rings): many
 parameter sets run together.
@@ -72,6 +83,8 @@ MAX_STENOSIS = 0.99                      # numerical floor of the lumen
 F1S_FULL_AT = 0.40                       # relative plaque area at which F1s is complete
 MAC_SHARE_QUILLARD = 0.29                # macrophage share of the intima at which k_break was derived (Quillard 2011)
 MATRIX_DOUBLES_AT = 0.25                 # matrix share of the intima at which M13r doubles LDL retention
+RETENTION_D, RETENTION_R = (0.0, 1.0, 14.0), (0.0, 0.37, 1.0)   # M1r, M13e: Steffensen 2015, Fig. 7B
+M7S_FROM = 0.05                          # M7s: macrophages per 640 um^2 that switch recruitment on
 COLLAR_TRIGGER_D = 2.0                   # M11c: founders appear on this day
 DOUBLING_CHOW_D = 74.0                   # Apoe-/- on chow, middle of 63-86 days (Swirski 2007)
 
@@ -90,12 +103,15 @@ class Switches:
     f1s_per_day: float = 0.0             # F1s: loss rate reached at F1S_FULL_AT
     occlusion: bool = False              # on in the second part; off reproduces the first
     m10_split: bool = False              # separate depth limits for recruitment and division
-    m11: str = ""                        # "", "a", "b" or "c": trigger of smooth muscle entry
+    m11: str = ""                        # "", "a", "b", "c" or "d": trigger of smooth muscle entry
     m12: bool = False
     m13: bool = False
     m13r: bool = False
     m12a: bool = False
     m13d: bool = False
+    m1r: bool = False
+    m13e: bool = False
+    m7s: bool = False
 
 
 @dataclass(frozen=True)
@@ -115,11 +131,13 @@ GROUPS = {
 
 # columns of a parameter array
 NAMES = ("k_entry", "uptake", "v_lipid", "c7", "g8_per_day", "l_crystal", "k_depth",
-         "k_div", "founders", "smc_limit", "k_mod", "k_matrix", "smc_uptake", "g_smc", "v_smc", "k_break", "l_start")
+         "k_div", "founders", "smc_limit", "k_mod", "k_matrix", "smc_uptake", "g_smc", "v_smc", "k_break", "l_start",
+         "k_early", "c7s")
 OFF = dict(k_depth=1e9, k_div=1e9, founders=0.0, smc_limit=10.0, k_mod=0.0, k_matrix=0.0,
-           smc_uptake=1.0, g_smc=0.217, v_smc=2000.0, k_break=0.0, l_start=1.0)          # values for rows recorded before these existed
+           smc_uptake=1.0, g_smc=0.217, v_smc=2000.0, k_break=0.0, l_start=1.0, k_early=0.0, c7s=0.0)          # values for rows recorded before these existed
 FREE_OF = {"m7": "c7", "m8": "g8_per_day", "m2c": "l_crystal", "m10": "k_depth", "m10_split": "k_div",
-           "m11": ("founders", "smc_limit"), "m12": "k_mod", "m13": "k_matrix"}
+           "m11": ("founders", "smc_limit"), "m12": "k_mod", "m13": "k_matrix",
+           "m7s": "c7s", "m13e": "k_early"}
 
 
 def params(**kw):
@@ -172,7 +190,7 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
     if missing:
         P = np.hstack([P, np.tile([OFF[n] for n in missing], (len(P), 1))])
     (k_entry, uptake, v_lipid, c7, g8, l_crystal, k_depth, k_div, founders, smc_limit, k_mod, k_matrix,
-     smc_uptake, g_smc, v_smc, k_break, l_start) = (P[:, [i]] for i in range(P.shape[1]))
+     smc_uptake, g_smc, v_smc, k_break, l_start, k_early, c7s) = (P[:, [i]] for i in range(P.shape[1]))
     f, p, p0 = foam.FoamParams(), p or ldl.M1Params(), p0 or en.M0Params()
     g = GROUPS[group] if isinstance(group, str) else group
     v = vessel(stride)
@@ -236,6 +254,10 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
         if sw.m2c:
             perm = perm * np.where(crystals, p.perm_crystal, 1.0)
         phi = ldl.load(s, perm, g.cholesterol, p)
+        if sw.m1r or sw.m13e:
+            held = np.interp(t / 24.0, RETENTION_D, RETENTION_R) * np.clip(np.log(s) / np.log(p.s_reference), 0.0, 1.0)
+        if sw.m1r:
+            phi = g.cholesterol / p.c_star * (1.0 + (p.perm_collar * p.s_reference ** -p.residence_exponent - 1.0) * held)
         if sw.m13r:
             phi = phi * (1.0 + E * scale / dz / area() / MATRIX_DOUBLES_AT)
         lumen_open = 1.0
@@ -250,6 +272,8 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
         drive = 1.0 - (1.0 - a) * (1.0 - b)
         if sw.m7:
             drive = drive + c7 * counted
+        if sw.m7s:
+            drive = drive + c7s * (X > M7S_FROM)
         supply = g.cholesterol / foam.C_REF
         if sw.m9:
             supply *= np.exp(lnd * (t + g.diet_before_surgery_d * 24.0))
@@ -267,7 +291,8 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
         Q = Q + U * v_lipid
         L = np.maximum(0.0, L + dL - U)
         if sw.m11:
-            go = {"a": a, "b": X / (1.0 + X), "c": float(collar and t >= COLLAR_TRIGGER_D * 24.0)}[sw.m11]
+            go = {"a": a, "b": X / (1.0 + X), "c": float(collar and t >= COLLAR_TRIGGER_D * 24.0),
+                  "d": a * (phi > 1.0)}[sw.m11]
             new = np.maximum(per_ref * go - seeded, 0.0) * lumen_open
             N = C + S
             grow = g_smc / 24.0 * dt * np.clip(1.0 - N / smc_limit, 0.0, None) * lumen_open
@@ -276,6 +301,8 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
                 E = E * np.exp(-k_break / 24.0 * dt * share / MAC_SHARE_QUILLARD)
             if sw.m13:
                 E = E + k_matrix / 24.0 * dt * N * lumen_open
+            if sw.m13e:
+                E = E + k_early / 24.0 * dt * held * (phi > 1.0) * lumen_open
             C, S, seeded = C * (1.0 + grow) + new, S * (1.0 + grow), seeded + new
             if sw.m12:
                 lost = C * (1.0 - np.exp(-k_mod / 24.0 * dt))
@@ -305,7 +332,7 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
                 entered=entered.copy(), divided=np.broadcast_to(divided, shape).copy(), shear_rel=s * np.ones(shape),
                 died=died.copy(), cell_days=cell_days.copy(), drive=drive * lumen_open * np.ones(shape),
                 divisions_per_cell_day=(g8 * dividing * lumen_open / np.maximum(X, 1e-30) if sw.m8 else np.zeros(shape)),
-                to_area=scale / dz, flow_rel=ff[:, 0].copy(), adhesion=drive if not sw.m7 else 1.0 - (1.0 - a) * (1.0 - b),
+                to_area=scale / dz, flow_rel=ff[:, 0].copy(), adhesion=drive if not (sw.m7 or sw.m7s) else 1.0 - (1.0 - a) * (1.0 - b),
                 L=L.copy(), Q=Q.copy(), X=X.copy(), M=M.copy(), crystals=crystals.copy(),
                 actin=C * v_smc, smc_changed=S * v_smc + QS, matrix=E.copy(), C=C.copy(), S=S.copy(), QS=QS.copy())
     return rec
@@ -395,9 +422,25 @@ def residuals_lipid(P, sw, stride=1, flat_wall=False, s=0.15):
     return np.stack(cols, axis=1)
 
 
+OUTSIDE_LIMIT = 0.20                     # lipid outside cells over intima, day 14 (docs/test-plan-0.3-retention.md)
+
+
+def residuals_retention(P, sw, stride=1, flat_wall=False, s=0.15, limit=OUTSIDE_LIMIT):
+    """residuals_lipid and a twelfth value: lipid outside cells over the intima at
+    day 14 (Ding), which costs nothing up to the limit. limit=None lifts it."""
+    x = residuals_lipid(P, sw, stride, flat_wall, s=s)
+    if limit is None:
+        return np.hstack([x, np.zeros((len(x), 1))])
+    only = not (sw.m6 or sw.m6b)
+    r = 0 if only else vessel(stride)["ring"]
+    b = run(P, sw, "ding", 14, (14,), stride=stride, only_ring=only, flat_wall=flat_wall)[14]
+    share = b["lipid_out"][:, r] * b["to_area"] / b["area"][:, r]
+    return np.hstack([x, np.log(np.maximum(share / limit, 1.0))[:, None]])
+
+
 BOUNDS = dict(k_entry=(1e-7, 1.0), v_lipid=(1.0, 1e5), c7=(1e-6, 1e2), g8_per_day=(1e-4, 1.0), l_crystal=(2.7, 1e3),
               uptake=(1e-4, 10.0), k_depth=(0.05, 1e4),
-              k_div=(0.05, 1e4), founders=(1e-2, 1e4), smc_limit=(0.05, 200.0), k_mod=(1e-4, 3.0), k_matrix=(0.1, 1e5))
+              k_div=(0.05, 1e4), founders=(1e-2, 1e4), smc_limit=(0.05, 200.0), k_mod=(1e-4, 3.0), k_matrix=(0.1, 1e5), k_early=(0.1, 1e5), c7s=(1e-3, 1e4))
 STARTS = dict(k_entry=(5e-4, 7e-3, 3e-2), v_lipid=(30.0, 300.0), c7=(0.003, 0.1), g8_per_day=(0.02, 0.12),
               l_crystal=(8.0, 13.0, 60.0), k_depth=(3.0, 12.0, 50.0))
 
