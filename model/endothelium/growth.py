@@ -51,6 +51,18 @@ rises from 0 to 0.37 at day 1 and 1 at day 14 after the collar.
     M7s  recruitment as a switch: with more than 0.05 macrophages per 640 um^2
          entry = k * (adhesion + c7s) * supply
 
+Sixth part, why the supply of lipid grows (docs/test-plan-0.3-supply.md).
+f = 1 - exp(-X) is how far the wall has become a lesion.
+
+    M1p  phi * (1 + 4 f): entry rises with the lesion
+    M1h  removal of LDL * (1 - 0.96 f): holding rises with the lesion
+    M1s  before the lesion cholesterol C counts as C (1 + 449/440) / (1 + C/440):
+         a limit on holding, lost with the lesion; weighted by f
+    M7f  as M7 with its depth limit, only while lipid accumulates (phi > 1)
+    M8f  M8 only while lipid accumulates
+    M12e a share w of the smooth muscle founders arrives already without actin
+    "phi > 1" is read after the supply rule has acted.
+
 The vessel is axisymmetric in all of these rules, so the state is held per
 ring, not per cell. Every array has shape (parameter sets, rings): many
 parameter sets run together.
@@ -88,6 +100,9 @@ MAC_SHARE_QUILLARD = 0.29                # macrophage share of the intima at whi
 MATRIX_DOUBLES_AT = 0.25                 # matrix share of the intima at which M13r doubles LDL retention
 RETENTION_D, RETENTION_R = (0.0, 1.0, 14.0), (0.0, 0.37, 1.0)   # M1r, M13e: Steffensen 2015, Fig. 7B
 M7S_FROM = 0.05                          # M7s: macrophages per 640 um^2 that switch recruitment on
+M1H_CUT = 0.96                           # M1h: removal lost in a full lesion (Tozer and Carew 1997)
+M1S_ANCHOR = 449.0                       # M1s: mg/dl above which lipid accumulates upstream of the collar; the rule leaves it unmoved
+M7F_DEPTH = 5.0                          # M7f: macrophages per 640 um^2 that count for recruitment, at most (assumption)
 COLLAR_TRIGGER_D = 2.0                   # M11c: founders appear on this day
 DOUBLING_CHOW_D = 74.0                   # Apoe-/- on chow, middle of 63-86 days (Swirski 2007)
 
@@ -115,6 +130,16 @@ class Switches:
     m1r: bool = False
     m13e: bool = False
     m7s: bool = False
+    m1p: bool = False
+    m1h: bool = False
+    m1s: bool = False
+    m7f: bool = False
+    m8f: bool = False
+    m12e: bool = False
+    m1p_gain: float = 4.0                # M1p: entry in a full lesion is 1 + this (Schwenke and St Clair 1993)
+    m1s_half: float = 440.0              # M1s: mg/dl at which half of the sites are taken (Lewis 2023)
+    m7f_depth: float = M7F_DEPTH         # M7f: macrophages per 640 um^2 that count, at most
+    lesion_per_mac: float = 1.0          # f = 1 - exp(-this * X)
 
 
 @dataclass(frozen=True)
@@ -135,12 +160,12 @@ GROUPS = {
 # columns of a parameter array
 NAMES = ("k_entry", "uptake", "v_lipid", "c7", "g8_per_day", "l_crystal", "k_depth",
          "k_div", "founders", "smc_limit", "k_mod", "k_matrix", "smc_uptake", "g_smc", "v_smc", "k_break", "l_start",
-         "k_early", "c7s")
+         "k_early", "c7s", "w_early")
 OFF = dict(k_depth=1e9, k_div=1e9, founders=0.0, smc_limit=10.0, k_mod=0.0, k_matrix=0.0,
-           smc_uptake=1.0, g_smc=0.217, v_smc=2000.0, k_break=0.0, l_start=1.0, k_early=0.0, c7s=0.0)          # values for rows recorded before these existed
+           smc_uptake=1.0, g_smc=0.217, v_smc=2000.0, k_break=0.0, l_start=1.0, k_early=0.0, c7s=0.0, w_early=0.0)          # values for rows recorded before these existed
 FREE_OF = {"m7": "c7", "m8": "g8_per_day", "m2c": "l_crystal", "m10": "k_depth", "m10_split": "k_div",
            "m11": ("founders", "smc_limit"), "m12": "k_mod", "m13": "k_matrix",
-           "m7s": "c7s", "m13e": "k_early"}
+           "m7s": "c7s", "m13e": "k_early", "m7f": "c7", "m12e": "w_early"}
 
 
 def params(**kw):
@@ -150,6 +175,18 @@ def params(**kw):
              l_crystal=ldl.M1Params().l_crystal, **OFF)
     d.update(kw)
     return np.array([[d[n] for n in NAMES]], float)
+
+
+def lesion(X, sw=Switches()):
+    """f, how far the wall has become a lesion: 0 with no macrophage, 0.63 with one per endothelial cell."""
+    return 1.0 - np.exp(-sw.lesion_per_mac * X)
+
+
+def counted_cholesterol(C, f, sw=Switches(m1s=True)):
+    """M1s: the cholesterol that counts for retention (mg/dl)."""
+    if not sw.m1s:
+        return C
+    return C * (f + (1.0 - f) * (1.0 + M1S_ANCHOR / sw.m1s_half) / (1.0 + C / sw.m1s_half))
 
 
 _VESSEL = {}
@@ -186,14 +223,14 @@ def flow_factor(r_um, r_ref_um, dz_um, total):
 
 
 def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, stride=1, only_ring=False,
-        flat_wall=False, halve_supply_from_d=None, stop_entry_from_d=None, p=None, p0=None):
-    """Run every row of P. Returns {day: arrays (sets, rings)}."""
+        flat_wall=False, halve_supply_from_d=None, stop_entry_from_d=None, cut_ldl=None, p=None, p0=None):
+    """Run every row of P. Returns {day: arrays (sets, rings)}. cut_ldl: (day, factor on LDL entry from then on)."""
     P = np.atleast_2d(np.asarray(P, float))
     missing = NAMES[P.shape[1]:]                      # rows recorded before a rule existed
     if missing:
         P = np.hstack([P, np.tile([OFF[n] for n in missing], (len(P), 1))])
     (k_entry, uptake, v_lipid, c7, g8, l_crystal, k_depth, k_div, founders, smc_limit, k_mod, k_matrix,
-     smc_uptake, g_smc, v_smc, k_break, l_start, k_early, c7s) = (P[:, [i]] for i in range(P.shape[1]))
+     smc_uptake, g_smc, v_smc, k_break, l_start, k_early, c7s, w_early) = (P[:, [i]] for i in range(P.shape[1]))
     f, p, p0 = foam.FoamParams(), p or ldl.M1Params(), p0 or en.M0Params()
     g = GROUPS[group] if isinstance(group, str) else group
     v = vessel(stride)
@@ -215,7 +252,7 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
     s_ref = np.broadcast_to(base_ff * (R0 / r_ref) ** 3, shape)
 
     # per 640 um^2 of wall: L content, M monocytes, X macrophages, Q lipid held
-    L = np.full(shape, ldl.healthy_content(g.cholesterol, p)) * l_start
+    L = np.full(shape, ldl.healthy_content(counted_cholesterol(g.cholesterol, 0.0, sw), p)) * l_start
     M, X, Q, q, qc, a, ac, b, bc = (np.zeros(shape) for _ in range(9))
     crystals = np.zeros(shape, bool)
     entered, divided, died, cell_days = (np.zeros(shape) for _ in range(4))
@@ -262,13 +299,19 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
         perm = 1.0 + (p.perm_collar - 1.0) * q
         if sw.m2c:
             perm = perm * np.where(crystals, p.perm_crystal, 1.0)
-        phi = ldl.load(s, perm, g.cholesterol, p)
+        f_lesion = lesion(X, sw)
+        chol = counted_cholesterol(g.cholesterol, f_lesion, sw)
+        phi = ldl.load(s, perm, chol, p)
         if sw.m1r or sw.m13e:
             held = np.interp(t / 24.0, RETENTION_D, RETENTION_R) * np.clip(np.log(s) / np.log(p.s_reference), 0.0, 1.0)
         if sw.m1r:
-            phi = g.cholesterol / p.c_star * (1.0 + (p.perm_collar * p.s_reference ** -p.residence_exponent - 1.0) * held)
+            phi = chol / p.c_star * (1.0 + (p.perm_collar * p.s_reference ** -p.residence_exponent - 1.0) * held)
         if sw.m13r:
             phi = phi * (1.0 + E * scale / dz / area() / MATRIX_DOUBLES_AT)
+        if sw.m1p:
+            phi = phi * (1.0 + sw.m1p_gain * f_lesion)
+        if cut_ldl is not None and t >= cut_ldl[0] * 24.0:
+            phi = phi * cut_ldl[1]
         lumen_open = 1.0
         if sw.occlusion or sw.f1s_per_day > 0:
             rpa = area() / lam_area
@@ -276,13 +319,16 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
             lumen_open = (rpa < MAX_STENOSIS).astype(float)
             phi = phi * lumen_open
         counted = X * k_depth / (k_depth + X) if sw.m10 else X
+        fed = phi > 1.0                               # lipid accumulates
         dividing = X * k_div / (k_div + X) if sw.m10_split else counted
-        dL = p.rate_per_h * (phi - L / (1.0 + L)) * dt
+        dL = p.rate_per_h * (phi - L / (1.0 + L) * (1.0 - M1H_CUT * f_lesion if sw.m1h else 1.0)) * dt
         drive = 1.0 - (1.0 - a) * (1.0 - b)
         if sw.m7:
             drive = drive + c7 * counted
         if sw.m7s:
             drive = drive + c7s * (X > M7S_FROM)
+        if sw.m7f:
+            drive = drive + c7 * X * sw.m7f_depth / (sw.m7f_depth + X) * fed
         supply = g.cholesterol / foam.C_REF
         if sw.m9:
             supply *= np.exp(lnd * (t + g.diet_before_surgery_d * 24.0))
@@ -293,6 +339,8 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
         entry = k_entry * drive * supply * lumen_open * dt
         mature = M * mature_frac
         division = dividing * divide_frac * lumen_open if sw.m8 else np.zeros(shape)
+        if sw.m8f:
+            division = division * fed
         room = np.clip(1.0 - Q / np.maximum(X * f.q_max_um3, 1e-12), 0.0, 1.0)
         U = np.minimum(uptake * X * L / (1.0 + L) * room * dt, np.maximum(L + dL, 0.0))
         M = M + entry - mature
@@ -312,7 +360,8 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
                 E = E + k_matrix / 24.0 * dt * N * lumen_open
             if sw.m13e:
                 E = E + k_early / 24.0 * dt * held * (phi > 1.0) * lumen_open
-            C, S, seeded = C * (1.0 + grow) + new, S * (1.0 + grow), seeded + new
+            bare = w_early * new if sw.m12e else 0.0
+            C, S, seeded = C * (1.0 + grow) + new - bare, S * (1.0 + grow) + bare, seeded + new
             if sw.m12:
                 lost = C * (1.0 - np.exp(-k_mod / 24.0 * dt))
                 C, S = C - lost, S + lost
@@ -340,8 +389,8 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
                 volume=(A - np.pi * (lam ** 2 - r_ref ** 2)) * dz / scale if not flat_wall else None,
                 entered=entered.copy(), divided=np.broadcast_to(divided, shape).copy(), shear_rel=s * np.ones(shape),
                 died=died.copy(), cell_days=cell_days.copy(), drive=drive * lumen_open * np.ones(shape),
-                divisions_per_cell_day=(g8 * dividing * lumen_open / np.maximum(X, 1e-30) if sw.m8 else np.zeros(shape)),
-                to_area=scale / dz, flow_rel=ff[:, 0].copy(), adhesion=drive if not (sw.m7 or sw.m7s) else 1.0 - (1.0 - a) * (1.0 - b),
+                divisions_per_cell_day=(g8 * dividing * lumen_open / np.maximum(X, 1e-30) * (fed if sw.m8f else 1.0) if sw.m8 else np.zeros(shape)),
+                to_area=scale / dz, flow_rel=ff[:, 0].copy(), adhesion=drive if not (sw.m7 or sw.m7s or sw.m7f) else 1.0 - (1.0 - a) * (1.0 - b),
                 L=L.copy(), Q=Q.copy(), X=X.copy(), M=M.copy(), crystals=crystals.copy(),
                 actin=C * v_smc, smc_changed=S * v_smc + QS, matrix=E.copy(), C=C.copy(), S=S.copy(), QS=QS.copy())
     return rec
@@ -449,7 +498,7 @@ def residuals_retention(P, sw, stride=1, flat_wall=False, s=0.15, limit=OUTSIDE_
 
 BOUNDS = dict(k_entry=(1e-7, 1.0), v_lipid=(1.0, 1e5), c7=(1e-6, 1e2), g8_per_day=(1e-4, 1.0), l_crystal=(2.7, 1e3),
               uptake=(1e-4, 10.0), k_depth=(0.05, 1e4),
-              k_div=(0.05, 1e4), founders=(1e-2, 1e4), smc_limit=(0.05, 200.0), k_mod=(1e-4, 3.0), k_matrix=(0.1, 1e5), k_early=(0.1, 1e5), c7s=(1e-3, 1e4))
+              k_div=(0.05, 1e4), founders=(1e-2, 1e4), smc_limit=(0.05, 200.0), k_mod=(1e-4, 3.0), k_matrix=(0.1, 1e5), k_early=(0.1, 1e5), c7s=(1e-3, 1e4), w_early=(1e-3, 1.0))
 STARTS = dict(k_entry=(5e-4, 7e-3, 3e-2), v_lipid=(30.0, 300.0), c7=(0.003, 0.1), g8_per_day=(0.02, 0.12),
               l_crystal=(8.0, 13.0, 60.0), k_depth=(3.0, 12.0, 50.0))
 
@@ -459,7 +508,7 @@ def free_names(sw):
     for s, n in FREE_OF.items():
         if getattr(sw, s):
             names += [n] if isinstance(n, str) else list(n)
-    return names
+    return list(dict.fromkeys(names))
 
 
 def fit(sw, fixed, stride=1, flat_wall=False, iterations=40, residuals=residuals, starts=None):

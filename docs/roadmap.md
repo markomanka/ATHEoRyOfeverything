@@ -59,6 +59,7 @@ Rule set by Marco Manca, 26 December 2026. It applies to every test plan.
 | M11 to M13 Smooth muscle, its lipid uptake, matrix (first form of B9) | 2 | Tested 26 December 2026: smooth muscle is needed; no run explains the acceleration, because lipid rises too slowly; no brake yet on smooth muscle and matrix (`docs/results-0.3-wall.md`) |
 | Read-out of the lipid stain; M12a, M13d; division at measured rates | 2 | Tested 26 December 2026: 5 of 48 fits calibrated, none explains the acceleration; late actin too low; rests on unstained early lipid (`docs/results-0.3-lipid.md`) |
 | M1r, M11d, M13e, M7s: retention, smooth muscle that needs lipid, early matrix, recruitment as a switch | 2 | Tested 27 December 2026: none of 64 fits explains the acceleration; retention beats entry in every pair; M13e has the wrong timing; the supply of lipid must grow (`docs/results-0.3-retention.md`) |
+| M1p, M1h, M1s, M7f, M8f, M12e: supply of lipid that grows with the lesion, recruitment and division that need lipid, early cells without actin | 2 | Tested 27 December 2026: none of 60 fits explains the acceleration; entry that rises with the lesion (M1p) supplies enough lipid; the vessel now closes too early and the intima hardly follows cholesterol, most likely because smooth muscle grows at a fixed rate (`docs/results-0.3-supply.md`) |
 | M2a, M2b, M3, M4, M5; F1 to F5; B5 to B9 | 0 | M4 predictions on record |
 | BioDynaMo simulation scaffold | 3 for geometry only | Thin-slab harness; no cell behaviour ported yet |
 

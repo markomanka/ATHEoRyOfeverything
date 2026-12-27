@@ -72,6 +72,13 @@ muscle M11d, early matrix M13e, recruitment as a switch M7s) against
 minutes on one core) and `--variants` (about 8) as above. Results:
 `docs/results-0.3-retention.md`.
 
+    python model/endothelium/test_supply.py
+
+runs the sixth part of milestone 0.3 (supply of lipid that rises with the lesion M1p, M1h, M1s; recruitment
+and division that need lipid M7f, M8f; early cells without actin M12e) against
+`docs/test-plan-0.3-supply.md`; about four minutes. `--checks`, `--fit all` (about 25 minutes on
+one core) and `--variants` (about 14) as above. Results: `docs/results-0.3-supply.md`.
+
 Limits: shear is a steady Poiseuille estimate, the same all around the lumen
 and blind to the jet and recirculation downstream of the collar, so downstream
 equals upstream. A "predicted lesion" means lipid accumulating under an

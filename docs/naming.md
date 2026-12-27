@@ -35,7 +35,7 @@ rule.
 | M13, M13r | Matrix laid down by smooth muscle cells, as a field; M13r: matrix retains LDL | As M11 |
 | M12a, M13d | M12a: smooth muscle cells with actin take up lipid too; M13d: macrophages break matrix down | Python reference written and tested (`docs/results-0.3-lipid.md`); M12a off by default |
 | M1r, M11d, M13e, M7s | M1r: low shear raises retention of LDL, not entry; M11d: smooth muscle enters only where lipid accumulates; M13e: early matrix from the media; M7s: recruitment as a switch | Python reference written and tested (`docs/results-0.3-retention.md`). M1r and M11d adopted as working rules, M1 and M11a kept as switches; M13e not adopted |
-| M1p, M1h, M1s, M7f, M8f, M12e | M1p: entry of LDL rises with the lesion; M1h: holding of LDL rises with the lesion; M1s: a limit on holding, lost with the lesion; M7f, M8f: lesional recruitment and division only where lipid accumulates; M12e: a share of smooth muscle arrives without actin | Provisional; test plan dated 27 December 2026 (`docs/test-plan-0.3-supply.md`) |
+| M1p, M1h, M1s, M7f, M8f, M12e | M1p: entry of LDL rises with the lesion; M1h: holding of LDL rises with the lesion; M1s: a limit on holding, lost with the lesion; M7f, M8f: lesional recruitment and division only where lipid accumulates; M12e: a share of smooth muscle arrives without actin | Python reference written and tested (`docs/results-0.3-supply.md`). M1p, M7f and M8f adopted as working rules; M1h, M1s and M12e kept as switches, off |
 
 ## Why the switches were renamed
 

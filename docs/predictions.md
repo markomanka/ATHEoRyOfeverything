@@ -153,4 +153,7 @@ longer holding alone falls just short, entry that rises with the lesion is enoug
 together overshoot; a limit on holding that the lesion removes is enough as well; late actin
 stays too low.
 
-Outcomes: none yet.
+Outcomes, 27 December 2026 (`docs/results-0.3-supply.md`): P-03-38 and 43 held; P-03-40 by its wording
+only; P-03-37, 41 and 42 in part; P-03-39 and 44 failed. No fit explains the acceleration. Entry that rises
+with the lesion supplies enough lipid, but the vessel closes between days 34 and 52 in all 60 fits, and the
+intima hardly follows cholesterol.

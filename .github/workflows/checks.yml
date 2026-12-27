@@ -93,6 +93,9 @@ jobs:
       - name: Milestone 0.3, fifth part, retention and early matrix (code checks; test plan reported)
         run: python model/endothelium/test_retention.py
 
+      - name: Milestone 0.3, sixth part, the supply of lipid (code checks; test plan reported)
+        run: python model/endothelium/test_supply.py
+
       - name: C++ reader of the label volume
         working-directory: model/volume
         run: |
