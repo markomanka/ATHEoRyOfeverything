@@ -144,3 +144,13 @@ Outcomes, 27 December 2026 (`docs/results-0.3-retention.md`): P-03-31, 34 and 36
 P-03-30 in part; P-03-32, 33 and 35 failed. No fit explains the acceleration. Retention
 beats entry in all 32 pairs. The early matrix fits the areas with the wrong timing.
 Lipid is short from day 28 on in all 64 fits.
+
+## Milestone 0.3, sixth part: the supply of lipid
+
+Status: 27 December 2026, Marco Manca. P-03-37 to P-03-44 are written in
+`docs/test-plan-0.3-supply.md` before any code; that file is the record. In short:
+longer holding alone falls just short, entry that rises with the lesion is enough, both
+together overshoot; a limit on holding that the lesion removes is enough as well; late actin
+stays too low.
+
+Outcomes: none yet.
