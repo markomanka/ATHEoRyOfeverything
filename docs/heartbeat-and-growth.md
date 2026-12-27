@@ -270,7 +270,15 @@ error does not add up.
 **R3. Totals: 1% over the whole run, not 0.1% per step.** For each kind separately (cells by type, matrix,
 lipid, LDL outside cells), against a ledger of what was added and removed, at every
 exchange and not only at the end. A run with many steps therefore needs a smaller error per step. Better still, a
-method that conserves by construction. The three errors together keep the intima within the 5% of R2: about 2 from the solution, 1.8 from age, 1 from
+method that conserves by construction. Added on 27 December 2026, as proposed by abm-io and the fork:
+
+- **The ledger is kept for the whole vessel, by kind, not by place.** By place it would balance only if every movement were
+  recorded. For LDL it includes what enters from the blood and what leaves through the outer wall.
+- **Each section is compared just before and just after the wall moves**, over the same tissue. The *absolute* differences are added up over
+  sections and over the run, and stay within the same 1%: otherwise a loss in one place could hide behind a gain in another. No cell may be lost or doubled.
+- R4 is not affected: it asks to know how much tissue is where, not to balance it by place.
+
+The three errors together keep the intima within the 5% of R2: about 2 from the solution, 1.8 from age, 1 from
 totals.
 
 **R6. Delay: store the first harmonic, not the angle.** For shear and for stretch, two numbers each (cosine and
@@ -278,7 +286,11 @@ sine part over the beat). The delay is computed from them when it is needed.
 
 - **Where stretch is zero, as inside the collar, the delay is "no value"**: never 0, which would mean "in
   step". The harmonic of stretch is simply zero there, which is true.
-- No value is given where cyclic stretch is below 1%, or where the harmonic of shear is below 5% of mean shear (assumed).
+- No value is given where cyclic stretch is below 1%, or where the harmonic of shear, the square root of C² + S², is below
+  5% of the **healthy** mean shear at the same place, taken in absolute value (assumed). Corrected on 27 December 2026
+  after the fork's remark: 5% of the *current* mean shear fails where the mean is negative, and says nothing where it is close to
+  zero. Upstream the limit is far away: with the pulse of a normal carotid (Eberth 2009b) and flow at 0.38, the harmonic is still about 20% of the
+  healthy mean (computed, for a beat shaped as a sine).
   The pass marks of questions 13 and 14 compare only places that have a value.
 - **Formula.** For a signal x over one beat of length T, at one place:
 

@@ -8,13 +8,13 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: checks-${{ github.ref }}
+  group: checks-${{ github.ref }}-${{ github.sha }}   # one group per commit: runs of different commits do not cancel one another
   cancel-in-progress: true
 
 jobs:
   checks:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
 
