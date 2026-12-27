@@ -280,7 +280,20 @@ sine part over the beat). The delay is computed from them when it is needed.
   step". The harmonic of stretch is simply zero there, which is true.
 - No value is given where cyclic stretch is below 1%, or where the harmonic of shear is below 5% of mean shear (assumed).
   The pass marks of questions 13 and 14 compare only places that have a value.
-- Delay = angle of stretch minus angle of shear, from -180 to 180 degrees; negative when stretch peaks after shear. Differences are
+- **Formula.** For a signal x over one beat of length T, at one place:
+
+      C = (2/T) × integral over the beat of x(t) cos(2πt/T) dt
+      S = (2/T) × integral over the beat of x(t) sin(2πt/T) dt
+      angle = atan2(S, C)
+
+  so that x is its mean + C cos(2πt/T) + S sin(2πt/T) + faster parts, and a larger angle means a later peak. With N equally
+  spaced samples, C = (2/N) × sum of x cos(2πk/N) for k = 0 to N − 1, and S likewise; the last sample is not a
+  repeat of the first.
+- **One time origin for shear and stretch**, at every place: the start of the beat, taken as the lowest pressure at the inlet of the
+  vessel. Another common origin would change both angles and not the delay.
+- **Delay = angle of shear minus angle of stretch**, from -180 to 180 degrees; negative when stretch peaks after shear: a
+  stretch 18 degrees later gives -18. (Corrected on 27 December 2026 after the fork's check: first written the other way round, which contradicted
+  the sign.) Differences are
   taken around the circle: from 170 to -170 is 20 degrees.
 - **Positive shear points along the vessel from the heart to the head.** The direction is fixed once on the healthy
   vessel and does not follow the flow of the moment, so reversed flow is negative. Around the vessel, positive is
