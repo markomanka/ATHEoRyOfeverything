@@ -174,7 +174,7 @@ They continue the list in `docs/heartbeat-and-growth.md`. Names and limits are p
 | **R12** Room for a factor on the entry of each substance, by place and time, relative to the healthy vessel. **Set to 1** | Exact at 1; room up to 10 | Factor 1 reproduces the run without it | Measured in pig aorta, 2 to 6 times, and upstream of a narrowing in dogs, growing over 4 weeks; size in the mouse unknown | Format 0.4.0 |
 | **R13** Room for an inward or outward drift and for a factor on diffusion, by place, direction and substance. **Set to 0 and 1** | 1% | Steady profile between a fixed value and a closed end: exp(drift × distance / diffusion) | Measured in gels and cartilage, not in arteries | Format 0.4.0 |
 | **R14** Each stored field says: per volume of tissue or of water, or an amount; averaged over the beat or at a moment; attached to tissue or to space; free or held; unit | None missing | Reading a file without one of these fails | Sections 1 and 3 | Format 0.4.0 |
-| **R15** (explained below) Making the grid of the substances again | Amounts: exact. Held: not on the grid; if unavoidable, 0.5% each time and 5% over the run. Free: 5% each time, then at least ten minutes of diffusion before cells read them | Known profiles, moved once and ten times | Computed; limits assumed | First moving wall |
+| **R15** (explained below) Making the grid of the substances again | Amounts: exact. Held: not on the grid; if unavoidable, 0.5% each time and 5% over the run. Free: 5% each time, then at least ten minutes of diffusion before cells read them | Known profiles, moved once and ten times; restart in two cases (below) | Computed; limits assumed | First moving wall |
 | **D5** Frequency and size of a slow rhythm (0.01 to 0.3 Hz), next to heart rate | — | — | Measured in brain arteries (Skøtt 2025), unknown in the carotid | When measured |
 | **D6** If cells ever signal through stretch: steps of 5 minutes at most, grid at most a tenth of the wavelength | — | Halve both | Boocock 2020 | With that rule |
 
@@ -202,7 +202,18 @@ After a new grid, diffusion runs for at least ten minutes of model time before c
 
 **Order of a step, agreed with the fork and abm-io:** cells act on the old grid; the wall moves, the grid is made again if needed, and flow is solved again if due; substances diffuse for the whole step; the checkpoint is
 written. Cells never wait, and no last values are saved, for any step of ten minutes or more. What cells release or take up is placed as an amount before the wall
-moves. Before the first step substances diffuse once. The checkpoint also holds the grid and the deformation since it was made.
+moves. Before the first step substances diffuse once. The checkpoint also holds the grid and the map (below).
+
+**Corrected on 28 December 2026, after abm-io and the fork: the checkpoint holds the map, not only the deformation.** The map says where each point of the grid is in the tissue as it is now. The
+deformation F says how much a voxel has stretched, not where it is, and cells need the place to know which voxel they are in. F is always worked out from the map, never the reverse, and it is not updated step by
+step. The time at which the grid was made is not needed.
+
+**Restart test.** A run stopped at a checkpoint and started again must equal, to the last digit, a run never stopped, in two cases:
+
+1. the checkpoint falls right after a new grid;
+2. the checkpoint falls between two new grids.
+
+Reported by abm-io on 27 December 2026: a toy in one dimension passes both. Without the map the same toy restarts with no warning and gives a different run, so a checkpoint without the map must be refused.
 
 **What one new grid costs** (computed, one way, amounts exact, each voxel with a slope, mean of 200 offsets). Widths of soft layers are at half height.
 

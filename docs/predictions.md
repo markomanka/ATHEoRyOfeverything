@@ -157,3 +157,13 @@ Outcomes, 27 December 2026 (`docs/results-0.3-supply.md`): P-03-38 and 43 held; 
 only; P-03-37, 41 and 42 in part; P-03-39 and 44 failed. No fit explains the acceleration. Entry that rises
 with the lesion supplies enough lipid, but the vessel closes between days 34 and 52 in all 60 fits, and the
 intima hardly follows cholesterol.
+
+## Milestone 0.3, seventh part: what makes smooth muscle grow
+
+Status: 28 December 2026, Marco Manca. P-03-45 to P-03-55 are written in
+`docs/test-plan-0.3-muscle.md` before any code; that file is the record. In short:
+growth by the clock never follows cholesterol; growth that listens to plasma lipid does in
+half of the fits, growth that listens to inflammation in fewer, both together in between; division near the surface
+keeps the vessel open; no fit explains the acceleration.
+
+Outcomes: none yet.

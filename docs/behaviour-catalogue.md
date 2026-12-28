@@ -160,8 +160,11 @@ figures not seen):
 | IL-1β neutralisation in patients (CANTOS; cited in Frank and Vince 2019, not read) | Fewer events | F2, human |
 
 The effect of F2 differs widely between the two models (69% against about
-26%); neither number is to be fitted. A contrary report (no effect of NLRP3
-loss in ApoE−/− mice) is recalled but not read, and is to be found.
+26%); neither number is to be fitted. The contrary report is Menu 2011
+(https://doi.org/10.1038/cddis.2011.18): ApoE−/− mice without NLRP3 or caspase-1, 11 weeks of
+diet, no collar, had the same plaque size, macrophage share and actin share as controls. IL-1α,
+which does not need the inflammasome, may explain it: marrow without it gave lesions 52% smaller
+(Kamari 2011, https://doi.org/10.1016/j.bbrc.2011.01.008).
 
 Limits: the shear field is a Poiseuille estimate (`model/volume/shear.py`),
 valid upstream and inside the collar but not for the jet and recirculation

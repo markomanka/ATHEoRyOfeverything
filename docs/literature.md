@@ -185,3 +185,7 @@ References, use and how far each was read: `docs/heartbeat-and-growth.md`.
 ## Pulsation, distortion and concentrations (27 December 2026)
 
 References, use and how far each was read: `docs/pulsation-and-concentrations.md`.
+
+## What makes smooth muscle grow, and inflammation (28 December 2026)
+
+References, use and how far each was read: `docs/test-plan-0.3-muscle.md`, section "Reading".
