@@ -1,5 +1,9 @@
 # Milestone 0.3, second part: what stops the feedback. Decided before building
 
+> **Note of 30 December 2026.** The stated basis of M10 and the reading behind T11 are wrong, T9 is withdrawn for the
+> collar, and T13 is to be tested as a share (`docs/corrections-2026-12-30.md`, rows 5 and 6, section 3). No test is
+> scored differently until its amendment is written. The text below is left as written.
+
 Dated 26 December 2026, Marco Manca (drafted with Claude). Written and
 committed before any code for these rules exists and before any of the
 comparisons below has been run. Changes follow `docs/roadmap.md`, "When a

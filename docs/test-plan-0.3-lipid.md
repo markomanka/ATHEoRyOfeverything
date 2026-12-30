@@ -1,5 +1,9 @@
 # Milestone 0.3, fourth part: what the lipid stain shows, and what slows the lesion. Decided before building
 
+> **Note of 30 December 2026.** T20 is a transfer from the rabbit, the read-out of the stain is a declared unknown, and
+> 0.023 per day is our computation (`docs/translation-ledger.md`, H3, H6 and H7). No test is scored differently until
+> its amendment is written. The text below is left as written.
+
 Dated 26 December 2026, Marco Manca (drafted with Claude). Written and
 committed before any code for these rules exists and before any of the
 comparisons below has been run. Changes follow `docs/roadmap.md`, "When a

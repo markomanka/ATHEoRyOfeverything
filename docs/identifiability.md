@@ -1,5 +1,9 @@
 # What the calibration data pin down in M0 and M1
 
+> **Note of 30 December 2026.** The lag of 24 hours has no basis in Ding 2010, so what this page concludes from the
+> one-day collar and about the lag is to be redone (`docs/corrections-2026-12-30.md`, row 2;
+> `docs/translation-ledger.md`, G1). The text below is left as written.
+
 Audit of 14 December 2026. Script: `model/endothelium/identifiability.py`
 (about 10 seconds; run in CI with `--check`). Numbers below are from seed
 20261214 and 20,000 samples; the script writes them to

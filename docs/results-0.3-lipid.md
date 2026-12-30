@@ -1,5 +1,9 @@
 # Milestone 0.3, fourth part: results against the test plan
 
+> **Note of 30 December 2026.** Late in a run the split of lipid between macrophages, smooth muscle and the space
+> outside cells depends on the step, and with it T17, T20 and the lipid stain (`docs/corrections-2026-12-30.md`,
+> sections 2 and 4; `docs/translation-ledger.md`, H6 and H7). The text below is left as written.
+
 26 December 2026. Python reference, maturity level 2 (`docs/roadmap.md`):
 reference estimates, not model results. Plan: `docs/test-plan-0.3-lipid.md`,
 committed in `25a6004` before any of this code. Code:

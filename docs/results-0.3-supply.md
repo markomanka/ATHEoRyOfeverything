@@ -1,5 +1,9 @@
 # Milestone 0.3, sixth part: results against the test plan
 
+> **Note of 30 December 2026.** "About an eighth is still open at day 56" is wrong: on Ding's sections the intima fills
+> 98% of the vessel. In the code the closure does not hold, and T25 no longer counts as a scored test
+> (`docs/corrections-2026-12-30.md`, rows 1 and 13, section 3). The text below is left as written.
+
 27 December 2026. Python reference, maturity level 2 (`docs/roadmap.md`):
 reference estimates, not model results. Plan: `docs/test-plan-0.3-supply.md`,
 committed in `dc14495` before any of this code. Code: `model/endothelium/growth.py`;

@@ -1,5 +1,9 @@
 # Milestone 0.3, fifth part: what holds lipid, and what fills the early intima. Decided before building
 
+> **Note of 30 December 2026.** As written here, M1r raises the entry of LDL and leaves removal untouched: it is not
+> retention (`docs/corrections-2026-12-30.md`, row 3; `docs/translation-ledger.md`, A2). M13e stands in for a filler of
+> the early intima that is not identified (`docs/translation-ledger.md`, H3). The text below is left as written.
+
 Dated 26 December 2026, Marco Manca (drafted with Claude). Written and
 committed before any code for these rules exists. Changes follow
 `docs/roadmap.md`, "When a test may change".

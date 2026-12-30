@@ -1,5 +1,9 @@
 # Pulsation, distortion and concentrations: first principles, and what the codes must keep
 
+> **Note of 30 December 2026.** The dilution by growth, 3% a day, uses the growth of the lipid stain, not of the intima:
+> it may be up to 2.3 times higher (`docs/corrections-2026-12-30.md`, row 11). The requirements stand as written. The
+> text below is left as written.
+
 27 December 2026, Marco Manca (drafted with Claude). The question came from the work on the BioDynaMo
 fork: do pulsation and changes of volume and space alter the concentration of substances in the wall, and
 can they produce patterns? No study of plaques answers it, so this page starts from conservation of

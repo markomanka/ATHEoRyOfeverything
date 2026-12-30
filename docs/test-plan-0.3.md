@@ -1,5 +1,9 @@
 # Milestone 0.3: why lesions accelerate. Calibration, tests and predictions, decided before building
 
+> **Note of 30 December 2026.** T1 and T2 return as shares of the vessel, T3 changes, and T9 is withdrawn for the collar
+> (`docs/corrections-2026-12-30.md`, section 3; `docs/translation-ledger.md`, I1 to I8). No test is scored differently
+> until its amendment is written. The text below is left as written.
+
 Dated 26 December 2026, Marco Manca (drafted with Claude). Written and
 committed before any code for these switches exists and before any of the
 comparisons below has been run. Changes after the first run are added at the

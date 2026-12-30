@@ -1,5 +1,8 @@
 # B2 to B4: results against the test plan
 
+> **Note of 30 December 2026.** The calibration of this part uses the lag of M0 and areas on sections; both are
+> corrected (`docs/corrections-2026-12-30.md`, rows 2 and 12, section 4). The text below is left as written.
+
 15 December 2026. Python reference, maturity level 2 (`docs/roadmap.md`):
 these are reference estimates, not model results. Plan:
 `docs/test-plan-b2-b4.md`. Code: `model/endothelium/foam.py`; checks and the

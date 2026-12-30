@@ -1,5 +1,9 @@
 # Milestone 0.3: results against the test plan
 
+> **Note of 30 December 2026.** The failure of T4 is not one of dimension (`docs/corrections-2026-12-30.md`, row 9), T1
+> and T2 return as shares of the vessel, and the fits aim at areas with equal weights (`docs/corrections-2026-12-30.md`,
+> sections 3 and 4; `docs/translation-ledger.md`, I1 to I8). The text below is left as written.
+
 26 December 2026. Python reference, maturity level 2 (`docs/roadmap.md`):
 reference estimates, not model results. Plan: `docs/test-plan-0.3.md`,
 committed in `bb99034` before any of this code was written. Code:

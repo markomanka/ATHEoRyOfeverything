@@ -1,5 +1,9 @@
 # Milestone 0.3, second part: results against the test plan
 
+> **Note of 30 December 2026.** Values read on day 56 in runs that close earlier come from a lumen that opens and
+> closes; T9 is contradicted by the collar's own data and T11 misreads its source (`docs/corrections-2026-12-30.md`,
+> sections 2 to 4; `docs/translation-ledger.md`, G4 to G12). The text below is left as written.
+
 26 December 2026. Python reference, maturity level 2 (`docs/roadmap.md`):
 reference estimates, not model results. Plan: `docs/test-plan-0.3-brake.md`,
 committed in `238f0a5` before any of this code. Code:

@@ -1,5 +1,8 @@
 # Model notes
 
+> **Note of 30 December 2026.** "The collar narrows the healthy lumen area by 31%" is out of date: the label volume
+> narrows it by 71% (`docs/corrections-2026-12-30.md`, row 10). The text below is left as written.
+
 Status: 27 November 2026.
 
 ## Where the code stands

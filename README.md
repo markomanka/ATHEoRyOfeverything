@@ -10,7 +10,7 @@ Agent-based models of the atherosclerotic vessel wall, built on the
 mechanisms proposed in the literature are sufficient to reproduce
 tissue-level findings in carotid plaques.
 
-**Status:** 3D, mouse-first specification v1.0 (collared mouse carotid first); reference register under verification; simulation scaffold running in BioDynaMo (thin-slab test harness, to be moved to the 3D volume); 3D label volumes and virtual sections for the collared mouse carotid; endothelial switches M0 (shear sensing) and M1 (LDL residence) written as Python reference implementations, not yet in BioDynaMo.
+**Status:** 3D, mouse-first specification v1.0 (collared mouse carotid first); reference register under verification; simulation scaffold running in BioDynaMo (thin-slab test harness, to be moved to the 3D volume); 3D label volumes and virtual sections for the collared mouse carotid; endothelial switches M0 (shear sensing) and M1 (LDL residence) written as Python reference implementations, not yet in BioDynaMo. Milestone 0.3 (why lesions accelerate, Python reference) was re-read against its sources in December 2026 and is under correction: `docs/translation-ledger.md`, `docs/corrections-2026-12-30.md`.
 
 Maturity of each component, versions and milestones: `docs/roadmap.md`. Results from
 the Python reference implementations are reference estimates until the BioDynaMo

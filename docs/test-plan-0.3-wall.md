@@ -1,5 +1,9 @@
 # Milestone 0.3, third part: smooth muscle and matrix. Decided before building
 
+> **Note of 30 December 2026.** T15 and T16 are to be tested as shares, T17 and T18 are transfers from other arteries,
+> and triggers a and c of M11 are refuted upstream of the collar (`docs/corrections-2026-12-30.md`, section 3;
+> `docs/translation-ledger.md`, D1, H1, H7 and H9). The text below is left as written.
+
 Dated 26 December 2026, Marco Manca (drafted with Claude). Written and
 committed before any code for these rules exists and before any of the
 comparisons below has been run. Changes follow `docs/roadmap.md`, "When a

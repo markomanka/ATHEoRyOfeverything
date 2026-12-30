@@ -167,3 +167,6 @@ half of the fits, growth that listens to inflammation in fewer, both together in
 keeps the vessel open; no fit explains the acceleration.
 
 Outcomes: none yet.
+
+Suspended on 30 December 2026, before any code: T26, T27 and the formula of M11p are withdrawn
+(`docs/corrections-2026-12-30.md`). These predictions stay without outcome until the part is planned again.

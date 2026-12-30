@@ -43,8 +43,8 @@ import shear  # noqa: E402
 class M0Params:
     s_half: float = 0.7        # ASSUMPTION: half-activation between 0.38 and 1
     steepness: float = 4.0     # ASSUMPTION
-    lag_h: float = 24.0        # CALIBRATED: no MCP-1 at day 1 (Ding 2010)
-    tau_on_h: float = 24.0     # CALIBRATED: MCP-1 46% at day 2, 72% at day 7 (Ding 2010)
+    lag_h: float = 24.0        # MISREAD, kept until the repair: Ding 2010 measured nothing at day 1 (docs/corrections-2026-12-30.md, row 2)
+    tau_on_h: float = 24.0     # CALIBRATED with the lag above: MCP-1 46% at day 2, 72% at day 7 (Ding 2010)
     tau_off_h: float = 48.0    # ASSUMPTION
     drive_threshold: float = 0.05   # ASSUMPTION: drive below this does not start the lag clock
     # Read-out: MCP-1 positive share of the intima = ccl2_scale * a.
@@ -118,6 +118,7 @@ def target(s, p):
 def follow(state, clock, drive, p):
     """Lagged first-order approach of a state to its drive. Returns state, clock."""
     driven = drive > p.drive_threshold
+    # KNOWN DEFECT, not repaired (docs/corrections-2026-12-30.md, section 2): the clock has no upper bound.
     clock = np.where(driven, clock + p.dt_h, np.maximum(0.0, clock - p.dt_h))
     goal = np.where(clock > p.lag_h, drive, 0.0)
     tau = np.where(goal > state, p.tau_on_h, p.tau_off_h)

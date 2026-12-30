@@ -1,5 +1,9 @@
 # Behaviour catalogue (draft 0.5)
 
+> **Note of 30 December 2026.** The lag of M0 rests on a misread group of Ding 2010: the rows "Collar removed after 1
+> day" and "lag, 24 h" are wrong as written (`docs/corrections-2026-12-30.md`, row 2; `docs/translation-ledger.md`, G1).
+> The text below is left as written.
+
 What each cell type does in the model, which signals it uses, which values it
 needs and which benchmark tests it. Behaviours are mechanisms proposed in the
 literature; whether they are sufficient to reproduce the benchmarks is the

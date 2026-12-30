@@ -1,5 +1,9 @@
 # Names used in this repository
 
+> **Note of 30 December 2026.** As coded, M1r and M13r raise the entry of LDL, not its retention, and "depth limit"
+> misnames what the source of M10 shows (`docs/corrections-2026-12-30.md`, rows 3 and 5). The names stay until the
+> repair plan. The text below is left as written.
+
 Three series of names, each for one kind of thing. Decided 14 December 2026.
 
 | Series | What it names | Where it is defined |

@@ -137,7 +137,7 @@ class Switches:
     m8f: bool = False
     m12e: bool = False
     m1p_gain: float = 4.0                # M1p: entry in a full lesion is 1 + this (Schwenke and St Clair 1993)
-    m1s_half: float = 440.0              # M1s: mg/dl at which half of the sites are taken (Lewis 2023)
+    m1s_half: float = 440.0              # M1s: mg/dl at which half of the sites are taken (our computation from Lewis 2023, Fig. 6: register row 348)
     m7f_depth: float = M7F_DEPTH         # M7f: macrophages per 640 um^2 that count, at most
     lesion_per_mac: float = 1.0          # f = 1 - exp(-this * X)
 
@@ -304,6 +304,7 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
         phi = ldl.load(s, perm, chol, p)
         if sw.m1r or sw.m13e:
             held = np.interp(t / 24.0, RETENTION_D, RETENTION_R) * np.clip(np.log(s) / np.log(p.s_reference), 0.0, 1.0)
+        # KNOWN DEFECT, not repaired (docs/corrections-2026-12-30.md, row 3): M1r and M13r raise entry; removal is untouched.
         if sw.m1r:
             phi = chol / p.c_star * (1.0 + (p.perm_collar * p.s_reference ** -p.residence_exponent - 1.0) * held)
         if sw.m13r:
@@ -315,6 +316,7 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
         lumen_open = 1.0
         if sw.occlusion or sw.f1s_per_day > 0:
             rpa = area() / lam_area
+        # KNOWN DEFECT, not repaired (docs/corrections-2026-12-30.md, section 2): the closure does not hold; losses open the lumen again.
         if sw.occlusion:
             lumen_open = (rpa < MAX_STENOSIS).astype(float)
             phi = phi * lumen_open
@@ -342,6 +344,8 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
         if sw.m8f:
             division = division * fed
         room = np.clip(1.0 - Q / np.maximum(X * f.q_max_um3, 1e-12), 0.0, 1.0)
+        # KNOWN DEFECT, not repaired (docs/corrections-2026-12-30.md, section 2): macrophages (here) and smooth muscle (below) take up LDL in turn,
+        # not together, so late in a run the split of lipid depends on the step.
         U = np.minimum(uptake * X * L / (1.0 + L) * room * dt, np.maximum(L + dL, 0.0))
         M = M + entry - mature
         X = X + mature + division

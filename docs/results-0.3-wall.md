@@ -1,5 +1,9 @@
 # Milestone 0.3, third part: results against the test plan
 
+> **Note of 30 December 2026.** The areas compared here carry a factor of 1.3 to 2 against life, and late in a run the
+> split of lipid depends on the step (`docs/corrections-2026-12-30.md`, sections 2 and 4; `docs/translation-ledger.md`,
+> E1, H7 and H9). The text below is left as written.
+
 26 December 2026. Python reference, maturity level 2 (`docs/roadmap.md`):
 reference estimates, not model results. Plan: `docs/test-plan-0.3-wall.md`,
 committed in `aa1b3de` before any of this code. Code:

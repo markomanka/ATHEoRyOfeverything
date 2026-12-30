@@ -189,3 +189,7 @@ References, use and how far each was read: `docs/pulsation-and-concentrations.md
 ## What makes smooth muscle grow, and inflammation (28 December 2026)
 
 References, use and how far each was read: `docs/test-plan-0.3-muscle.md`, section "Reading".
+
+## Translation ledger (30 December 2026)
+
+Every rule and test of milestone 0.3 against its sources, with DOIs and how far each was read: `docs/translation-ledger.md`.

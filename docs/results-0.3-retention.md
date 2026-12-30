@@ -1,5 +1,9 @@
 # Milestone 0.3, fifth part: results against the test plan
 
+> **Note of 30 December 2026.** "Retention beats entry" compared two forms of entry: as coded, M1r raises entry and
+> leaves removal untouched (`docs/corrections-2026-12-30.md`, row 3; `docs/translation-ledger.md`, A2). The text below
+> is left as written.
+
 27 December 2026. Python reference, maturity level 2 (`docs/roadmap.md`):
 reference estimates, not model results. Plan: `docs/test-plan-0.3-retention.md`,
 committed in `dbd68ce` before any of this code. Code: `model/endothelium/growth.py`;

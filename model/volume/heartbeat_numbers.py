@@ -13,7 +13,7 @@ DIA, SYS = 77.5, 120.0            # mmHg, normal carotid (Eberth 2009b, Table 1)
 PULSE_HZ = 500 / 60
 LOSS = 9.0                        # mmHg lost in the collar at 0.38 of the flow (flow_numbers.py)
 KPA = fn.MMHG / 1000
-GROWTH = 1800.0                   # um^2 of section per day, weeks 4 to 8 (Ding 2010, stained lipid)
+GROWTH = 1800.0                   # um^2 of section per day, weeks 4 to 8 (Ding 2010, stained lipid; the intima grows faster: docs/corrections-2026-12-30.md, row 11)
 MU, RHO = fn.MU, fn.RHO
 
 

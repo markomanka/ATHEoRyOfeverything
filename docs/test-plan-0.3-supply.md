@@ -1,5 +1,8 @@
 # Milestone 0.3, sixth part: why the supply of lipid grows. Decided before building
 
+> **Note of 30 December 2026.** The 440 mg/dl of M1s is our computation, not a number of Lewis 2023, and T25 is
+> withdrawn as a scored test (`docs/corrections-2026-12-30.md`, row 4 and section 3). The text below is left as written.
+
 Dated 27 December 2026, Marco Manca (drafted with Claude). Written and
 committed before any code for these rules exists. Changes follow
 `docs/roadmap.md`, "When a test may change".

@@ -1,5 +1,8 @@
 # Calibration and tests for B2 to B4, decided before building
 
+> **Note of 30 December 2026.** The calibration planned here uses the lag of M0 and areas on sections; both are
+> corrected (`docs/corrections-2026-12-30.md`, rows 2 and 12, section 4). The text below is left as written.
+
 Dated 14 December 2026, Marco Manca. Written and committed before any code for
 B2 to B4 exists and before any of these comparisons has been run. The split
 below is not changed after the first run; if it has to change, the change is

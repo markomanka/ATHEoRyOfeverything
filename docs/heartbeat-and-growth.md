@@ -1,5 +1,9 @@
 # Heartbeat and growth: what the model requires, and what it only wants
 
+> **Note of 30 December 2026.** The growth of 1,800 µm² per day used here is that of the lipid stain, not of the intima.
+> The numbers that scale with it may be too low by up to 2.3 times; the requirements stand as written
+> (`docs/corrections-2026-12-30.md`, row 11). The text below is left as written.
+
 27 December 2026, Marco Manca (drafted with Claude). Answers the fourteen questions sent the same
 day by the work on the BioDynaMo fork. **No rule, test or prediction of the model
 changes here.** The pass marks under questions 13 and 14 are set before anything runs; they will be copied into the
