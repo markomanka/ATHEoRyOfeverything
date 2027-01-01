@@ -123,3 +123,14 @@ tests of section 3. Then the fits again, and the results against the old and the
 **Written on 1 January 2027:** `docs/repair-plan-0.3.md`. The numbers of row 11 are recomputed in
 `model/volume/growth_rate_numbers.py`, with dated amendments in `docs/heartbeat-and-growth.md` and
 `docs/pulsation-and-concentrations.md`.
+
+## 6. Corrected on 1 January 2027, after Donners 2005 was read in full
+
+| # | Where | It says | What holds |
+| --- | --- | --- | --- |
+| 14 | `docs/test-plan-0.3.md` and `docs/results-0.3.md`, T2 | Donners' sections were fixed without pressure and embedded in paraffin; the lumen was compared through the protocol `immersion_paraffin` | They were fixed by perfusion in situ and cut frozen, as in von der Thüsen 2001. The old result of T2 used the wrong conversion |
+| 15 | `docs/repair-plan-0.3.md`, T2 | At most 75% at day 35 | The ± of the paper is a standard error: 70 ± 6%, so at most 83% |
+| 16 | `docs/translation-ledger.md`, I4 | Three laboratories agree on how fast the vessel closes | Three studies from two laboratories: Donners 2005 comes from the group of von der Thüsen 2001 |
+| 17 | `model/endothelium/growth.py` | The Donners group runs at 1,127 mg/dl | Its paper reports 813 ± 56 mg/dl. To change with the repairs (repair plan, row 15) |
+
+Donners 2005: https://doi.org/10.1111/j.1600-6143.2005.00821.x. Full text read; figures not seen.

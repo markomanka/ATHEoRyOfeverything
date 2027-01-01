@@ -4,6 +4,10 @@ Dated 1 January 2027, Marco Manca (drafted with Claude). **Written before any co
 `docs/translation-ledger.md` and `docs/corrections-2026-12-30.md`, and it is the amendment of the tests that
 `docs/roadmap.md` asks for ("When a test may change"). Names, lines and limits below are provisional until committed.
 
+**Corrected on 1 January 2027, after Donners 2005 was read in full and before any fit.** T2 was written with a limit of
+75%, from a ± taken for a standard deviation. The paper gives standard errors, so the limit is 83%. The paper was not on
+file; it is now, and T2 is scored. Decision 3 names both studies kept out of the fits.
+
 ## 1. Decisions taken here
 
 Each can be changed before this page is committed. After that, the lines are fixed before any fit is run.
@@ -13,8 +17,9 @@ Each can be changed before this page is committed. After that, the lines are fix
 2. **A value counts only while the vessel is less than three quarters closed**, in the data and in the run. Beyond that,
    turbulence, clotting and collapse decide, and none is in the model (`docs/heartbeat-and-growth.md`, section 11; ledger,
    I1). Later values are reported, not scored.
-3. **One laboratory calibrates, another tests.** The fits aim at Ding 2010, days 14 and 28. The course of
-   von der Thüsen 2001 is kept out of every fit and is test T1.
+3. **One laboratory calibrates, another tests.** The fits aim at Ding 2010, days 14 and 28. The two studies of
+   the other laboratory, von der Thüsen 2001 and Donners 2005, are kept out of every fit on purpose: they are tests T1
+   and T2.
 4. **Transfer tests are reported, not scored.** A test taken from another artery, species, device or genotype says what
    holds elsewhere. It does not decide between rules for the collar.
 5. **No fit frees more parameters than it has values.** Every fit reports both numbers.
@@ -39,6 +44,7 @@ Each can be changed before this page is committed. After that, the lines are fix
 | 12 | Nothing checks the step | One recorded fit is run at steps of 1 hour and 15 minutes on GitHub. Every scored value must agree within 2% | The check itself | Corrections, section 2 |
 | 13 | The fastest growth in the numbers scripts is 1,800 µm² per day | 1,700 to 4,100 (done with this plan: `model/volume/growth_rate_numbers.py`) | | Corrections, row 11 |
 | 14 | Reported by the audit, not yet checked | Checked first, then repaired: the step of the fit at a bound; lipid of smooth muscle with actin under M12a; what T17 counts; the 3D placement of endothelial cells; three scripts in `analysis/`; `pulsation_numbers.py` | Each gets a check that fails on the old code | Corrections, section 2 |
+| 15 | The Donners group runs at von der Thüsen's cholesterol, 1,127 mg/dl | At its own, 813 mg/dl | The table of groups is printed with every run | Donners 2005, Table 1 |
 
 Every value that enters the code is first a row of the register, with its source and status. That includes the values
 first read for the ledger.
@@ -57,6 +63,10 @@ Ding 2010 (https://doi.org/10.1152/ajpheart.00308.2009), 8 mice per time, upstre
 Eight values. The cholesterol of each group is the one its paper reports. The read-out of the lipid stain keeps its
 unknown share s, scanned from 0 to 1 and never fitted (ledger, H6).
 
+The stain shares come from Ding alone. Donners 2005 gives another course for macrophages: 36% of the plaque at week 5
+and 11% at week 9, with another antibody and at the section of maximal stenosis. The model's macrophage share at day 35
+is reported against it, not scored.
+
 ## 4. The tests from now on
 
 The old text of every test stays in its plan. Results will be reported against the old tests and against these.
@@ -66,6 +76,7 @@ The old text of every test stays in its plan. Results will be reported against t
 | Test | From now on | Source |
 | --- | --- | --- |
 | **T1** | The intima fills 6 to 66% of the space inside the lamina at day 21 (36%, ± 2 standard errors of 3 mice). It reaches three quarters after day 28 and by day 42 (51% at day 28 in Ding 2010; 85 ± 5% at day 42, whose lower bound is 79%). T21 is merged into this test | von der Thüsen 2001 (https://doi.org/10.1161/01.CIR.103.8.1164); ledger I4 |
+| **T2** | At day 35 the intima fills at most 83% of the space inside the lamina (70 ± 6% at the section of maximal stenosis, + 2 standard errors of 8 mice). One-sided: that section is at least as closed as the ring of the model | Donners 2005 (https://doi.org/10.1111/j.1600-6143.2005.00821.x); ledger I4 |
 | **T22** | As written: stained lipid inside the collar at most 0.10 of upstream at day 28 | Ledger H9 |
 | **T24** | As written, as shares of the space inside the lamina: without high lipid the intima stays below 1% in normal mice at day 14 and below 3% in LDLr−/− mice on chow at day 42 (2,000 and 5,000 of about 175,000 µm²) | Ledger B1, H9 |
 | **T28**, new | In the group whose collar is removed after one day, no lesion 56 days after surgery: intima below 3% of the space inside the lamina. It tests the return of the endothelium | Ding 2010; ledger G1 |
@@ -74,7 +85,6 @@ The old text of every test stays in its plan. Results will be reported against t
 
 | Test | From now on | Why not scored |
 | --- | --- | --- |
-| T2 | At day 35 the intima fills at most 75% of the space inside the lamina (70%, + 2 standard errors) | Donners 2005 (https://doi.org/10.1111/j.1600-6143.2005.00821.x) is not on file: site and fixation are to be read again. Then it can be scored |
 | T3 | Withdrawn for the collar, where flow upstream is now an input. Kept for a run with the cast | Transfer (ledger I5) |
 | T4 | Kept. It asks why the lesion stays near the device although shear is low along the whole vessel | One ring cannot show it; it waits for the 3D model (ledger I6) |
 | T5, T7, T14 | Stages mapped by the state of the lesion, not by the calendar | Transfer (ledger G8) |
@@ -88,7 +98,7 @@ The old text of every test stays in its plan. Results will be reported against t
 
 **Withdrawn:** T9 for the collar (ledger G10), T25 (B2), T26 (C2), T27 (E1).
 
-The criterion is smaller than before: four tests, all from the collar itself. That is what the collar's own data
+The criterion is smaller than before: five tests, all from the collar itself. That is what the collar's own data
 support. The ledger lists what would add to it ("What stays open").
 
 ## 5. What is run, in this order
@@ -115,8 +125,8 @@ Written before any code. Guesses, to be scored as they stand.
 
 ## 7. Before the code
 
-- The rows of the register for the values first read for the ledger.
-- Donners 2005 read again, if the paper is found; otherwise T2 stays a report.
+- The rows of the register for the values first read for the ledger: a first set was added on 1 January 2027; the
+  rest follow as they enter the code.
 
 ## 8. What this plan does not repair
 

@@ -1,6 +1,7 @@
 # Translation ledger: what each rule and test of milestone 0.3 rests on
 
-Dated 30 December 2026, Marco Manca (drafted with Claude). It reads the repository as it stood at commit `4c11d8c`.
+Dated 30 December 2026, Marco Manca (drafted with Claude). It reads the repository as it stood at commit `4c11d8c`. Rows I4 and I8 were corrected on
+1 January 2027, after Donners 2005 was read in full.
 
 **Why this page.** An outside audit of 28 December 2026 showed that several rules and tests of milestone 0.3 do not say what
 their sources say. The sources were sound; the translation into functions and tests was not. This ledger goes back, claim by
@@ -66,7 +67,7 @@ hand. Figures were looked at only where a row says so.
 | I1 | The lesion narrows the lumen and flow follows (M6) | Change: the one measured course runs the other way; flow is not set by the plaque alone |
 | I2 | Flow imposed as measured (M6b) | Keep as a sensitivity run: another device, and the collar's own velocities stay level |
 | I3 | Shear upstream after placement (0.38 of normal) | Open: it is the fall of the peak velocity; the mean is not reported |
-| I4 | Stenosis and lumen in other laboratories (T1, T2) | Change: both return as ratios, and three laboratories then lie on one course |
+| I4 | Stenosis and lumen in other laboratories (T1, T2) | Change: both return as ratios, and three studies from two laboratories then lie on one course |
 | I5 | Shear over time (T3) | Change: test the collar against the collar's own table; the cast is a transfer |
 | I6 | Pattern along the vessel (T4) | Keep as a transfer test; record what it shows: lesions do not sit where shear is lowest |
 | I7 | Stages within one run (T8) | Keep as a report; its thresholds are illustrative or human |
@@ -818,19 +819,25 @@ covered.
   - von der Thüsen 2001 (https://doi.org/10.1161/01.CIR.103.8.1164): male ApoE−/− mice, fixed by perfusion at 80 mmHg,
     frozen sections 0.5 mm upstream, 3 mice per time. Stenosis is the intima over the area inside the internal elastic
     lamina. Intima over media 2.96 ± 1.72 at week 6.
-  - Donners 2005 (https://doi.org/10.1111/j.1600-6143.2005.00821.x; from the register, the paper is not on file): control
-    ApoE−/− mice, section of maximal stenosis; plaque 58.5 ± 10.6 and lumen 24.6 ± 5.8 ×10³ µm² at week 5 (8 mice),
-    76.7 ± 9.8 and 7.5 ± 2.2 at week 9 (9 mice).
+  - Donners 2005 (https://doi.org/10.1111/j.1600-6143.2005.00821.x), from the same group and with the same method as
+    von der Thüsen 2001: male ApoE−/− mice on Western diet, controls carrying a pump of saline; fixed by perfusion in
+    situ, frozen sections, section of maximal stenosis. Plaque 58.5 ± 10.6 and lumen 24.6 ± 5.8 ×10³ µm² at week 5
+    (8 mice), 76.7 ± 9.8 and 7.5 ± 2.2 at week 9 (9 mice), mean ± standard error. Cholesterol 813 ± 56 mg/dl.
   - Ding 2010: the intima fills 13, 51 and 98% of the space inside the lamina at days 14, 28 and 56 (row E1).
-- **Follows.** As shares of the space inside the lamina, Donners' sections give 70% at week 5 and 91% at week 9 (computed
-  from the means). In order of time, from three laboratories: 13% (day 14), 36% (day 21), 51% (day 28), 70% (day 35), 85%
-  (day 42), 98% (day 56), 91% (day 63). The areas behind them differ about twofold between laboratories.
-- **Extrapolated.** Donners' site is the section of maximal stenosis, not 0.5 mm upstream. The first test plan treated
-  those sections as fixed without pressure, which the register does not record; if so, the lumen reads smaller than in
-  life and the shares are upper readings.
-- **Verdict.** Change. T1 and T2 return as shares of the space inside the lamina. On that scale the laboratories agree,
+- **Follows.** As shares of the space inside the lamina, Donners' sections give 70 ± 6% at week 5 and 91 ± 3% at week 9
+  (computed from the means and their standard errors; the paper prints 0.7 ± 0.1 and 0.9 ± 0.1). In order of time, from
+  three studies of two laboratories: 13% (day 14), 36% (day 21), 51% (day 28), 70% (day 35), 85%
+  (day 42), 98% (day 56), 91% (day 63). The areas behind them differ about twofold, even between the two studies of one group.
+- **Extrapolated.** Donners' site is the section of maximal stenosis, not 0.5 mm upstream. It is at least as closed as
+  that one, so its share is an upper reading for it.
+- **Verdict.** Change. T1 and T2 return as shares of the space inside the lamina. On that scale the studies agree,
   which the areas hid.
-- **Read.** von der Thüsen: methods and the results on size. Donners: not re-read.
+- **Read.** von der Thüsen: methods and the results on size. Donners: full text; figures not seen.
+- **Corrected on 1 January 2027**, after Donners 2005 was read in full. The first version took its values from the
+  register and said: three laboratories; sections perhaps fixed without pressure; shares without their error. The paper
+  also gives macrophages as 36% of the plaque at week 5 and 11% at week 9, a course opposite to Ding's 16% and 34% at
+  days 28 and 56 (another antibody, another site). The two laboratories agree on how fast the vessel closes, not on
+  what fills it.
 
 ### I5. Shear over time (T3)
 - **The test.** Shear over the lesion falls from week 5 to week 9 (Xing 2018): direction only.
@@ -869,7 +876,8 @@ covered.
 ### I8. What the fits aim at, and with what weight
 - **In the model.** Every fit minimises the logarithm of model over observed, each value with the same weight:
   von der Thüsen's intima at weeks 1, 3 and 6, and Ding's intima and stains at days 14 and 28, all as areas, in one vessel
-  of Ding's size. Cholesterol 1,127 mg/dl for von der Thüsen and 1,005 for Ding; Donners' group is given von der Thüsen's.
+  of Ding's size. Cholesterol 1,127 mg/dl for von der Thüsen and 1,005 for Ding; Donners' group is given von der Thüsen's
+  (its paper reports 813 mg/dl).
 - **Measured.**
   - von der Thüsen 2001: 0.07 ± 0.04, 0.34 ± 0.25 and 1.46 ± 0.46 ×10⁵ µm², mean ± SD of 3 mice.
   - Ding 2010: 21 ± 8, 75 ± 6 and 171 ± 12 ×10³ µm², mean ± SE of 8 mice. The stains are shares read from bars, ± 2 points.
@@ -906,7 +914,8 @@ covered.
   I6).
 - The vessel widens as the lesion grows (E2).
 - Entry of monocytes per area of lesion stays constant (G4).
-- Three laboratories agree on how fast the collared vessel closes, once it is read as a share of the vessel (I4).
+- Three studies from two laboratories agree on how fast the collared vessel closes, once it is read as a share of the
+  vessel (I4).
 
 **What stays open, and would need an experiment or a source.**
 
@@ -926,7 +935,7 @@ so they have no row. The requirements for BioDynaMo and abm-io (R1 to R15) are n
 they share with it, the growth rate of the intima, is corrected in `docs/corrections-2026-12-30.md`.
 
 Within sections G to I, taken from the register and not re-read for this ledger: Zhu 2009 (abstract only), Tacke 2007,
-Shankman 2015, Baetta 2007, Kijani 2017, Zhang 2018 and Zhou 2015 (collagen), Xu 2010, Donners 2005, Pedrigi 2016,
+Shankman 2015, Baetta 2007, Kijani 2017, Zhang 2018 and Zhou 2015 (collagen), Xu 2010, Pedrigi 2016,
 Glagov 1987, and the paper behind M2c.
 
 On file and not yet read: a review of smooth muscle plasticity (2013, https://doi.org/10.1161/CIRCRESAHA.112.281048),

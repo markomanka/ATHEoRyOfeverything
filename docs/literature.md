@@ -193,3 +193,18 @@ References, use and how far each was read: `docs/test-plan-0.3-muscle.md`, secti
 ## Translation ledger (30 December 2026)
 
 Every rule and test of milestone 0.3 against its sources, with DOIs and how far each was read: `docs/translation-ledger.md`.
+
+## Donners 2005 in full, and a clinical landscape (1 January 2027)
+
+- **Donners 2005** (https://doi.org/10.1111/j.1600-6143.2005.00821.x). Full text supplied by Marco; figures not seen. Collar in ApoE−/− mice, controls of a drug
+  study: the values of test T2, with fixation, statistic and cholesterol now in the register. Use:
+  `docs/translation-ledger.md`, I4; `docs/repair-plan-0.3.md`, T2.
+- **Bakhshi 2026** (https://doi.org/10.1016/j.jacadv.2026.103428). State-of-the-art review on the management of
+  multivessel coronary artery disease. Full text supplied by Marco; the central illustration not seen. No value enters
+  the register. Use: a map of the human end.
+  - What clinicians decide on: anatomical complexity, flow reserve across a lesion, plaque seen by intravascular imaging
+    or CT. A human model would have to produce these read-outs.
+  - Natural experiments on the wall: a mammary artery graft stays open in over 90% at 10 years, a vein graft in about
+    half; restenosis inside stents is a smooth muscle response to a device.
+  - Accelerators: diabetes, end-stage kidney disease, immunosuppression after transplant.
+  - Its outcomes are events (death, infarction, repeat procedures), not lesion size.
