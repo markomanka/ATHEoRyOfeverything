@@ -119,3 +119,7 @@ A repair plan, written and committed before any code: what holds LDL (a bound po
 closure that holds, a check of the step in the tests that run on GitHub, a vessel sized per study and compared through
 shares, weights that follow the data, one laboratory's course kept out of the fits as a test, and the amendments of the
 tests of section 3. Then the fits again, and the results against the old and the new tests.
+
+**Written on 1 January 2027:** `docs/repair-plan-0.3.md`. The numbers of row 11 are recomputed in
+`model/volume/growth_rate_numbers.py`, with dated amendments in `docs/heartbeat-and-growth.md` and
+`docs/pulsation-and-concentrations.md`.

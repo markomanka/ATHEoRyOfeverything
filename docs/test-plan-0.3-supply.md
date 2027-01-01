@@ -2,6 +2,9 @@
 
 > **Note of 30 December 2026.** The 440 mg/dl of M1s is our computation, not a number of Lewis 2023, and T25 is
 > withdrawn as a scored test (`docs/corrections-2026-12-30.md`, row 4 and section 3). The text below is left as written.
+>
+> **Amended on 1 January 2027.** How each test of this page is scored from now on, and which are withdrawn:
+> `docs/repair-plan-0.3.md`, section 4. Results will be reported against the old tests and the new.
 
 Dated 27 December 2026, Marco Manca (drafted with Claude). Written and
 committed before any code for these rules exists. Changes follow

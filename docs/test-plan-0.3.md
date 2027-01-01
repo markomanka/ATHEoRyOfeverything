@@ -3,6 +3,9 @@
 > **Note of 30 December 2026.** T1 and T2 return as shares of the vessel, T3 changes, and T9 is withdrawn for the collar
 > (`docs/corrections-2026-12-30.md`, section 3; `docs/translation-ledger.md`, I1 to I8). No test is scored differently
 > until its amendment is written. The text below is left as written.
+>
+> **Amended on 1 January 2027.** How each test of this page is scored from now on, and which are withdrawn:
+> `docs/repair-plan-0.3.md`, section 4. Results will be reported against the old tests and the new.
 
 Dated 26 December 2026, Marco Manca (drafted with Claude). Written and
 committed before any code for these switches exists and before any of the

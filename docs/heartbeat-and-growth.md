@@ -326,6 +326,31 @@ solutions in the same fits. **The test in 3D, set now:** the same growth, with t
 only at each exchange. Passed if at every exchange the intima differs by at most 2% and no cell by more than 5 µm from its
 position in the daily run. If it fails, the wall moves every day and only flow waits.
 
+## Amendment of 1 January 2027: growth rate, R2 and R3
+
+The growth rate behind sections 9 and 10 was that of the lipid stain (`docs/corrections-2026-12-30.md`, row 11). Recomputed:
+`model/volume/growth_rate_numbers.py`. Raised by the fork on 30 December 2026 and by abm-io on 1 January 2027.
+
+**Growth.** On sections the intima grows by 3,400 µm² per day (Ding 2010, days 28 to 56) and 5,300 (von der Thüsen 2001,
+weeks 3 to 6). Sections overstate life by 1.3 to 2 times: 1,700 to 4,100 µm² per day in life.
+
+| | At 1,800 (as written) | At 4,100 |
+| --- | --- | --- |
+| The surface moves in three days | 3.5 µm | 7.9 µm |
+| 3% of the lumen area is reached after | 3.3 days | 1.4 days |
+| The surface has then moved | 3.8 µm | 3.8 µm |
+
+**R3 gets its own trigger.** The wall takes a step when any point of the surface has moved 5 µm, or when the lumen area
+has changed by 3%, whichever comes first. The 3% rule alone keeps every point within 5 µm only up to a lumen radius of
+331 µm, and only if growth is even around the circumference: at 3%, a lesion on half the circumference moves the surface
+there by 7.6 µm, and one on a quarter by 15 µm. Three days alone no longer keep R3.
+
+**R2 stands, and one flow solution in a step is enough.** The 3% rule is relative to the lumen at the last solution, so
+the number of solutions depends only on how far the vessel closes. The run ends when three quarters of the lumen are
+gone (section 11): 46 solutions, the last ones 8.7 hours apart at the fastest growth. The step of one hour and the agreed
+order of a step stay as they are. Beyond that point the rule would ask for 128 solutions to 98% closed, one every
+40 minutes at the end; the run does not go there.
+
 ## What remains open
 
 - Pulse, mean, or rate of change as a driver of growth.

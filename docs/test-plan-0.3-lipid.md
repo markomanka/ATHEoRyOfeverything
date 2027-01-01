@@ -3,6 +3,9 @@
 > **Note of 30 December 2026.** T20 is a transfer from the rabbit, the read-out of the stain is a declared unknown, and
 > 0.023 per day is our computation (`docs/translation-ledger.md`, H3, H6 and H7). No test is scored differently until
 > its amendment is written. The text below is left as written.
+>
+> **Amended on 1 January 2027.** How each test of this page is scored from now on, and which are withdrawn:
+> `docs/repair-plan-0.3.md`, section 4. Results will be reported against the old tests and the new.
 
 Dated 26 December 2026, Marco Manca (drafted with Claude). Written and
 committed before any code for these rules exists and before any of the

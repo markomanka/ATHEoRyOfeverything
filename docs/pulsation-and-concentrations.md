@@ -256,6 +256,34 @@ And the heartbeat, being averaged (R11), never distorts it.
 
 **New tissue brings volume, not substance.** Amounts stay, free concentrations fall and diffusion refills them; held concentrations fall and stay low until something new is held.
 
+## Amendment of 1 January 2027: dilution by growth, and how often the grid is made again
+
+Recomputed after `docs/corrections-2026-12-30.md`, row 11: `model/volume/growth_rate_numbers.py`. Asked by the fork on
+30 December 2026 and by abm-io on 30 December 2026 and 1 January 2027.
+
+**Dilution by growth** is 3.0 to 6.8% a day, not 3%: the intima grows by 1,700 to 4,100 µm² per day in life. Between two
+flow solutions it stays at about 10%, because a solution is due at 3% of the lumen area, whatever the rate.
+
+**"The intima doubled three times between days 14 and 56" is the intima's figure**, not the lipid stain's: 21 to
+171 ×10³ µm² (Ding 2010), 3.0 doublings, 2.6 to 3.7 within the standard error of day 14. The lipid stain would give 5.8.
+
+**How often the grid is made again does not depend on the growth rate**, only on how many times the tissue doubles. From
+a healthy wall to the end of the run, when three quarters of the lumen are gone (computed on a ring):
+
+| Where the growth happens | Times the grid is made again |
+| --- | --- |
+| Spread through the intima | 7 (8 if the space inside the lamina doubles) |
+| In a layer 50, 40 or 30 µm deep under the surface | 7, 8, 9 |
+| In a layer 20 or 10 µm deep | 12, 20 |
+
+These are worst cases: all growth by division or swelling inside tissue. Cells that enter at the surface add tissue
+without stretching what is there. So "fewer than ten" holds for growth spread through the intima, or in a layer at least
+30 µm deep. Where the 3D model puts division is not decided (`docs/translation-ledger.md`, G6).
+
+**R15, made explicit.** The limit for held substances is the sum over the run, 5%. Each run counts how often its grid is
+made again and reports the sum; 0.5% each time is enough only while they are ten or fewer. With held substances off the
+grid, as R15 prefers, nothing rests on the count.
+
 ## 7. What would settle it
 
 A mouse carotid in a bath, fed from the lumen with LDL and with dextrans of 10 and 70 kDa, a few hours: steady pressure; the same mean with

@@ -3,6 +3,9 @@
 > **Note of 30 December 2026.** As written here, M1r raises the entry of LDL and leaves removal untouched: it is not
 > retention (`docs/corrections-2026-12-30.md`, row 3; `docs/translation-ledger.md`, A2). M13e stands in for a filler of
 > the early intima that is not identified (`docs/translation-ledger.md`, H3). The text below is left as written.
+>
+> **Amended on 1 January 2027.** How each test of this page is scored from now on, and which are withdrawn:
+> `docs/repair-plan-0.3.md`, section 4. Results will be reported against the old tests and the new.
 
 Dated 26 December 2026, Marco Manca (drafted with Claude). Written and
 committed before any code for these rules exists. Changes follow

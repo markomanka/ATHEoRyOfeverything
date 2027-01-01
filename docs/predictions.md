@@ -170,3 +170,13 @@ Outcomes: none yet.
 
 Suspended on 30 December 2026, before any code: T26, T27 and the formula of M11p are withdrawn
 (`docs/corrections-2026-12-30.md`). These predictions stay without outcome until the part is planned again.
+
+## Milestone 0.3, repair plan
+
+Status: 1 January 2027, Marco Manca. P-03-56 to P-03-60 are written in
+`docs/repair-plan-0.3.md` before any code; that file is the record. In short:
+sites that fill do not close the vessel in time unless lesions add sites or entry rises; the repairs alone
+change the intima little and the lipid outside cells much; the lag hardly matters; bounded division needs
+recruitment by macrophages; fewer than half of the new fits pass T1.
+
+Outcomes: none yet.
