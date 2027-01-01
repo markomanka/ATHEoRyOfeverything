@@ -19,16 +19,27 @@ A0 = np.pi * ((R + T_INTIMA) ** 2 - R ** 2)
 FAST = VDT / LIFE[0]
 
 
-def remakes(depth, stop, lamina=1.0):
-    """Times a voxel doubles while the intima grows from healthy to `stop` of the space inside the lamina,
-    if all growth is division or swelling within `depth` under the surface. Worst case: entry at the surface stretches nothing."""
-    riel = (R + T_INTIMA) * np.sqrt(lamina)
-    a, n, end = A0, 0.0, stop * np.pi * riel ** 2
-    while a < end:
-        r = np.sqrt(max(riel ** 2 - a / np.pi, 0.0))
-        n += 1.0 / (np.pi * ((r + min(depth, riel - r)) ** 2 - r ** 2)) / np.log(2)
-        a += 1.0
-    return n
+def remakes(depth, stop, widen=1.0, gradual=True):
+    """Times the grid is made again while the intima grows from healthy to `stop`, followed at the surface, where it is worst:
+    a voxel has doubled its volume, or one side is twice as stretched as another. All growth is division or swelling within
+    `depth` under the surface (entry at the surface stretches nothing). `widen`: final over healthy space inside the lamina,
+    reached along with the lesion or, if not `gradual`, from the start. No stretch along the vessel.
+    Returns the number of new grids, and how many of them the doubling of volume alone would have called for."""
+    def count(stretch):
+        a, grow, n, last = A0, 1.0, 0, None
+        space0 = np.pi * (R + T_INTIMA) ** 2
+        end = A0 + stop * LUMEN if widen == 1.0 else stop * widen * space0
+        while a < end:
+            space = space0 * (1 + (widen - 1) * (min((a - A0) / (end - A0), 1.0) if gradual else 1.0))
+            riel, r = np.sqrt(space / np.pi), np.sqrt((space - a) / np.pi)
+            last = last or r
+            around, along = r / last, grow / (r / last)
+            if grow >= 2 or (stretch and max(around, along, 1.0) / min(around, along, 1.0) >= 2):
+                n, grow, last = n + 1, 1.0, r
+            grow *= 1 + 0.5 / (np.pi * ((r + min(depth, riel - r)) ** 2 - r ** 2))
+            a += 0.5
+        return n
+    return count(True), count(False)
 
 
 if __name__ == "__main__":
@@ -48,9 +59,10 @@ if __name__ == "__main__":
         gap = 24 * 0.03 * (1 - stop) * LUMEN / FAST
         print(f"  to {100 * stop:.0f}% closed: {np.log(1 - stop) / np.log(0.97):.0f} solutions; at the end one every {gap:.1f} hours at {FAST:.0f}")
     print(f"  one hour of growth at {FAST:.0f} equals 3% of the lumen when {100 * (1 - FAST / 24 / 0.03 / LUMEN):.1f}% is closed")
-    print("Times the grid of the substances is made again (a voxel has doubled)")
+    print("Times the grid of the substances is made again (a voxel has doubled, or one side is twice as stretched as another)")
     print(f"  Ding, intima, days 14 to 56: {np.log2(171 / 21):.1f} doublings ({np.log2(171 / 29):.1f} to {np.log2(171 / 13):.1f} within the standard error of day 14); lipid stain {np.log2(0.42 * 171 / (0.06 * 21)):.1f}")
-    for stop in (END, 0.98):
-        row = ", ".join(f"{'all' if d > 1e8 else f'{d:.0f} um'}: {remakes(d, stop):.1f}" for d in (1e9, 50, 40, 30, 20, 10))
-        print(f"  healthy wall to {100 * stop:.0f}% closed, by depth of the growing layer: {row}")
-    print(f"  the same with the space inside the lamina doubled, growth throughout: {remakes(1e9, END, 2.0):.1f} and {remakes(1e9, 0.98, 2.0):.1f}")
+    for d in (1e9, 50, 40, 39, 30, 20, 10):
+        n, v = remakes(d, END)
+        print(f"  healthy wall to three quarters closed, growth {'throughout' if d > 1e8 else f'within {d:.0f} um'}: {n} (by volume alone {v})")
+    print(f"  the space inside the lamina doubled, growth throughout: {remakes(1e9, END, 2.0)[0]} if it widens with the lesion, "
+          f"{remakes(1e9, END, 2.0, False)[0]} if from the start")

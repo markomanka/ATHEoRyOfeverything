@@ -132,5 +132,6 @@ tests of section 3. Then the fits again, and the results against the old and the
 | 15 | `docs/repair-plan-0.3.md`, T2 | At most 75% at day 35 | The ± of the paper is a standard error: 70 ± 6%, so at most 83% |
 | 16 | `docs/translation-ledger.md`, I4 | Three laboratories agree on how fast the vessel closes | Three studies from two laboratories: Donners 2005 comes from the group of von der Thüsen 2001 |
 | 17 | `model/endothelium/growth.py` | The Donners group runs at 1,127 mg/dl | Its paper reports 813 ± 56 mg/dl. To change with the repairs (repair plan, row 15) |
+| 18 | `docs/pulsation-and-concentrations.md`, amendment of 1 January 2027; `model/volume/growth_rate_numbers.py` | The grid is made again 7 times; fewer than ten in a layer at least 30 µm deep | The stretch rule was left out: 8 times, and at least 40 µm. Found by the fork, confirmed by abm-io |
 
 Donners 2005: https://doi.org/10.1111/j.1600-6143.2005.00821.x. Full text read; figures not seen.

@@ -345,6 +345,11 @@ has changed by 3%, whichever comes first. The 3% rule alone keeps every point wi
 331 µm, and only if growth is even around the circumference: at 3%, a lesion on half the circumference moves the surface
 there by 7.6 µm, and one on a quarter by 15 µm. Three days alone no longer keep R3.
 
+The trigger of 5 µm moves the wall only. Flow is solved again at 3% of the lumen area or after three days. Whenever flow is
+due, for either reason, the wall first takes all the growth waiting, then flow is solved. So a lesion on a quarter of the
+circumference takes four moves of the wall per flow solution at a lumen radius of 251 µm, and fewer as the lumen narrows.
+(Made explicit later on 1 January 2027, for the fork and abm-io.)
+
 **R2 stands, and one flow solution in a step is enough.** The 3% rule is relative to the lumen at the last solution, so
 the number of solutions depends only on how far the vessel closes. The run ends when three quarters of the lumen are
 gone (section 11): 46 solutions, the last ones 8.7 hours apart at the fastest growth. The step of one hour and the agreed

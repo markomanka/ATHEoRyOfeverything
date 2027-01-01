@@ -267,18 +267,23 @@ flow solutions it stays at about 10%, because a solution is due at 3% of the lum
 **"The intima doubled three times between days 14 and 56" is the intima's figure**, not the lipid stain's: 21 to
 171 ×10³ µm² (Ding 2010), 3.0 doublings, 2.6 to 3.7 within the standard error of day 14. The lipid stain would give 5.8.
 
-**How often the grid is made again does not depend on the growth rate**, only on how many times the tissue doubles. From
-a healthy wall to the end of the run, when three quarters of the lumen are gone (computed on a ring):
+**How often the grid is made again does not depend on the growth rate**, only on how many times the tissue doubles and how far
+the surface moves inward. From a healthy wall to the end of the run, when three quarters of the lumen are gone (computed on a ring):
 
 | Where the growth happens | Times the grid is made again |
 | --- | --- |
-| Spread through the intima | 7 (8 if the space inside the lamina doubles) |
-| In a layer 50, 40 or 30 µm deep under the surface | 7, 8, 9 |
-| In a layer 20 or 10 µm deep | 12, 20 |
+| Spread through the intima | 8 (8 or 9 if the space inside the lamina doubles: along with the lesion, or from the start) |
+| In a layer 50, 40 or 30 µm deep under the surface | 9, 9, 11 |
+| In a layer 20 or 10 µm deep | 13, 21 |
+
+**Corrected later on 1 January 2027, after the fork.** The first counts (7 and 8; 7, 8, 9; 12, 20) used the doubling of
+volume alone. The stretch rule of section 6 always comes first at the surface: as it moves inward a voxel there shortens
+around the circumference while it thickens along the radius. The fork and abm-io find the same counts by their own
+calculations.
 
 These are worst cases: all growth by division or swelling inside tissue. Cells that enter at the surface add tissue
 without stretching what is there. So "fewer than ten" holds for growth spread through the intima, or in a layer at least
-30 µm deep. Where the 3D model puts division is not decided (`docs/translation-ledger.md`, G6).
+40 µm deep (at 39 it is ten). An uneven lesion also shears the grid and may need more. Where the 3D model puts division is not decided (`docs/translation-ledger.md`, G6).
 
 **R15, made explicit.** The limit for held substances is the sum over the run, 5%. Each run counts how often its grid is
 made again and reports the sum; 0.5% each time is enough only while they are ten or fewer. With held substances off the
