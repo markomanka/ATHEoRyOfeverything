@@ -131,7 +131,7 @@ inline const std::string& RegionNameOf(int region) {
 }
 
 // Initial cells in a label volume: uniform positions, kept where the region
-// holds tissue, typed by the region's mix. Same mix as
+// holds tissue, typed by the region's mix, and an endothelial sheet on the lumen. Same mix as
 // model/volume/sample_cells.py; densities and mix are ASSUMPTIONS.
 inline std::vector<atheory::PlacedCell> PlaceCellsInVolume(const atheory::LabelVolume& v,
                                                            double density_per_mm3,
@@ -143,7 +143,6 @@ inline std::vector<atheory::PlacedCell> PlaceCellsInVolume(const atheory::LabelV
       {"cap", plaque}, {"shoulder_left", plaque}, {"shoulder_right", plaque},
       {"shoulder_upstream", plaque}, {"shoulder_downstream", plaque},
       {"plaque_base", plaque}, {"plaque_fibrous", plaque},
-      {"plaque_free_wall", {{CellType::kEndothelial, 1.0}}},
       {"media", {{CellType::kSmoothMuscle, 1.0}}},
       {"adventitia", {{CellType::kFibroblast, 0.9}, {CellType::kMacrophage, 0.1}}}};
   std::vector<std::vector<std::pair<CellType, double>>> by_index(v.Regions().size());
@@ -151,13 +150,15 @@ inline std::vector<atheory::PlacedCell> PlaceCellsInVolume(const atheory::LabelV
     auto it = mix.find(v.Regions()[i]);
     if (it != mix.end()) by_index[i] = it->second;
   }
+  // Endothelium: a sheet on the lumen surface, not a share of a volume thinner than a voxel (repaired 2 January 2027).
+  std::vector<atheory::PlacedCell> out;
+  for (const auto& p : v.LumenSurface()) out.push_back({CellType::kEndothelial, p.x, p.y, p.z});
   double x0, x1, y0, y1, z0, z1;
   v.Bounds(&x0, &x1, &y0, &y1, &z0, &z1);
   std::mt19937_64 rng(seed);
   std::uniform_real_distribution<double> ux(x0, x1), uy(y0, y1), uz(z0, z1), u01(0, 1);
   std::poisson_distribution<long> npois(density_per_mm3 * (x1 - x0) * (y1 - y0) * (z1 - z0) * 1e-9);
   long n = npois(rng);
-  std::vector<atheory::PlacedCell> out;
   for (long i = 0; i < n; i++) {
     double x = ux(rng), y = uy(rng), z = uz(rng);
     const auto& m = by_index[v.Label(x, y, z)];

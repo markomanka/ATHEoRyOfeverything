@@ -79,6 +79,12 @@ and division that need lipid M7f, M8f; early cells without actin M12e) against
 `docs/test-plan-0.3-supply.md`; about four minutes. `--checks`, `--fit all` (about 25 minutes on
 one core) and `--variants` (about 14) as above. Results: `docs/results-0.3-supply.md`.
 
+    python model/endothelium/test_repair.py
+
+guards every repair of 2 January 2027 (`docs/repairs-0.3.md`) and reads the tests as they are scored from now on
+(`docs/repair-plan-0.3.md`, section 4) on two examples; under a minute. The recorded fits of parts one to six belong to
+commit `ecc1d88`; the files above read them with the repaired code and say how many no longer give their recorded misfit.
+
 Limits: shear is a steady Poiseuille estimate, the same all around the lumen
 and blind to the jet and recirculation downstream of the collar, so downstream
 equals upstream. A "predicted lesion" means lipid accumulating under an

@@ -12,8 +12,32 @@ import generate_volume as gv
 PLAQUE_MIX = {"smooth_muscle": 0.50, "macrophage": 0.205, "t_cell": 0.295}  # atlas ratio + assumption
 MIX = {r: PLAQUE_MIX for r in ["cap", "shoulder_left", "shoulder_right", "shoulder_upstream",
                                "shoulder_downstream", "plaque_base", "plaque_fibrous"]}
-MIX.update({"plaque_free_wall": {"endothelial": 1.0}, "media": {"smooth_muscle": 1.0},
+MIX.update({"media": {"smooth_muscle": 1.0},
             "adventitia": {"fibroblast": 0.9, "macrophage": 0.1}})
+
+
+def surface(labels, meta, ring_um=40.0, around=98):
+    """Endothelium: one point per cell on the lumen surface, just inside the tissue; the same number of cells in every
+    ring, as in model/endothelium/endothelium.py. Same rule as LumenSurface in label_volume.h."""
+    v = meta["voxel_um"]
+    z0, x0, y0 = meta["origin_um"]
+    nz, nx, ny = labels.shape
+    lumen = gv.R["lumen"]
+    t = (np.arange(around) + 0.5) * 2 * np.pi / around
+    r = np.arange(0, (nx + ny) * v / 2, v / 10)
+    out = []
+    for z in np.arange(z0 + ring_um / 2, z0 + nz * v, ring_um):
+        ix, iy = np.nonzero(labels[int((z - z0) // v)] == lumen)
+        if not ix.size:
+            continue
+        cx, cy = x0 + (ix.mean() + 0.5) * v, y0 + (iy.mean() + 0.5) * v
+        X, Y = cx + np.outer(np.cos(t), r), cy + np.outer(np.sin(t), r)
+        lab = gv.lookup(labels, meta, X.ravel(), Y.ravel(), np.full(X.size, z)).reshape(X.shape)
+        j = (lab != lumen).argmax(axis=1)
+        k = np.arange(around)
+        keep = lab[k, j] != gv.R["outside"]
+        out.append(np.column_stack([X[k, j], Y[k, j], np.full(around, z)])[keep])
+    return np.concatenate(out)
 
 
 def sample(path, density_per_mm3=90000, seed=1):
@@ -39,9 +63,12 @@ def sample(path, density_per_mm3=90000, seed=1):
             types[pick] = t
             acc += share
     keep = types != ""
-    return pd.DataFrame({"cell_id": np.arange(keep.sum()), "cell_type": types[keep],
-                         "x_um": x[keep].round(2), "y_um": y[keep].round(2), "z_um": z[keep].round(2),
-                         "region": names[keep]})
+    e = surface(labels, meta)
+    on = np.array(gv.REGIONS)[gv.lookup(labels, meta, e[:, 0], e[:, 1], e[:, 2])]
+    types = np.concatenate([np.full(len(e), "endothelial", dtype=object), types[keep]])
+    xyz = np.vstack([e, np.column_stack([x[keep], y[keep], z[keep]])])
+    return pd.DataFrame({"cell_id": np.arange(len(types)), "cell_type": types, "x_um": xyz[:, 0].round(3),
+                         "y_um": xyz[:, 1].round(3), "z_um": xyz[:, 2].round(2), "region": np.concatenate([on, names[keep]])})
 
 
 def main():

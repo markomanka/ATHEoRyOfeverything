@@ -18,7 +18,8 @@ M0: each cell has a shear activation a and a second activation b, both in [0, 1]
     target of a A(s) = max(0, (h(s) - h(1)) / (1 - h(1))),  h(s) = 1 / (1 + (s / s_half)^n)
                 so A(1) = 0, A(0) = 1 and A = 0 for shear above baseline
     target of b e in [0, 1]: other drive (IL-1, crystals, danger signals; M2, F2)
-    lag         a cell responds only after lag_h hours of continuous drive
+    lag         none by default. With lag_h > 0 a cell responds only after that many
+                hours of continuous drive (the old rule; docs/repair-plan-0.3.md, row 5)
     kinetics    a and b move to their targets with tau_on_h, back with tau_off_h
 Outputs: CCL2 proportional to a; adhesion molecules to 1 - (1 - a)(1 - b);
 eNOS to 1 - a. The other drive raises adhesion but not CCL2: blocking the
@@ -41,16 +42,36 @@ import shear  # noqa: E402
 
 @dataclass
 class M0Params:
-    s_half: float = 0.7        # ASSUMPTION: half-activation between 0.38 and 1
-    steepness: float = 4.0     # ASSUMPTION
-    lag_h: float = 24.0        # MISREAD, kept until the repair: Ding 2010 measured nothing at day 1 (docs/corrections-2026-12-30.md, row 2)
-    tau_on_h: float = 24.0     # CALIBRATED with the lag above: MCP-1 46% at day 2, 72% at day 7 (Ding 2010)
+    # REPAIRED 2 January 2027 (docs/repair-plan-0.3.md, rows 5 and 6). MCP-1 upstream 46% at day 2 and 72% at
+    # day 7 (Ding 2010) fit a rise without lag: time constant 2.1 days, plateau 75%. Two values fix two numbers,
+    # so nothing is left to test. The share of positive cells is read as the activation of the average cell.
+    s_half: float = 0.5082     # set so that activation is 0.746 at the collar's shear, for the steepness below (half_for)
+    steepness: float = 4.0     # ASSUMPTION: one level of low shear was measured; scan with M0Params.curve(steepness)
+    lag_h: float = 0.0         # no lag: Ding's "1-day group" was examined 56 days after surgery, not at day 1
+    tau_on_h: float = 50.2     # CALIBRATED: 2.09 days
     tau_off_h: float = 48.0    # ASSUMPTION
     drive_threshold: float = 0.05   # ASSUMPTION: drive below this does not start the lag clock
-    # Read-out: MCP-1 positive share of the intima = ccl2_scale * a.
-    # CALIBRATED on the same data (plateau 72.6% at shear 0.38), not a test.
-    ccl2_scale: float = 0.80
+    ccl2_scale: float = 1.0    # MCP-1 positive share of the intima = ccl2_scale * a
     dt_h: float = 1.0
+
+    @classmethod
+    def curve(cls, steepness, **kw):
+        """Another shape between normal shear and the collar's, with the same activation at the collar's."""
+        return cls(s_half=half_for(steepness), steepness=steepness, **kw)
+
+
+PLATEAU = 0.746                # activation at the collar's shear (Ding 2010, two points, no lag)
+
+
+def half_for(steepness, plateau=PLATEAU):
+    """s_half at which activation is `plateau` at the collar's shear (bisection)."""
+    lo, hi = 0.05, 20.0
+    for _ in range(80):
+        mid = np.sqrt(lo * hi)
+        lo, hi = (mid, hi) if target(shear.FLOW_FACTOR_COLLAR, M0Params(s_half=mid, steepness=steepness)) < plateau else (lo, mid)
+    if hi >= 19.99:
+        raise ValueError(f"no s_half gives {plateau} at the collar's shear with steepness {steepness}")
+    return float(mid)
 
 
 @dataclass
@@ -116,10 +137,13 @@ def target(s, p):
 
 
 def follow(state, clock, drive, p):
-    """Lagged first-order approach of a state to its drive. Returns state, clock."""
+    """First-order approach of a state to its drive, after lag_h hours of drive if lag_h > 0. The clock never
+    runs past the lag, so a second stimulus meets the same lag as the first. Returns state, clock."""
+    if p.lag_h <= 0:
+        tau = np.where(drive > state, p.tau_on_h, p.tau_off_h)
+        return state + (drive - state) * (1.0 - np.exp(-p.dt_h / tau)), clock
     driven = drive > p.drive_threshold
-    # KNOWN DEFECT, not repaired (docs/corrections-2026-12-30.md, section 2): the clock has no upper bound.
-    clock = np.where(driven, clock + p.dt_h, np.maximum(0.0, clock - p.dt_h))
+    clock = np.where(driven, np.minimum(clock + p.dt_h, p.lag_h + p.dt_h), np.maximum(0.0, clock - p.dt_h))
     goal = np.where(clock > p.lag_h, drive, 0.0)
     tau = np.where(goal > state, p.tau_on_h, p.tau_off_h)
     return state + (goal - state) * (1.0 - np.exp(-p.dt_h / tau)), clock

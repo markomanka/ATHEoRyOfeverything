@@ -67,9 +67,11 @@ def code_checks():
     h = g.run(g.params(k_entry=0.01, uptake=0.0), S(f1_per_day=LOW), "vdt", 56, (30, 56), only_ring=True, stop_entry_from_d=28)
     left = h[56]["X"][0, 0] / h[30]["count"][0, 0]
     check(abs(left / np.exp(-LOW * 26) - 1) < 0.06, f"with entry stopped, macrophages fall at the loss rate ({1 - left:.0%} in 26 days)")
-    full = g.run(g.params(k_entry=0.02, g8_per_day=0.3), S(m8=True, occlusion=True), "vdt", 63, (63,), **kw)[63]
-    lam = np.pi * 251.0 ** 2
-    check(0.97 * lam < full["area"][0, 0] < 1.03 * lam, "growth stops when the lumen is closed")
+    full = g.run(g.params(k_entry=0.02, g8_per_day=0.3), S(m8=True, occlusion=True, f1_per_day=LOW), "vdt", 63, tuple(range(1, 64)), **kw)
+    shut = [d for d in full if full[d]["closed"][0, 0]]
+    check(shut and shut == list(range(shut[0], 64)) and full[shut[0]]["entered"][0, 0] == full[63]["entered"][0, 0] and
+          full[shut[0]]["divided"][0, 0] == full[63]["divided"][0, 0] and max(full[d]["stenosis"][0, 0] for d in full) <= 1.0,
+          f"once closed (day {shut[0] if shut else '-'}), closed: nothing enters or divides afterwards, although cells go on dying")
     bad = [n for n, sw in RUNS.items() for r in [g.run(P, sw, "vdt", 63, (63,), stride=5 if sw.m6 else 1, only_ring=not sw.m6)[63]]
            if not all(np.isfinite(r[k]).all() and (r[k] >= 0).all() for k in ("L", "M", "X", "Q", "area"))]
     check(not bad, f"every run stays finite and non-negative over 9 weeks {bad or ''}")
@@ -206,8 +208,7 @@ def read_map():
         sw = S(occlusion=True, m7=True, m8=True, m10=True, **MAP_LOSS[loss])
         some = rows[::37]
         obj = (g.residuals_brake(np.array([x["params"] for x in some]), sw) ** 2).sum(axis=1)
-        if np.abs(obj - [x["objective"] for x in some]).max() > 0.02:
-            check(False, f"recorded map '{name}': objectives do not reproduce")
+        g.recorded(f"recorded map '{name}'", float(np.abs(obj - [x["objective"] for x in some]).max()), 0.0)
 
 
 def fmt(x):
@@ -232,8 +233,7 @@ def main():
             rec = fits[name]["fits"][str(u)]
             P = np.array(rec["params"])
             obj = float((g.residuals_brake(P[None, :], sw) ** 2).sum())
-            if abs(obj - rec["objective"]) > 0.02:
-                check(False, f"recorded fit of '{name}', uptake {u}: objective {obj:.4f}, recorded {rec['objective']}")
+            g.recorded(f"recorded fit of '{name}', uptake {u}", obj, rec["objective"])
             rows = evaluate(P, sw)
             free = {n: float(P[g.NAMES.index(n)]) for n in g.free_names(sw)}
             print(f"\n{name}, uptake {u}: objective {obj:.3f}; " + ", ".join(f"{k} {x:.3g}" for k, x in free.items()))
@@ -261,6 +261,7 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=1))
     print(f"\nwritten: {out}")
+    g.print_recorded()
     if fails:
         print(f"{len(fails)} code check(s) failed")
         sys.exit(1)

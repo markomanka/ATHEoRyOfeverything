@@ -195,8 +195,7 @@ def main():
         for key, rec in fits[name].items():
             P = np.array(rec["params"])[None]
             obj, share = objective(P, sw)
-            if abs(obj - rec["objective"]) > 0.02:
-                check(False, f"recorded fit of '{name}' ({key}): objective {obj:.4f}, recorded {rec['objective']}")
+            g.recorded(f"recorded fit of '{name}' ({key})", obj, rec["objective"])
             rows = evaluate(P, sw)
             table.append((name, key, obj, w.verdicts(rows), rows, share))
             report[f"{name} ({key})"] = tr.as_json(obj, rows)
@@ -222,8 +221,7 @@ def main():
     for v, (sw, fx, s) in variants(name, key).items():
         P = np.array(rec["variants"][v]["params"])[None]
         o, _ = objective(P, sw, s)
-        if abs(o - rec["variants"][v]["objective"]) > 0.02:
-            check(False, f"recorded variant '{v}' does not reproduce")
+        g.recorded(f"recorded variant '{v}'", o, rec["variants"][v]["objective"])
         rows = evaluate(P, sw, s)
         report[f"variant: {v}"] = tr.as_json(o, rows)
         print(f"{v:38s}{o:7.2f}  {summary(w.verdicts(rows))}")
@@ -231,6 +229,7 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=1))
     print(f"\nwritten: {out}")
+    g.print_recorded()
     if fails:
         print(f"{len(fails)} code check(s) failed")
         sys.exit(1)

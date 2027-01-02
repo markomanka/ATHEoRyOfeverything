@@ -41,7 +41,7 @@ rule.
 | M1r, M11d, M13e, M7s | M1r: low shear raises retention of LDL, not entry; M11d: smooth muscle enters only where lipid accumulates; M13e: early matrix from the media; M7s: recruitment as a switch | Python reference written and tested (`docs/results-0.3-retention.md`). M1r and M11d adopted as working rules, M1 and M11a kept as switches; M13e not adopted |
 | M1p, M1h, M1s, M7f, M8f, M12e | M1p: entry of LDL rises with the lesion; M1h: holding of LDL rises with the lesion; M1s: a limit on holding, lost with the lesion; M7f, M8f: lesional recruitment and division only where lipid accumulates; M12e: a share of smooth muscle arrives without actin | Python reference written and tested (`docs/results-0.3-supply.md`). M1p, M7f and M8f adopted as working rules; M1h, M1s and M12e kept as switches, off |
 | M11p, M11i, M11s | M11p: smooth muscle grows with plasma lipid; M11i: with inflammation, measured by the macrophages of the lesion; M11s: it divides near the surface | Provisional; test plan dated 28 December 2026 (`docs/test-plan-0.3-muscle.md`) |
-| M1b, M14 | M1b: LDL binds to sites that fill, in place of M1r as coded; M14: the space inside the lamina widens with the lesion. Test T28: no lesion after a collar removed at one day | Provisional; repair plan dated 1 January 2027 (`docs/repair-plan-0.3.md`) |
+| M1b, M14 | M1b: LDL binds to sites that fill, in place of M1r as coded; M14: the space inside the lamina widens with the lesion. Test T28: no lesion after a collar removed at one day | Provisional; repair plan dated 1 January 2027 (`docs/repair-plan-0.3.md`); in `growth.py` since 2 January 2027, off by default |
 
 ## Why the switches were renamed
 

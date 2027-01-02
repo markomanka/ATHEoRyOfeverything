@@ -250,8 +250,7 @@ def main():
         for key, rec in fits[name].items():
             P = np.array(rec["params"])[None]
             obj = float((g.residuals_wall(P, sw) ** 2).sum())
-            if abs(obj - rec["objective"]) > 0.02:
-                check(False, f"recorded fit of '{name}' ({key}): objective {obj:.4f}, recorded {rec['objective']}")
+            g.recorded(f"recorded fit of '{name}' ({key})", obj, rec["objective"])
             rows = evaluate(P, sw)
             report[f"{name} ({key})"] = dict(objective=round(obj, 4), rows=[
                 dict(test=i, item=it, model=m if isinstance(m, str) else float(f"{float(m):.4g}"), observed=o, passed=None if p is None else bool(p)) for i, it, m, o, p in rows])
@@ -273,8 +272,7 @@ def main():
     for name, (sw, fx, opt) in variants().items():
         P = np.array(ex[name]["params"])[None]
         r = res_fun(opt)(P, sw)[0]
-        if abs(float((r ** 2).sum()) - ex[name]["objective"]) > 0.02:
-            check(False, f"recorded variant '{name}' does not reproduce")
+        g.recorded(f"recorded variant '{name}'", float((r ** 2).sum()), ex[name]["objective"])
         vd = verdicts(evaluate(P, sw, **{k: v for k, v in opt.items() if k != "cells_only"}))
         if opt.get("cells_only"):
             vd["cal"] = bool(np.abs(r).max() <= np.log(1.5))
@@ -289,6 +287,7 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=1))
     print(f"\nwritten: {out}")
+    g.print_recorded()
     if fails:
         print(f"{len(fails)} code check(s) failed")
         sys.exit(1)

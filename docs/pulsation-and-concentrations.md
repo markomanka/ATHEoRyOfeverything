@@ -77,6 +77,9 @@ point only: where the outside concentration is applied.
 | 7%, 10 kDa | 1.15 | 1.10 | 1.00 |
 | 9%, 70 kDa | 14 | 12.8 | 0.5 |
 
+(2 January 2027: with the hindrance factor defined as D / D0 in every part of the script, the third column reads 2.7, 3.5, 1.1
+and 12.9. Nothing else changes. `docs/repairs-0.3.md`, section 2.)
+
 (Values below 1: not yet full after 40 hours. Without loading the last column would be the same.)
 
 - **With the edge fixed in space**, as published, theory and experiment agree fairly well.

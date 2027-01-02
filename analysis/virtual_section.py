@@ -39,15 +39,17 @@ def section_positions(start, stop, every, protocol="in_vivo"):
 
 
 def cut(cells, labels, meta, z_positions, thickness=10.0, protocol="in_vivo"):
-    """thickness: in vivo micrometres around the plane within which a cell
-    centre counts as being in the section (one cell diameter by default)."""
+    """thickness: of the cut, in slide micrometres (repaired 2 January 2027: it
+    was read as in vivo). Tissue that has shortened along the vessel puts more
+    of it into the same cut: thickness / axial_factor in vivo micrometres."""
     pr = df.PROTOCOLS[protocol]
+    slab = thickness / pr.axial_factor
     v = meta["voxel_um"]
     z0, x0, y0 = meta["origin_um"]
     nz, nx, ny = labels.shape
     out = []
     for k, zc in enumerate(z_positions):
-        sec = cells[(cells.z_um - zc).abs() <= thickness / 2].copy()
+        sec = cells[(cells.z_um - zc).abs() <= slab / 2].copy()
         iz = int(np.floor((zc - z0) / v))
         if sec.empty or not 0 <= iz < nz:
             continue
@@ -98,7 +100,7 @@ def main():
     ap.add_argument("--from", dest="start", type=float, required=True, help="in vivo um along the vessel")
     ap.add_argument("--to", dest="stop", type=float, required=True, help="in vivo um along the vessel")
     ap.add_argument("--every", type=float, default=100.0, help="slide um between sections (100 as in Daissormont 2011)")
-    ap.add_argument("--thickness", type=float, default=10.0, help="in vivo um: keep cells within half of this of the plane")
+    ap.add_argument("--thickness", type=float, default=10.0, help="slide um: thickness of the cut")
     ap.add_argument("--protocol", choices=sorted(df.PROTOCOLS), default="in_vivo")
     ap.add_argument("--out", default="sections.csv")
     a = ap.parse_args()

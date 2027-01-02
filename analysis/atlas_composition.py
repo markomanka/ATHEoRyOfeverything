@@ -48,6 +48,10 @@ def main():
         # Whole-tissue composition: unsorted samples only.
         "composition_unsorted_carotid":
             per_donor_shares(unsorted, "cell_type_level1", 1),
+        # The same without the three donors of fewer than 100 cells, whose shares are the least certain. The register keeps
+        # the table above; this one shows how much the choice matters (T cells 27.4 instead of 29.0%).
+        "composition_unsorted_carotid_100_cells":
+            per_donor_shares(unsorted, "cell_type_level1", 100),
         # Macrophage subsets: all carotid samples (immune sorting does not
         # change proportions within the lineage); donors with >= 100 macrophages.
         "macrophage_subsets_carotid":

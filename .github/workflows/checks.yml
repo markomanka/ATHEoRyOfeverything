@@ -96,6 +96,9 @@ jobs:
       - name: Milestone 0.3, sixth part, the supply of lipid (code checks; test plan reported)
         run: python model/endothelium/test_supply.py
 
+      - name: Milestone 0.3, guards of the repairs (the scored tests are reported on examples)
+        run: python model/endothelium/test_repair.py
+
       - name: C++ reader of the label volume
         working-directory: model/volume
         run: |

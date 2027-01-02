@@ -8,6 +8,9 @@ Dated 1 January 2027, Marco Manca (drafted with Claude). **Written before any co
 75%, from a ± taken for a standard deviation. The paper gives standard errors, so the limit is 83%. The paper was not on
 file; it is now, and T2 is scored. Decision 3 names both studies kept out of the fits.
 
+**Step 2 done on 2 January 2027, before any fit:** `docs/repairs-0.3.md`. It records what was repaired, the choices this
+plan had left open for M1b, and one defect this plan left out (wall tissue inside the collar).
+
 ## 1. Decisions taken here
 
 Each can be changed before this page is committed. After that, the lines are fixed before any fit is run.

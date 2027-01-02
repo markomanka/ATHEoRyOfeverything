@@ -35,6 +35,9 @@ def load_cells(path, slice_um):
 
 
 def profile(cells, bin_um, bands=None):
+    """Sections may be pooled (column section_id in cells): counts are summed, and so is the area they are divided by.
+    bands: one table for every section, or one per section with its own section_id."""
+    sections = cells["section_id"].nunique() if "section_id" in cells.columns else 1
     edges = list(range(0, int(cells.distance_to_cap_um.max() + bin_um) + 1, int(bin_um)))
     cells = cells.assign(band_start_um=pd.cut(cells.distance_to_cap_um, edges, right=False,
                                               labels=edges[:-1]).astype(int))
@@ -43,7 +46,12 @@ def profile(cells, bin_um, bands=None):
     counts["share_in_band"] = (counts["count"] / totals).round(4)
     counts.insert(1, "band_end_um", counts.band_start_um + int(bin_um))
     if bands is not None:
-        area = bands.set_index("band_start_um")["plaque_area_um2"]
+        if "section_id" in bands.columns:
+            if "section_id" in cells.columns:
+                bands = bands[bands.section_id.isin(cells.section_id.unique())]
+            area = bands.groupby("band_start_um")["plaque_area_um2"].sum()
+        else:
+            area = bands.set_index("band_start_um")["plaque_area_um2"] * sections
         counts["plaque_area_mm2"] = counts.band_start_um.map(area) / 1e6
         counts["density_per_mm2"] = (counts["count"] / counts.plaque_area_mm2).round(1)
     return counts

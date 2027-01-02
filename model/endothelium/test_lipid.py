@@ -252,8 +252,7 @@ def main():
         for key, rec in fits[name].items():
             P = np.array(rec["params"])[None]
             obj = float((g.residuals_lipid(P, sw, s=SHARE) ** 2).sum())
-            if abs(obj - rec["objective"]) > 0.02:
-                check(False, f"recorded fit of '{name}' ({key}): objective {obj:.4f}, recorded {rec['objective']}")
+            g.recorded(f"recorded fit of '{name}' ({key})", obj, rec["objective"])
             rows = evaluate(P, sw)
             table.append((name, key, obj, w.verdicts(rows), rows))
             report[f"{name} ({key})"] = dict(objective=round(obj, 4), rows=[
@@ -280,8 +279,7 @@ def main():
     for v, (sw, fx, s) in variants(name, key).items():
         P = np.array(rec["variants"][v]["params"])[None]
         r = g.residuals_lipid(P, sw, s=s)[0]
-        if abs(float((r ** 2).sum()) - rec["variants"][v]["objective"]) > 0.02:
-            check(False, f"recorded variant '{v}' does not reproduce")
+        g.recorded(f"recorded variant '{v}'", float((r ** 2).sum()), rec["variants"][v]["objective"])
         rows = evaluate(P, sw, s)
         report[f"variant: {v}"] = dict(objective=round(float((r ** 2).sum()), 4), rows=[
             dict(test=i, item=it, model=m if isinstance(m, str) else float(f"{float(m):.4g}"), observed=o, passed=None if p is None else bool(p)) for i, it, m, o, p in rows])
@@ -291,8 +289,7 @@ def main():
     for v, (_, s) in EXPLORE.items():
         P = np.array(rec["exploratory"][v]["params"])[None]
         r = g.residuals_lipid(P, sw, s=s)[0]
-        if abs(float((r ** 2).sum()) - rec["exploratory"][v]["objective"]) > 0.02:
-            check(False, f"recorded exploratory run '{v}' does not reproduce")
+        g.recorded(f"recorded exploratory run '{v}'", float((r ** 2).sum()), rec["exploratory"][v]["objective"])
         rows = evaluate(P, sw, s)
         report[f"exploratory: {v}"] = dict(objective=round(float((r ** 2).sum()), 4), rows=[
             dict(test=i, item=it, model=m if isinstance(m, str) else float(f"{float(m):.4g}"), observed=o, passed=None if p is None else bool(p)) for i, it, m, o, p in rows])
@@ -308,6 +305,7 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=1))
     print(f"\nwritten: {out}")
+    g.print_recorded()
     if fails:
         print(f"{len(fails)} code check(s) failed")
         sys.exit(1)

@@ -16,8 +16,7 @@ instead of fitting:
    untried experiments the admissible sets disagree most.
 2. M1 rate. Lesion outcomes do not depend on the rate; only the one-day collar
    test does. A bisection finds the lowest rate that passes it.
-3. M0. Two calibration values (MCP-1 share at days 2 and 7) and one inequality
-   (none at day 1). The rank of the sensitivity matrix shows how many
+3. M0. Two calibration values (MCP-1 share at days 2 and 7). The rank of the sensitivity matrix shows how many
    parameter combinations they can fix; two families of parameter sets that
    fit equally well are traced, with the measurements that would separate them.
 
@@ -209,12 +208,12 @@ def mcp_share(days, p):
     return out
 
 
-DING = {1: 0.0, 2: 0.46, 7: 0.72}
+DING = {2: 0.46, 7: 0.72}                  # nothing was measured at day 1 (docs/corrections-2026-12-30.md, row 2)
 
 
 def fits(p):
-    m = mcp_share((1, 2, 7), p)
-    return m[1] < 0.01 and abs(m[2] - 0.46) < 0.03 and abs(m[7] - 0.72) < 0.03, m
+    m = mcp_share((2, 7), p)
+    return abs(m[2] - 0.46) < 0.03 and abs(m[7] - 0.72) < 0.03, m
 
 
 def tau_for(lag, p0):
@@ -235,7 +234,7 @@ def m0_report(seed):
     ok, m = fits(p0)
     res["default_fit"] = {"fits": ok, "mcp1_share": m}
     # Sensitivity of the two calibration values to five parameters (log scale, 10% secant steps)
-    names = ["lag_h", "tau_on_h", "ccl2_scale", "s_half", "steepness"]
+    names = ["tau_off_h", "tau_on_h", "ccl2_scale", "s_half", "steepness"]
     base = mcp_share((2, 7), p0)
     J = []
     for nm in names:
@@ -328,8 +327,8 @@ def main():
     print("\nM1 rate: lesion outcomes do not depend on it; only the one-day collar test could bound it")
     m1r = m1_rate()
     if m1r["note"] == "passes at the lower end of the search":
-        print(f"note: the one-day test passes at every rate down to {m1r['lowest_rate_per_h']:g} per hour: within one day "
-              "the lag keeps permeability at rest, so content never moves. The rate is not constrained by any data")
+        print(f"note: the one-day test passes at every rate down to {m1r['lowest_rate_per_h']:g} per hour: by 8 weeks "
+              "the content is back at rest. The rate is not constrained by any data")
     else:
         print(f"note: lowest rate passing the one-day test {m1r['lowest_rate_per_h']:.4f} per hour "
               f"(default {P1.rate_per_h}); no upper bound from the data")

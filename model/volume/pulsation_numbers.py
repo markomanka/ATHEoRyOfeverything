@@ -69,7 +69,7 @@ def settled(M):
 
 # ---------------------------------------------------------------- A. gels
 RADIUS, STRAIN, HZ = 2e-3, 0.05, 1.0
-# name: D in the gel (mean over 40 h of the fitted course), D free, E, Poisson, permeability, water, measured ratio
+# name: D in the gel (mean over 40 h of the fitted course), D free, E, Poisson, permeability, water, partition (not used), measured ratio
 GELS = {
     "6% gel, 70 kDa": (6.5e-12 - 2.1e-17 * 72000, 37.2e-12, 166e3, .20, 10.3e-15, .934, .36, "2.1"),
     "7% gel, 70 kDa": (None, 37.2e-12, 212e3, .31, 6.7e-15, .918, .21, "6.6"),
@@ -93,7 +93,7 @@ def gel(D, D0, E, nu, k, phi, hours, frame, strain=STRAIN, nt=300):
     i1 = lambda r: ive(1, q * r) * np.exp(q.real * (r - RADIUS))
     f0, g0 = ive(1, q * RADIUS), ive(0, q * RADIUS)
     U = strain * ((1 - a) / 2 / (q * g0 - f0 / RADIUS + a * f0 / RADIUS) * i1(rf) - rf / 2)     # movement of the gel
-    R = D / (phi * D0)
+    R = D / D0                       # Ateshian 2011, eq. 2.13, as in step() and wall(); D / (phi D0) until 2 January 2027 (1% on the results)
     gap = np.r_[1.0, np.diff(rc), RADIUS - rc[-1]]
 
     def coef(t):

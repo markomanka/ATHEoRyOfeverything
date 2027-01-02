@@ -43,6 +43,9 @@ Papers named in this table: Ding 2010 (https://doi.org/10.1152/ajpheart.00308.20
 
 ## 2. Defects in the code, known and not yet repaired
 
+**2 January 2027: repaired, except the last of the list** (the label volume inside the collar). See `docs/repairs-0.3.md`.
+The list below is left as written.
+
 Confirmed by reading the code. The two marked (run) were also checked on recorded fits of the sixth part; those runs are
 not kept as results.
 

@@ -44,6 +44,15 @@ int main(int argc, char** argv) {
       }
   CHECK(found, "cap found upstream of the collar");
   CHECK(c.Depth(0, 0, 500) == 0.0f, "depth 0 in the lumen");
+  // Endothelium: a closed sheet on the lumen, over the plaque too.
+  auto healthy = h.LumenSurface(), plaque = c.LumenSurface();
+  CHECK(healthy.size() > 15000 && healthy.size() < 17000, "%zu endothelial cells on the healthy vessel (about 16,000)", healthy.size());
+  CHECK(plaque.size() == healthy.size(), "the plaque keeps its endothelium (%zu)", plaque.size());
+  for (const auto& p : healthy)
+    if (p.z < 1000) { double r = std::hypot(p.x, p.y); CHECK(r > 244 && r < 258, "endothelial cell at radius %.1f", r); }
+  long on_cap = 0;
+  for (const auto& p : plaque) on_cap += c.Label(p.x, p.y, p.z) == cap;
+  CHECK(on_cap > 100, "%ld endothelial cells over the cap", on_cap);
   std::printf(failures ? "%d FAILED\n" : "all label-volume tests passed\n", failures);
   return failures ? 1 : 0;
 }

@@ -71,6 +71,32 @@ class LabelVolume {
     return -1;
   }
   const std::vector<std::string>& Regions() const { return regions_; }
+  struct Point { double x, y, z; };
+  // One point per endothelial cell: on the lumen surface, just inside the tissue, in rings along the vessel. The same
+  // number of cells in every ring, as in model/endothelium/endothelium.py, so cells narrow where the lumen narrows.
+  // Rings without a lumen are skipped. Same rule as surface() in model/volume/sample_cells.py.
+  std::vector<Point> LumenSurface(double ring_um = 40.0, int around = 98) const {
+    std::vector<Point> out;
+    const int lumen = RegionIndex("lumen");
+    const double two_pi = 6.283185307179586, far = (nx_ + ny_) * voxel_;
+    for (double z = z0_ + ring_um / 2; z < z0_ + nz_ * voxel_; z += ring_um) {
+      double cx = 0, cy = 0, n = 0;
+      for (long ix = 0; ix < nx_; ix++)
+        for (long iy = 0; iy < ny_; iy++) {
+          const double x = x0_ + (ix + 0.5) * voxel_, y = y0_ + (iy + 0.5) * voxel_;
+          if (Label(x, y, z) == lumen) { cx += x; cy += y; n++; }
+        }
+      if (n == 0) continue;
+      cx /= n; cy /= n;
+      for (int k = 0; k < around; k++) {
+        const double t = (k + 0.5) * two_pi / around, c = std::cos(t), s = std::sin(t);
+        double r = 0;
+        while (r < far && Label(cx + r * c, cy + r * s, z) == lumen) r += voxel_ / 10;
+        if (Label(cx + r * c, cy + r * s, z) != outside_) out.push_back({cx + r * c, cy + r * s, z});
+      }
+    }
+    return out;
+  }
   double Voxel() const { return voxel_; }
   // Extent along each axis: [min, max) in micrometres.
   void Bounds(double* xmin, double* xmax, double* ymin, double* ymax, double* zmin,
