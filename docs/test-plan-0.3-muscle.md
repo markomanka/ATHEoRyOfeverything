@@ -1,5 +1,8 @@
 # Milestone 0.3, seventh part: what makes smooth muscle grow. Decided before building
 
+> **Note of 2 January 2027.** This part moves to milestone 0.4.0 and will be planned again before any code
+> (`docs/roadmap.md`; why: `docs/results-0.3-repair.md`, sections 5 and 7). The text below is left as written.
+
 > **Note of 30 December 2026.** This plan is suspended and has not been built. T26, T27 and the formula of M11p are
 > withdrawn, and predictions P-03-45 to P-03-55 stay without outcome until the part is planned again
 > (`docs/corrections-2026-12-30.md`, rows 1, 7 and 8, section 4). The text below is left as written.

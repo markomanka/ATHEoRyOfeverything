@@ -10,7 +10,10 @@ Agent-based models of the atherosclerotic vessel wall, built on the
 mechanisms proposed in the literature are sufficient to reproduce
 tissue-level findings in carotid plaques.
 
-**Status:** 3D, mouse-first specification v1.0 (collared mouse carotid first); reference register under verification; simulation scaffold running in BioDynaMo (thin-slab test harness, to be moved to the 3D volume); 3D label volumes and virtual sections for the collared mouse carotid; endothelial switches M0 (shear sensing) and M1 (LDL residence) written as Python reference implementations, not yet in BioDynaMo. Milestone 0.3 (why lesions accelerate, Python reference) was re-read against its sources in December 2026 and was corrected: `docs/translation-ledger.md`, `docs/corrections-2026-12-30.md`. The repair plan, written before any code: `docs/repair-plan-0.3.md`. The code was repaired on 2 January 2027 (`docs/repairs-0.3.md`), then fitted and tested again: `docs/results-0.3-repair.md`.
+**Status:** version 0.3.0. The Python reference of the collared mouse carotid reproduces how fast the vessel fills but does not explain why:
+no set of rules passes all five tests (`docs/release-notes-0.3.0.md`, `docs/results-0.3-repair.md`). In BioDynaMo only the scaffold runs (thin-slab test harness,
+to be moved to the 3D volume); no cell behaviour has been ported yet. 3D label volumes and virtual sections exist for the collared
+carotid. The reference register is still being verified.
 
 Maturity of each component, versions and milestones: `docs/roadmap.md`. Results from
 the Python reference implementations are reference estimates until the BioDynaMo
@@ -90,7 +93,7 @@ of the release used). To start, open an issue on GitHub.
 
 Cite all versions with the concept DOI https://doi.org/10.5281/zenodo.25205181, which always
 resolves to the latest release; cite a specific version with its own DOI
-(v0.1.0: https://doi.org/10.5281/zenodo.25205182). Details in `CITATION.cff`.
+(v0.1.0: https://doi.org/10.5281/zenodo.25205182; v0.3.0: listed under the concept DOI). Details in `CITATION.cff`.
 
 Code and documentation were written with the assistance of Claude (Anthropic);
 the author is responsible for the content.

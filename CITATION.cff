@@ -8,9 +8,10 @@ abstract: >-
   to test whether the mechanisms proposed in the literature are sufficient,
   together, to reproduce tissue-level findings. Each proposed mechanism is a
   switch that can be turned off; stages must emerge from cell behaviour
-  rather than be imposed. The model runs on a maintained fork of BioDynaMo,
-  starts with the collared mouse carotid in 3D, and is compared with
-  histology through virtual sections. It continues work on the vessel wall
+  rather than be imposed. It starts with the collared mouse carotid. The
+  rules are first tested in a Python reference, then ported to a maintained
+  fork of BioDynaMo in 3D and compared with histology through virtual
+  sections; so far only the 3D scaffold runs there. It continues work on the vessel wall
   begun at Maastricht University (2009–2013 circa). Work in progress.
 authors:
   - family-names: Manca
@@ -19,7 +20,7 @@ authors:
 doi: 10.5281/zenodo.25205181
 repository-code: "https://github.com/markomanka/ATHEoRyOfeverything"
 license: Apache-2.0
-version: 0.1.0
+version: 0.3.0
 keywords:
   - atherosclerosis
   - agent-based model
