@@ -93,7 +93,7 @@ of the release used). To start, open an issue on GitHub.
 
 Cite all versions with the concept DOI https://doi.org/10.5281/zenodo.25205181, which always
 resolves to the latest release; cite a specific version with its own DOI
-(v0.1.0: https://doi.org/10.5281/zenodo.25205182; v0.3.0: listed under the concept DOI). Details in `CITATION.cff`.
+(v0.1.0: https://doi.org/10.5281/zenodo.25205182; v0.3.0: https://doi.org/10.5281/zenodo.25895846). Details in `CITATION.cff`.
 
 Code and documentation were written with the assistance of Claude (Anthropic);
 the author is responsible for the content.
