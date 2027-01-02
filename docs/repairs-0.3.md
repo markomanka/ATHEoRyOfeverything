@@ -116,6 +116,9 @@ sixth part pass. Without it 12 of 60 pass: all 12 with M1s, where lipid starts t
 of the other 48. The pass of M1s is a matter of
 timing: with the collar on for 5 days all 12 still pass, with 7 days none does.
 
+**Corrected on 2 January 2027, after the fits** (`docs/results-0.3-repair.md`, section 5). The paragraph below is wrong on one point. T28 does not
+tell a growth that stops with its cause from one that does not: if the gate opens later than day 1, T28 passes and smooth muscle still grows by the clock.
+
 **What it means for step 3.** With a collar that stays, a growth rate that stops when its cause goes away gives the same
 lesion as one that does not. No calibrated value and no other scored test can tell them apart; T28 can. The rule is
 not changed here: it would be fitted to a test just seen. Expected for the new fits: most fail T28, through loop 1. What makes

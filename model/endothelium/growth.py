@@ -160,6 +160,7 @@ class Switches:
     stay_h: float = 4.0                  # M1b: mean stay of free LDL (1.3 to 9 h, Schwenke and Carew 1989, rabbit)
     kept: float = 0.5                    # M1b: share of entering LDL that binds while all sites are free (ASSUMPTION, to be scanned)
     threshold: float = 449.0             # M1b: mg/dl above which lipid accumulates (ASSUMPTION within 262-731)
+    gate_sites: float = 0.0              # M1b: sites (over those low shear adds in two weeks) above which lipid can accumulate. 0: any site (docs/repairs-0.3.md, choice 5)
     m1p_gain: float = 4.0                # M1p: entry in a full lesion is 1 + this (Schwenke and St Clair 1993)
     m1s_half: float = 440.0              # M1s: mg/dl at which half of the sites are taken (our computation from Lewis 2023, Fig. 6: register row 348)
     m7f_depth: float = M7F_DEPTH         # M7f: macrophages per 640 um^2 that count, at most
@@ -388,7 +389,7 @@ def run(P, sw=Switches(), group="vdt", days=42, record_days=(), collar=True, str
         counted = X * k_depth / (k_depth + X) if sw.m10 else X
         if sw.m1b:
             sites = HEALTHY + LOW_SHEAR * held + (LESION * f_lesion if sw.m1h else 0.0) + matrix_share / MATRIX_DOUBLES_AT
-            fed = (g.cholesterol * cut > sw.threshold) & (sites > 0) & (lumen_open > 0)
+            fed = (g.cholesterol * cut > sw.threshold) & (sites > sw.gate_sites) & (lumen_open > 0)
             sites = sites * sites_full
         else:
             fed = phi > 1.0                           # lipid accumulates

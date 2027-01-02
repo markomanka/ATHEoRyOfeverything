@@ -85,6 +85,12 @@ guards every repair of 2 January 2027 (`docs/repairs-0.3.md`) and reads the test
 (`docs/repair-plan-0.3.md`, section 4) on two examples; under a minute. The recorded fits of parts one to six belong to
 commit `ecc1d88`; the files above read them with the repaired code and say how many no longer give their recorded misfit.
 
+    python model/endothelium/test_refit.py --check
+
+reads the fits made on the repaired code (`docs/results-0.3-repair.md`) and checks that they give their recorded misfit; ten seconds. Without
+`--check`, all of them against the old and the new tests (about 11 minutes). `--explore read`: what makes T28 pass. `--fit old`, `--fit new`,
+`--variants` and `--explore fit` make the fits again (20, 6, 5 and 6 minutes on one or two cores).
+
 Limits: shear is a steady Poiseuille estimate, the same all around the lumen
 and blind to the jet and recirculation downstream of the collar, so downstream
 equals upstream. A "predicted lesion" means lipid accumulating under an

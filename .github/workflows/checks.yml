@@ -14,7 +14,7 @@ concurrency:
 jobs:
   checks:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
 
@@ -98,6 +98,9 @@ jobs:
 
       - name: Milestone 0.3, guards of the repairs (the scored tests are reported on examples)
         run: python model/endothelium/test_repair.py
+
+      - name: Milestone 0.3, fits on the repaired code give their recorded misfit
+        run: python model/endothelium/test_refit.py --check
 
       - name: C++ reader of the label volume
         working-directory: model/volume

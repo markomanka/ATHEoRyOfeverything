@@ -11,6 +11,9 @@ file; it is now, and T2 is scored. Decision 3 names both studies kept out of the
 **Step 2 done on 2 January 2027, before any fit:** `docs/repairs-0.3.md`. It records what was repaired, the choices this
 plan had left open for M1b, and one defect this plan left out (wall tissue inside the collar).
 
+**Step 3 done on 2 January 2027:** `docs/results-0.3-repair.md`. Of 96 new fits 16 are calibrated and none passes all five tests. P-03-57 and
+P-03-58 held; P-03-56, P-03-59 and P-03-60 failed, the last in part.
+
 ## 1. Decisions taken here
 
 Each can be changed before this page is committed. After that, the lines are fixed before any fit is run.

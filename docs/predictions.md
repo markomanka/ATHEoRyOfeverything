@@ -179,4 +179,6 @@ sites that fill do not close the vessel in time unless lesions add sites or entr
 change the intima little and the lipid outside cells much; the lag hardly matters; bounded division needs
 recruitment by macrophages; fewer than half of the new fits pass T1.
 
-Outcomes: none yet.
+Outcomes, 2 January 2027 (`docs/results-0.3-repair.md`): P-03-57 and 58 held; P-03-56 and 59 failed; P-03-60 failed in its
+main part (84 of 96 pass T1) and held in the rest (those that fail close too late). 16 of 96 fits reproduce the composition of Ding 2010; none
+passes all five tests, because all fail T28.
